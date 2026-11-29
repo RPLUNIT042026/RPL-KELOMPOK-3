@@ -25,7 +25,7 @@
 ---
 
 ## 🧑‍🚀 Kenalan dengan Kru
-<img src="./assets/tim.png" width="100%" alt="Smart Classroom Digital Twin System"><br>
+<img src="./assets/kel.png" width="100%" alt="Smart Classroom Digital Twin System"><br>
 
 
 <h2 align="center">🌐 ABOUT THE PROJECT</h2>
