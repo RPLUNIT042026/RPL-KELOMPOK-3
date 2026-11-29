@@ -25,7 +25,7 @@
 ---
 <div align="center">
   
-<img src="./assets/kel.png" width="100%" alt="Smart Classroom Digital Twin System"><br>
+<img src="./assets/kel.png" width="90%" alt="Smart Classroom Digital Twin System"><br>
 
 
 
