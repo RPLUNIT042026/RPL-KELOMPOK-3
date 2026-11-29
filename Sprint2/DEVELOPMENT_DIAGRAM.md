@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛠️ DEVELOPMENT DIAGRAM
+#  DEVELOPMENT DIAGRAM
 ## SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Gambaran tahapan pengembangan sistem dari perencanaan sampai pemeliharaan*
