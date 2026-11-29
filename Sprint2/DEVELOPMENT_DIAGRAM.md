@@ -2,8 +2,6 @@
   <img src="../assets/UML/4.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
-*Gambaran tahapan pengembangan sistem dari perencanaan sampai pemeliharaan.*
-
 </div>
 
 ---
