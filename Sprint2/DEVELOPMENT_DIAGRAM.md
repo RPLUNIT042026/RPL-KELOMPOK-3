@@ -1,6 +1,8 @@
 <div align="center">
 
-#  DEVELOPMENT DIAGRAM
+<div align="center">
+  <img src="/asset/banner_diagram_2.jpeg" alt="Development Diagram" width="100%">
+</div>
 
 
 *Gambaran tahapan pengembangan sistem dari perencanaan sampai pemeliharaan*
