@@ -71,14 +71,14 @@ Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Seti
 | 🚀 **6. Deployment** | Meluncurkan sistem ke server agar bisa diakses lewat browser. | Sistem aktif dan panduan pengguna |
 | 🔧 **7. Pemeliharaan** | Memperbaiki masalah setelah sistem dipakai dan menambah fitur baru. | Catatan perbaikan dan versi baru |
 
-###  Jalur Umpan Balik
+##  Jalur Umpan Balik
 
 | Dari | Ke | Penjelasan |
 |---|---|---|
 | Pengujian | Implementasi | Bila ada kesalahan, kode diperbaiki lalu diuji ulang. |
 | Pemeliharaan | Analisis Kebutuhan | Kebutuhan baru dianalisis kembali sebelum dikembangkan. |
 
-###  Keterkaitan dengan Fitur Sistem
+##  Keterkaitan dengan Fitur Sistem
 
 | Fitur | Use Case | Dibangun pada Tahap |
 |---|---|---|
@@ -93,9 +93,9 @@ Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Seti
 
 ---
 
-## 🔍 3. Penjelasan Alur Development Diagram
+##   3. Penjelasan Alur Development Diagram
 
-### 1️ Perencanaan dan Analisis Kebutuhan
+# 1️ Perencanaan dan Analisis Kebutuhan
 
 Tim menentukan tujuan dan ruang lingkup sistem, lalu mengidentifikasi siapa saja yang memakai sistem dan apa yang dibutuhkan masing-masing.
 
@@ -106,7 +106,7 @@ Tim menentukan tujuan dan ruang lingkup sistem, lalu mengidentifikasi siapa saja
 
 ---
 
-### 2️ Perancangan
+# 2️ Perancangan
 
 Kebutuhan yang sudah dianalisis diubah menjadi rancangan sistem.
 
@@ -117,7 +117,7 @@ Kebutuhan yang sudah dianalisis diubah menjadi rancangan sistem.
 
 ---
 
-### 3️ Implementasi dan Pengujian
+# 3️ Implementasi dan Pengujian
 
 Rancangan diwujudkan menjadi aplikasi web, lalu diuji sebelum diluncurkan.
 
@@ -131,7 +131,7 @@ Bila ada kesalahan, pengembangan kembali ke tahap Implementasi untuk perbaikan.
 
 ---
 
-### 4️ Deployment dan Pemeliharaan
+# 4️ Deployment dan Pemeliharaan
 
 Sistem diluncurkan ke server sehingga bisa diakses pengguna lewat browser. Setelah itu tim memperbaiki masalah yang muncul dan menganalisis kebutuhan baru bila ada.
 
