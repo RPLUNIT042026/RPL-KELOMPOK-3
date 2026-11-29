@@ -1,7 +1,7 @@
 <div align="center">
 
 # RENCANA MOCKUP (UI/UX BLUEPRINT)
-### SMART CLASSROOM DIGITAL TWIN SYSTEM
+
 
 *Cetak biru antarmuka web berbasis simulasi perangkat lunak, autentikasi JWT, dan Role-Based Access Control (RBAC).*
 
