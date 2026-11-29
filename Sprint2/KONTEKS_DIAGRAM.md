@@ -1,12 +1,6 @@
 <div align="center">
-
-#  CONTEXT DIAGRAM
-
-*Gambaran hubungan sistem dengan aktor eksternal*
-
+  <img src="../assets/UML/5.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
-
----
 
 ##  1. Diagram Konteks
 
