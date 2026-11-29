@@ -1,8 +1,6 @@
 <div align="center">
-  <img src="../assets/UML/1.jpg" width="100%" height="190" alt="Smart Classroom Digital Twin System">
+  <img src="../assets/UML/1.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
-
-> **📌 Ringkasan Dokumen:** Activity Diagram ini menggambarkan alur kerja end-to-end antara **Admin/Dosen**, **Sistem Smart Classroom**, **Sensor IoT**, dan **Perangkat IoT**—mulai dari autentikasi akun, pemantauan kondisi ruang kelas secara *real-time*, pembaruan visualisasi *Digital Twin*, penanganan kondisi abnormal, hingga kontrol perangkat dan *logout*.
 
 ---
 
