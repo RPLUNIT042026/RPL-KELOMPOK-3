@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⏱️ SEQUENCE DIAGRAM
+#   SEQUENCE DIAGRAM
 ## SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Alur interaksi antar objek dan komponen sistem berdasarkan skenario Use Case*
@@ -9,13 +9,13 @@
 
 ---
 
-## 📌 1. Gambaran Umum Sequence Diagram
+##   1. Gambaran Umum Sequence Diagram
 
 Sequence Diagram menggambarkan urutan interaksi antar aktor, antarmuka web (*Frontend*), layanan backend (*API & RBAC*), *Simulation/Validation Engine*, dan *Database* secara kronologis berdasarkan waktu.
 
 Seluruh skenario pada dokumen ini mengacu pada **UC-01 hingga UC-09** dengan arsitektur berbasis simulasi perangkat lunak (tanpa perangkat keras IoT fisik), autentikasi **JWT**, dan **Role-Based Access Control (RBAC)**.
 
-### 🧩 Komponen / Lifeline Utama
+###   Komponen / Lifeline Utama
 
 | Komponen | Peran dalam Sistem |
 |---|---|
@@ -27,7 +27,7 @@ Seluruh skenario pada dokumen ini mengacu pada **UC-01 hingga UC-09** dengan ars
 
 ---
 
-## 🔐 2. SD-01: Login & Autentikasi RBAC (UC-01)
+##   2. SD-01: Login & Autentikasi RBAC (UC-01)
 
 ```mermaid
 sequenceDiagram
@@ -64,7 +64,7 @@ sequenceDiagram
 
 ---
 
-## 📅 3. SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (UC-03 `<<include>>` UC-09)
+##   3. SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (UC-03 `<<include>>` UC-09)
 
 ```mermaid
 sequenceDiagram
@@ -117,7 +117,7 @@ sequenceDiagram
 
 ---
 
-## 🏫 4. SD-03: Pantau Digital Twin 2D & Simulasi Okupansi/Sensor Virtual (UC-06 & UC-07)
+##   4. SD-03: Pantau Digital Twin 2D & Simulasi Okupansi/Sensor Virtual (UC-06 & UC-07)
 
 ```mermaid
 sequenceDiagram
@@ -173,7 +173,7 @@ sequenceDiagram
 
 ---
 
-## 📊 5. SD-04: Cek Ketersediaan Ruang (Dosen) & Dashboard Analitik Utilisasi (UC-05 & UC-08)
+##   5. SD-04: Cek Ketersediaan Ruang (Dosen) & Dashboard Analitik Utilisasi (UC-05 & UC-08)
 
 ```mermaid
 sequenceDiagram
@@ -223,7 +223,7 @@ sequenceDiagram
 
 ---
 
-## 📖 6. Penjelasan Detail Setiap Sequence Diagram
+##   6. Penjelasan Detail Setiap Sequence Diagram
 
 ### 1️⃣ Penjelasan SD-01: Login & Autentikasi RBAC (`UC-01`)
 Diagram ini menjelaskan mekanisme keamanan akses awal bagi seluruh pengguna (**Administrator**, **Dosen**, dan **Pengelola Fasilitas Kampus**):
@@ -272,7 +272,7 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-## 🔗 7. Pemetaan Sequence Diagram terhadap Use Case
+##   7. Pemetaan Sequence Diagram terhadap Use Case
 
 | Kode Diagram | Judul Sequence Diagram | Use Case Terkait | Aktor Terlibat |
 |---|---|---|---|
@@ -285,7 +285,7 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-## 📘 8. Keterangan Simbol Sequence Diagram
+##   8. Keterangan Simbol Sequence Diagram
 
 | Simbol / Sintaks | Nama | Penjelasan |
 |---|---|---|
@@ -299,7 +299,7 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-## 🎯 9. Tujuan Sequence Diagram
+##   9. Tujuan Sequence Diagram
 
 Sequence Diagram ini dibuat untuk:
 - Menggambarkan alur komunikasi antar objek dan layanan sistem secara kronologis berdasarkan waktu.
@@ -312,7 +312,7 @@ Sequence Diagram ini dibuat untuk:
 
 <div align="center">
 
-### 🌐 SMART CLASSROOM DIGITAL TWIN SYSTEM
+###   SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Smart Campus | Digital Twin Project*
 
