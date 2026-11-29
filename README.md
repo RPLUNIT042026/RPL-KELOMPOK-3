@@ -114,7 +114,7 @@ Project ini dikembangkan dengan beberapa tujuan:
 
 <br>
 
-<img src="./assets/header_bawah.png" width="100%" alt="Smart Classroom Digital Twin System">
+<img src="./assets/bawah.png" width="100%" alt="Smart Classroom Digital Twin System">
 
 INFORMATIKA TEAM © 2026
 
