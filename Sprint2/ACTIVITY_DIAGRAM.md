@@ -1,10 +1,22 @@
-# ACTIVITY DIAGRAM
+<div align="center">
 
-Activity Diagram menggambarkan alur aktivitas Admin/Dosen dan sistem dalam melakukan login, monitoring kondisi ruang kelas, visualisasi Digital Twin, pengelolaan perangkat IoT, serta deteksi kondisi lingkungan ruang kelas secara digital.
+# 🔄 ACTIVITY DIAGRAM
+### Smart Classroom Digital Twin System
+
+![Domain](https://img.shields.io/badge/Domain-Smart%20Classroom-06B6D4?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/System-Digital%20Twin%20%2B%20IoT-8B5CF6?style=for-the-badge)
+![Diagram](https://img.shields.io/badge/UML-Activity%20Diagram-EC4899?style=for-the-badge)
+![Year](https://img.shields.io/badge/Year-2026-10B981?style=for-the-badge)
+
+</div>
+
+> **📌 Ringkasan Dokumen:** Activity Diagram ini menggambarkan alur kerja end-to-end antara **Admin/Dosen**, **Sistem Smart Classroom**, **Sensor IoT**, dan **Perangkat IoT**—mulai dari autentikasi akun, pemantauan kondisi ruang kelas secara *real-time*, pembaruan visualisasi *Digital Twin*, penanganan kondisi abnormal, hingga kontrol perangkat dan *logout*.
 
 ---
 
 ## 1. Activity Diagram Smart Classroom Digital Twin System
+
+> 💡 **Tips Membaca Alur:** Ikuti jalur mulai dari **🟢 Mulai** di *swimlane* `Admin / Dosen`, lalu perhatikan percabangan keputusan (`◆`) pada validasi akun, kondisi ruangan, dan kontrol perangkat.
 
 ```mermaid
 flowchart TB
@@ -125,49 +137,43 @@ flowchart TB
     A11 --> Z
 
     %% =================================
-    %% DEFINISI WARNA
+    %% DEFINISI WARNA NODE
     %% =================================
-    classDef startState fill:#10B981,stroke:#047857,color:#FFFFFF,stroke-width:3px
-    classDef finishState fill:#EF4444,stroke:#B91C1C,color:#FFFFFF,stroke-width:3px
+    classDef startState fill:#10B981,stroke:#059669,color:#FFFFFF,stroke-width:3px
+    classDef finishState fill:#EF4444,stroke:#DC2626,color:#FFFFFF,stroke-width:3px
 
-    classDef userActivity fill:#DBEAFE,stroke:#3B82F6,color:#172554,stroke-width:1.5px
-    classDef systemActivity fill:#C7D9F5,stroke:#315B91,color:#102B50,stroke-width:1.5px
-    classDef sensorActivity fill:#CFFAFE,stroke:#0891B2,color:#164E63,stroke-width:1.5px
-    classDef deviceActivity fill:#DDE5FF,stroke:#6366F1,color:#312E81,stroke-width:1.5px
+    classDef userActivity fill:#EFF6FF,stroke:#2563EB,color:#0F172A,stroke-width:2px
+    classDef systemActivity fill:#F3E8FF,stroke:#7C3AED,color:#1E1B4B,stroke-width:2px
+    classDef sensorActivity fill:#ECFEFF,stroke:#0891B2,color:#083344,stroke-width:2px
+    classDef deviceActivity fill:#FDF2F8,stroke:#DB2777,color:#500724,stroke-width:2px
 
-    classDef decisionNode fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px
-    classDef alertNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px
+    classDef decisionNode fill:#FEF3C7,stroke:#D97706,color:#451A03,stroke-width:2.5px
+    classDef alertNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D,stroke-width:2.5px
 
     %% =================================
-    %% PENERAPAN WARNA
+    %% PENERAPAN WARNA NODE
     %% =================================
     class S startState
     class Z finishState
-
     class A1,A2,A3,A5,A6,A8,A9,A10,A11 userActivity
-
     class B1,B4,B5,B6,B7,B8,B11,B12 systemActivity
-
     class B3,B10 alertNode
-
     class C1,C2,C3 sensorActivity
-
     class D1,D2,D3 deviceActivity
-
     class A4,A7,B2,B9 decisionNode
 
     %% =================================
     %% WARNA SWIMLANE
     %% =================================
-    style A fill:#142B49,stroke:#477CB8,stroke-width:2px,color:#FFFFFF
-    style B fill:#172D50,stroke:#638BC4,stroke-width:2px,color:#FFFFFF
-    style C fill:#123B4C,stroke:#36A5B5,stroke-width:2px,color:#FFFFFF
-    style D fill:#202D57,stroke:#7389D6,stroke-width:2px,color:#FFFFFF
+    style A fill:#172554,stroke:#3B82F6,stroke-width:2.5px,color:#FFFFFF
+    style B fill:#2E1065,stroke:#8B5CF6,stroke-width:2.5px,color:#FFFFFF
+    style C fill:#083344,stroke:#06B6D4,stroke-width:2.5px,color:#FFFFFF
+    style D fill:#4C0519,stroke:#EC4899,stroke-width:2.5px,color:#FFFFFF
 
     %% =================================
     %% WARNA GARIS PENGHUBUNG
     %% =================================
-    linkStyle default stroke:#779BC5,stroke-width:1.8px
+    linkStyle default stroke:#94A3B8,stroke-width:2px
 ```
 
 ---
