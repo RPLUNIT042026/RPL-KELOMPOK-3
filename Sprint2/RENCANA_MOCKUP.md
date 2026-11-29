@@ -1,52 +1,100 @@
 <div align="center">
 
-# RENCANA MOCKUP (UI/UX BLUEPRINT)
+# ✦ UI/UX BLUEPRINT ✦
+### RENCANA MOCKUP
 
+**SMART CLASSROOM DIGITAL TWIN SYSTEM**
 
 *Cetak biru antarmuka web berbasis simulasi perangkat lunak, autentikasi JWT, dan Role-Based Access Control (RBAC).*
+
+![Blueprint](https://img.shields.io/badge/UI%2FUX-BLUEPRINT-38BDF8?style=for-the-badge&labelColor=0A1F44)
+![Design](https://img.shields.io/badge/DESIGN-SYSTEM-2DD4BF?style=for-the-badge&labelColor=0A1F44)
+![Platform](https://img.shields.io/badge/PLATFORM-WEB-818CF8?style=for-the-badge&labelColor=0A1F44)
 
 </div>
 
 ---
 
-## 1. Tujuan & Standar Tata Letak
+## 🎯 01. TUJUAN & STANDAR TATA LETAK
 
-Dokumen ini menjadi acuan perancangan desain visual (*Mockup*) dan pengembangan *Frontend*. Tata letak aplikasi menggunakan struktur **Dashboard Shell** standar:
-- **Sidebar Navigasi (Kiri, 240px):** Menampilkan menu dinamis sesuai *role* pengguna.
-- **Top Header (Atas, 64px):** Menampilkan judul halaman aktif, lencana *role* (`Administrator` / `Dosen` / `Pengelola Fasilitas`), dan tombol *Logout*.
-- **Workspace Utama (Tengah-Kanan, Fluid):** Area kerja untuk tabel, denah 2D, panel simulasi, atau grafik analitik.
+Dokumen ini menjadi acuan perancangan desain visual (*Mockup*) dan pengembangan *Frontend*. Tata letak aplikasi menggunakan struktur **Dashboard Shell** standar.
+
+| Komponen | Ukuran / Posisi | Fungsi |
+|:---|:---|:---|
+| 🧭 **Sidebar Navigasi** | Kiri, 240px | Menampilkan menu dinamis sesuai *role* pengguna. |
+| 🖥️ **Top Header** | Atas, 64px | Menampilkan judul halaman aktif, lencana *role* (`Administrator` / `Dosen` / `Pengelola Fasilitas`), dan tombol *Logout*. |
+| 📊 **Workspace Utama** | Tengah-Kanan, Fluid | Area kerja untuk tabel, denah 2D, panel simulasi, atau grafik analitik. |
 
 ---
 
-## 2. Design System Ringkas
+## 🎨 02. DESIGN SYSTEM RINGKAS
+
+Design System digunakan untuk menjaga konsistensi visual seluruh halaman aplikasi.
 
 | Kategori | Token / Nilai | Penggunaan pada Antarmuka |
-|---|---|---|
-| **Primary Color** | `#2563EB` (*Royal Blue*) | Tombol aksi utama (*Simpan*, *Masuk*, *Simulasi*), tautan aktif. |
-| **Secondary / Header** | `#1E3A8A` (*Deep Navy*) | Latar header sidebar, aksen kartu ringkasan. |
-| **Status: Kosong** | `#16A34A` (*Emerald*) | Badge ruang tersedia dan indikator perangkat mati/aman. |
-| **Status: Terisi** | `#2563EB` / `#D97706` | Badge ruang sedang digunakan / terjadwal kuliah. |
-| **Status: Peringatan** | `#DC2626` (*Crimson*) | Alert bentrok jadwal (`UC-09`) dan peringatan *over-capacity* (`UC-07`). |
-| **Tipografi** | `Inter` / `Roboto` | Angka kapasitas, tabel jadwal, dan label grafik (*tabular numbers*). |
+|:---|:---|:---|
+| 🔵 **Primary Color** | `#2563EB` (*Royal Blue*) | Tombol aksi utama (*Simpan*, *Masuk*, *Simulasi*), tautan aktif. |
+| 🌌 **Secondary / Header** | `#1E3A8A` (*Deep Navy*) | Latar header sidebar, aksen kartu ringkasan. |
+| 🟢 **Status: Kosong** | `#16A34A` (*Emerald*) | Badge ruang tersedia dan indikator perangkat mati/aman. |
+| 🔷 **Status: Terisi** | `#2563EB` / `#D97706` | Badge ruang sedang digunakan / terjadwal kuliah. |
+| 🔴 **Status: Peringatan** | `#DC2626` (*Crimson*) | Alert bentrok jadwal (`UC-09`) dan peringatan *over-capacity* (`UC-07`). |
+| ✍️ **Tipografi** | `Inter` / `Roboto` | Angka kapasitas, tabel jadwal, dan label grafik (*tabular numbers*). |
+
+### 🌈 Visual Color Palette
+
+<div align="center">
+
+![Royal Blue](https://placehold.co/100x35/2563EB/FFFFFF?text=BLUE)
+![Deep Navy](https://placehold.co/100x35/1E3A8A/FFFFFF?text=NAVY)
+![Emerald](https://placehold.co/100x35/16A34A/FFFFFF?text=GREEN)
+![Cyan](https://placehold.co/100x35/38BDF8/071A33?text=CYAN)
+![Crimson](https://placehold.co/100x35/DC2626/FFFFFF?text=RED)
+
+</div>
 
 ---
 
-## 3. Peta Navigasi & Matriks RBAC
+## 🗺️ 03. PETA NAVIGASI & MATRIKS RBAC
+
+Peta navigasi menggambarkan hubungan antara proses autentikasi pengguna dengan halaman-halaman utama sistem.
+
+### 🔗 Navigation Flow
 
 ```mermaid
-flowchart LR
-    Login["M-01: Halaman Login"] --> Auth{Validasi JWT & RBAC}
+flowchart TD
+    A(["🔐 M-01<br/>HALAMAN LOGIN"])
+    B{"Validasi JWT<br/>& RBAC"}
+    C["👨‍💻 Administrator"]
+    D["👨‍🏫 Dosen"]
+    E["🏢 Pengelola Fasilitas"]
+    F["📊 M-02<br/>DASHBOARD UTAMA"]
 
-    Auth -->|Administrator| Dash["M-02: Dashboard Utama"]
-    Auth -->|Dosen| Dash
-    Auth -->|Pengelola Fasilitas| Dash
+    A --> B
+    B --> C
+    B --> D
+    B --> E
 
-    Dash --> Twin["M-03: Digital Twin 2D & Simulasi"]
-    Dash --> Jadwal["M-04: Ketersediaan & Jadwal Kuliah"]
-    Dash --> Ruang["M-05: Kelola Data Ruang"]
-    Dash --> Akun["M-06: Kelola Akun & Role"]
-    Dash --> Analitik["M-07: Analitik Utilisasi"]
-```
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G["🖥️ M-03<br/>Digital Twin 2D & Simulasi"]
+    F --> H["📅 M-04<br/>Ketersediaan & Jadwal Kuliah"]
+    F --> I["🏫 M-05<br/>Kelola Data Ruang"]
+    F --> J["👥 M-06<br/>Kelola Akun & Role"]
+    F --> K["📈 M-07<br/>Analitik Utilisasi"]
+
+    classDef login fill:#0F2B55,color:#fff,stroke:#38BDF8,stroke-width:2px
+    classDef decision fill:#164E63,color:#fff,stroke:#22D3EE,stroke-width:2px
+    classDef role fill:#1E3A8A,color:#fff,stroke:#818CF8,stroke-width:2px
+    classDef dashboard fill:#115E59,color:#fff,stroke:#2DD4BF,stroke-width:2px
+    classDef page fill:#102A43,color:#fff,stroke:#38BDF8,stroke-width:1.5px
+
+    class A login
+    class B decision
+    class C,D,E role
+    class F dashboard
+    class G,H,I,J,K page
 
 ### Hak Akses Menu per Role
 
