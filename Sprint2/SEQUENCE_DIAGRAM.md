@@ -1,24 +1,27 @@
+
 <div align="center">
 
-#   SEQUENCE DIAGRAM
+# SEQUENCE DIAGRAM
 
 
 *Alur interaksi antar objek dan komponen sistem berdasarkan skenario Use Case*
+
+![Navy](https://img.shields.io/badge/THEME-DEEP_NAVY-172554?style=for-the-badge)
+![Mermaid](https://img.shields.io/badge/DIAGRAM-MERMAID-1E40AF?style=for-the-badge)
 
 </div>
 
 ---
 
-##   1. Gambaran Umum Sequence Diagram
+## 1. Gambaran Umum Sequence Diagram
 
 Sequence Diagram menggambarkan urutan interaksi antar aktor, antarmuka web (*Frontend*), layanan backend (*API & RBAC*), *Simulation/Validation Engine*, dan *Database* secara kronologis berdasarkan waktu.
 
-Seluruh skenario pada dokumen ini mengacu pada **UC-01 hingga UC-09** dengan arsitektur berbasis simulasi perangkat lunak (tanpa perangkat keras IoT fisik), autentikasi **JWT**, dan **Role-Based Access Control (RBAC)**.
 
-###   Komponen / Lifeline Utama
+### Komponen / Lifeline Utama
 
 | Komponen | Peran dalam Sistem |
-|---|---|
+|:---|:---|
 | **Aktor** (`Admin`, `Dosen`, `Fasilitas`) | Pengguna eksternal sistem sesuai peran pada RBAC. |
 | **Web Frontend (`UI`)** | Antarmuka aplikasi web (halaman login, jadwal, Digital Twin 2D, dan dashboard analitik). |
 | **Backend API & RBAC (`API`)** | Layanan REST API yang menangani autentikasi JWT, otorisasi *role*, serta orkestrasi logika bisnis. |
@@ -27,9 +30,36 @@ Seluruh skenario pada dokumen ini mengacu pada **UC-01 hingga UC-09** dengan ars
 
 ---
 
-##   2. SD-01: Login & Autentikasi RBAC (UC-01)
+## 2. SD-01: Login & Autentikasi RBAC (UC-01)
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#F8FAFC',
+    'primaryColor': '#172554',
+    'primaryTextColor': '#F8FAFC',
+    'primaryBorderColor': '#1E40AF',
+    'lineColor': '#3B82F6',
+    'secondaryColor': '#DBEAFE',
+    'tertiaryColor': '#EFF6FF',
+    'actorBkg': '#172554',
+    'actorBorder': '#3B82F6',
+    'actorTextColor': '#FFFFFF',
+    'actorLineColor': '#64748B',
+    'signalColor': '#1E40AF',
+    'signalTextColor': '#1E293B',
+    'labelBoxBkgColor': '#172554',
+    'labelBoxBorderColor': '#3B82F6',
+    'labelTextColor': '#FFFFFF',
+    'loopTextColor': '#172554',
+    'noteBkgColor': '#DBEAFE',
+    'noteBorderColor': '#2563EB',
+    'noteTextColor': '#172554',
+    'activationBkgColor': '#1D4ED8',
+    'activationBorderColor': '#1E40AF'
+  }
+}}%%
 sequenceDiagram
     autonumber
     actor User as 👤 Pengguna<br/>(Admin / Dosen / Fasilitas)
@@ -64,9 +94,36 @@ sequenceDiagram
 
 ---
 
-##   3. SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (UC-03 `<<include>>` UC-09)
+## 3. SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (UC-03 `<<include>>` UC-09)
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#F8FAFC',
+    'primaryColor': '#172554',
+    'primaryTextColor': '#F8FAFC',
+    'primaryBorderColor': '#1E40AF',
+    'lineColor': '#3B82F6',
+    'secondaryColor': '#DBEAFE',
+    'tertiaryColor': '#EFF6FF',
+    'actorBkg': '#172554',
+    'actorBorder': '#3B82F6',
+    'actorTextColor': '#FFFFFF',
+    'actorLineColor': '#64748B',
+    'signalColor': '#1E40AF',
+    'signalTextColor': '#1E293B',
+    'labelBoxBkgColor': '#172554',
+    'labelBoxBorderColor': '#3B82F6',
+    'labelTextColor': '#FFFFFF',
+    'loopTextColor': '#172554',
+    'noteBkgColor': '#DBEAFE',
+    'noteBorderColor': '#2563EB',
+    'noteTextColor': '#172554',
+    'activationBkgColor': '#1D4ED8',
+    'activationBorderColor': '#1E40AF'
+  }
+}}%%
 sequenceDiagram
     autonumber
     actor Admin as 🛡️ Administrator
@@ -117,9 +174,36 @@ sequenceDiagram
 
 ---
 
-##   4. SD-03: Pantau Digital Twin 2D & Simulasi Okupansi/Sensor Virtual (UC-06 & UC-07)
+## 4. SD-03: Pantau Digital Twin 2D & Simulasi Okupansi/Sensor Virtual (UC-06 & UC-07)
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#F8FAFC',
+    'primaryColor': '#172554',
+    'primaryTextColor': '#F8FAFC',
+    'primaryBorderColor': '#1E40AF',
+    'lineColor': '#3B82F6',
+    'secondaryColor': '#DBEAFE',
+    'tertiaryColor': '#EFF6FF',
+    'actorBkg': '#172554',
+    'actorBorder': '#3B82F6',
+    'actorTextColor': '#FFFFFF',
+    'actorLineColor': '#64748B',
+    'signalColor': '#1E40AF',
+    'signalTextColor': '#1E293B',
+    'labelBoxBkgColor': '#172554',
+    'labelBoxBorderColor': '#3B82F6',
+    'labelTextColor': '#FFFFFF',
+    'loopTextColor': '#172554',
+    'noteBkgColor': '#DBEAFE',
+    'noteBorderColor': '#2563EB',
+    'noteTextColor': '#172554',
+    'activationBkgColor': '#1D4ED8',
+    'activationBorderColor': '#1E40AF'
+  }
+}}%%
 sequenceDiagram
     autonumber
     actor User as 🏢 Pengelola Fasilitas / 🛡️ Admin
@@ -173,9 +257,36 @@ sequenceDiagram
 
 ---
 
-##   5. SD-04: Cek Ketersediaan Ruang (Dosen) & Dashboard Analitik Utilisasi (UC-05 & UC-08)
+## 5. SD-04: Cek Ketersediaan Ruang (Dosen) & Dashboard Analitik Utilisasi (UC-05 & UC-08)
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'background': '#F8FAFC',
+    'primaryColor': '#172554',
+    'primaryTextColor': '#F8FAFC',
+    'primaryBorderColor': '#1E40AF',
+    'lineColor': '#3B82F6',
+    'secondaryColor': '#DBEAFE',
+    'tertiaryColor': '#EFF6FF',
+    'actorBkg': '#172554',
+    'actorBorder': '#3B82F6',
+    'actorTextColor': '#FFFFFF',
+    'actorLineColor': '#64748B',
+    'signalColor': '#1E40AF',
+    'signalTextColor': '#1E293B',
+    'labelBoxBkgColor': '#172554',
+    'labelBoxBorderColor': '#3B82F6',
+    'labelTextColor': '#FFFFFF',
+    'loopTextColor': '#172554',
+    'noteBkgColor': '#DBEAFE',
+    'noteBorderColor': '#2563EB',
+    'noteTextColor': '#172554',
+    'activationBkgColor': '#1D4ED8',
+    'activationBorderColor': '#1E40AF'
+  }
+}}%%
 sequenceDiagram
     autonumber
     actor Dosen as 👨‍🏫 Dosen
@@ -223,10 +334,12 @@ sequenceDiagram
 
 ---
 
-##   6. Penjelasan Detail Setiap Sequence Diagram
+## 6. Penjelasan Detail Setiap Sequence Diagram
 
-###  1️ Penjelasan SD-01: Login & Autentikasi RBAC (`UC-01`)
+### 1. Penjelasan SD-01: Login & Autentikasi RBAC (`UC-01`)
+
 Diagram ini menjelaskan mekanisme keamanan akses awal bagi seluruh pengguna (**Administrator**, **Dosen**, dan **Pengelola Fasilitas Kampus**):
+
 1. Pengguna membuka halaman login dan memasukkan `username` serta `password` melalui antarmuka web.
 2. Frontend mengirimkan permintaan autentikasi (`POST /api/auth/login`) ke **Auth & RBAC Service**.
 3. Layanan autentikasi mengambil data akun beserta *password hash* dan peran (*role*) dari **Database**.
@@ -235,8 +348,10 @@ Diagram ini menjelaskan mekanisme keamanan akses awal bagi seluruh pengguna (**A
 
 ---
 
-###  2️ Penjelasan SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (`UC-03` & `UC-09`)
+### 2. Penjelasan SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (`UC-03` & `UC-09`)
+
 Diagram ini menggambarkan alur penyusunan atau perubahan jadwal perkuliahan oleh **Administrator** yang terhubung langsung dengan relasi `<<include>>` ke **UC-09**:
+
 1. Administrator mengisi data jadwal baru atau pembaruan jadwal (mata kuliah, dosen pengampu, ruang kelas, dan rentang waktu).
 2. Backend memverifikasi **Token JWT** dan memastikan bahwa pengguna memiliki *role* **Administrator**. Jika tidak sesuai, permintaan ditolak dengan kode `403 Forbidden`.
 3. Sebelum data disimpan, API memanggil modul **Schedule Validator (`UC-09`)** untuk mengambil jadwal yang sudah tersimpan di Database pada ruang atau dosen yang sama.
@@ -246,12 +361,15 @@ Diagram ini menggambarkan alur penyusunan atau perubahan jadwal perkuliahan oleh
 
 ---
 
-###  3️ Penjelasan SD-03: Pantau Digital Twin 2D & Simulasi Virtual (`UC-06` & `UC-07`)
+### 3. Penjelasan SD-03: Pantau Digital Twin 2D & Simulasi Virtual (`UC-06` & `UC-07`)
+
 Diagram ini dibagi menjadi dua bagian yang merepresentasikan pemantauan ruang secara *real-time* dan simulasi perangkat lunak tanpa perangkat keras IoT fisik:
+
 - **Bagian A (Pantau Digital Twin 2D - `UC-06`):**
   1. Pengguna memilih ruang kelas pada tampilan antarmuka denah 2D.
   2. API mengambil status terkini ruang (kosong/terisi), kapasitas kursi, serta status fasilitas virtual (lampu, AC, proyektor) dari Database.
   3. Frontend merender visualisasi Digital Twin 2D secara interaktif. *(Catatan: Dosen juga dapat mengakses alur Bagian A dengan hak akses Read-Only).*
+
 - **Bagian B (Simulasi Okupansi & Sensor Virtual - `UC-07`):**
   1. Administrator atau Pengelola Fasilitas mengatur parameter simulasi seperti jumlah peserta di dalam kelas, kondisi suhu/cahaya virtual, atau mengubah status perangkat virtual.
   2. **Simulation Engine** memproses kalkulasi rasio okupansi dan respons sensor/perangkat virtual, lalu mencatat status terbaru serta log simulasi ke Database.
@@ -259,12 +377,15 @@ Diagram ini dibagi menjadi dua bagian yang merepresentasikan pemantauan ruang se
 
 ---
 
-###  4️ Penjelasan SD-04: Ketersediaan Ruang & Dashboard Analitik Utilisasi (`UC-05` & `UC-08`)
+### 4. Penjelasan SD-04: Ketersediaan Ruang & Dashboard Analitik Utilisasi (`UC-05` & `UC-08`)
+
 Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian ruang:
+
 - **Skenario 1 (Cek Ketersediaan Ruang & Jadwal - `UC-05`):**
   1. **Dosen** memfilter pencarian berdasarkan waktu, kapasitas ruangan, atau ruang kelas tertentu.
   2. Backend memvalidasi JWT (hak akses *Read-Only*) dan melakukan *query* terhadap ruang yang kosong maupun terjadwal beserta status fasilitas virtualnya.
   3. Sistem menampilkan daftar ruang yang siap digunakan untuk kegiatan perkuliahan.
+
 - **Skenario 2 (Dashboard Analitik Utilisasi - `UC-08`):**
   1. **Pengelola Fasilitas Kampus** (atau Administrator) membuka menu Dashboard Analitik.
   2. **Analytics Service** mengambil data histori jadwal kuliah dan log simulasi okupansi dari Database.
@@ -272,10 +393,10 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-##   7. Pemetaan Sequence Diagram terhadap Use Case
+## 7. Pemetaan Sequence Diagram terhadap Use Case
 
 | Kode Diagram | Judul Sequence Diagram | Use Case Terkait | Aktor Terlibat |
-|---|---|---|---|
+|:---:|:---|:---:|:---|
 | **SD-01** | Login & Autentikasi RBAC | `UC-01` | Administrator, Dosen, Pengelola Fasilitas |
 | **SD-02** | Kelola Jadwal Kuliah & Validasi Konflik | `UC-03`, `UC-09` | Administrator |
 | **SD-03** | Pantau Digital Twin 2D & Simulasi Virtual | `UC-06`, `UC-07` | Administrator, Pengelola Fasilitas (serta Dosen untuk monitoring `UC-06`) |
@@ -285,10 +406,10 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-##   8. Keterangan Simbol Sequence Diagram
+## 8. Keterangan Simbol Sequence Diagram
 
 | Simbol / Sintaks | Nama | Penjelasan |
-|---|---|---|
+|:---|:---|:---|
 | `actor` | **Actor** | Entitas pengguna eksternal yang berinteraksi dengan sistem. |
 | `participant` | **Lifeline / Object** | Komponen atau layanan di dalam sistem yang saling bertukar pesan. |
 | `->>` | **Synchronous Message** | Pengiriman permintaan/pesan dari satu komponen ke komponen lainnya. |
@@ -299,9 +420,10 @@ Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian rua
 
 ---
 
-##   9. Tujuan Sequence Diagram
+## 9. Tujuan Sequence Diagram
 
 Sequence Diagram ini dibuat untuk:
+
 - Menggambarkan alur komunikasi antar objek dan layanan sistem secara kronologis berdasarkan waktu.
 - Menjelaskan bagaimana mekanisme autentikasi **JWT** dan **RBAC** diterapkan pada setiap permintaan API.
 - Memperlihatkan proses validasi konflik jadwal otomatis (`UC-09`) sebelum data disimpan ke database.
@@ -312,7 +434,7 @@ Sequence Diagram ini dibuat untuk:
 
 <div align="center">
 
-###   SMART CLASSROOM DIGITAL TWIN SYSTEM
+### SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Smart Campus | Digital Twin Project*
 
