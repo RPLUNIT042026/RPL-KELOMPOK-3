@@ -1,14 +1,5 @@
 <div align="center">
-
-# 🔄 ACTIVITY DIAGRAM
-### Smart Classroom Digital Twin System
-
-![Domain](https://img.shields.io/badge/Domain-Smart%20Classroom-06B6D4?style=for-the-badge)
-![Architecture](https://img.shields.io/badge/System-Digital%20Twin%20%2B%20IoT-8B5CF6?style=for-the-badge)
-![Diagram](https://img.shields.io/badge/UML-Activity%20Diagram-EC4899?style=for-the-badge)
-![Year](https://img.shields.io/badge/Year-2026-10B981?style=for-the-badge)
-
-</div>
+<img src="./assets/UML/1.jpg" width="100%" alt="Smart Classroom Digital Twin System"><br>
 
 > **📌 Ringkasan Dokumen:** Activity Diagram ini menggambarkan alur kerja end-to-end antara **Admin/Dosen**, **Sistem Smart Classroom**, **Sensor IoT**, dan **Perangkat IoT**—mulai dari autentikasi akun, pemantauan kondisi ruang kelas secara *real-time*, pembaruan visualisasi *Digital Twin*, penanganan kondisi abnormal, hingga kontrol perangkat dan *logout*.
 
