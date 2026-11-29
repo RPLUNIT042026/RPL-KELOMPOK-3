@@ -134,8 +134,10 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 <div align="center">
 
-**SMART CLASSROOM DIGITAL TWIN SYSTEM**
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
 
-*Digital Innovation for Smarter Campus Management*
+*Smart Campus | Digital Twin Project*
+
+**INFORMATIKA TEAM © 2026**
 
 </div>
