@@ -1,4 +1,3 @@
-
 # ACTIVITY DIAGRAM
 # SMART CLASSROOM DIGITAL TWIN SYSTEM
 
@@ -185,12 +184,9 @@ Keterangan simbol digunakan untuk menjelaskan bentuk dan fungsi setiap simbol ya
 | 1 | 🟢 `((Mulai))` | **Start State** | Menandai awal aktivitas atau proses sistem. |
 | 2 | 🔴 `(((Selesai)))` | **End State** | Menandai akhir aktivitas atau proses sistem. |
 | 3 | 🟦 `Subgraph` | **Swimlane** | Membagi aktivitas berdasarkan aktor atau komponen sistem. |
-| 4 | 🔵 `[Aktivitas]` | **Activity** | Menunjukkan kegiatan atau proses yang dilakukan. |
-| 5 | 🟡 `{Kondisi?}` | **Decision** | Menunjukkan percabangan alur berdasarkan kondisi tertentu. |
+| 4 | ▭ `[Aktivitas]` | **Activity** | Menunjukkan kegiatan atau proses yang dilakukan. |
+| 5 | ◆ `{Kondisi?}` | **Decision** | Menunjukkan percabangan alur berdasarkan kondisi tertentu. |
 | 6 | ➡️ `A --> B` | **Transition** | Menunjukkan arah perpindahan dari satu aktivitas ke aktivitas lainnya. |
-| 7 | ▰ `Fork / Join` | **Fork / Join** | Menunjukkan pemisahan atau penggabungan aktivitas paralel. |
-
-**Catatan:** Mermaid menggunakan flowchart untuk mendekati notasi UML Activity Diagram. Swimlane dibuat menggunakan `subgraph`, sedangkan simbol Fork/Join UML berupa bar tebal tidak direpresentasikan secara persis oleh Mermaid.
 
 ---
 
