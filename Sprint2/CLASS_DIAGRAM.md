@@ -1,10 +1,9 @@
 # CLASS DIAGRAM
 ## Smart Classroom Digital Twin System
 
+Class Diagram ini menggambarkan struktur kelas, atribut, method, serta hubungan antarobjek dalam sistem Smart Classroom Digital Twin.
+
 ```mermaid
----
-title: Class Diagram - Smart Classroom Digital Twin System
----
 classDiagram
 direction TB
 
@@ -124,52 +123,50 @@ class AuthService {
     +logout()
 }
 
-%% Pewarisan aktor
+%% INHERITANCE
 Pengguna <|-- Administrator
 Pengguna <|-- Dosen
 Pengguna <|-- PengelolaFasilitas
 
-%% Relasi pengguna dan jadwal
+%% ASSOCIATION
 Dosen "1" --> "0..*" JadwalKuliah : mengajar
-
-%% Relasi jadwal
 MataKuliah "1" --> "0..*" JadwalKuliah : memiliki
 RuangKelas "1" --> "0..*" JadwalKuliah : digunakan
 
-%% Relasi ruang dan perangkat virtual
+%% COMPOSITION
 RuangKelas "1" *-- "0..*" PerangkatVirtual : memiliki
-
-%% Relasi simulasi dan sensor
-RuangKelas "1" --> "0..*" SimulasiOkupansi : disimulasikan
 SimulasiOkupansi "1" *-- "0..*" DataSensor : menghasilkan
 
-%% Relasi layanan sistem
+%% SIMULATION RELATIONSHIP
+RuangKelas "1" --> "0..*" SimulasiOkupansi : disimulasikan
+
+%% DEPENDENCY
 JadwalKuliah ..> ValidasiJadwal : divalidasi
 AuthService ..> Pengguna : autentikasi
 AnalitikUtilisasi ..> RuangKelas : mengambil data
 AnalitikUtilisasi ..> JadwalKuliah : menganalisis
 AnalitikUtilisasi ..> SimulasiOkupansi : mengolah
 
-%% Relasi administrator
+%% ADMINISTRATOR ACCESS
 Administrator ..> RuangKelas : mengelola
 Administrator ..> JadwalKuliah : mengelola
 Administrator ..> Pengguna : mengelola
 
-%% Relasi pengelola fasilitas
+%% FACILITY MANAGER ACCESS
 PengelolaFasilitas ..> SimulasiOkupansi : menjalankan
 PengelolaFasilitas ..> PerangkatVirtual : memantau
 PengelolaFasilitas ..> AnalitikUtilisasi : melihat
 
-%% Relasi dosen
+%% LECTURER ACCESS
 Dosen ..> RuangKelas : melihat ketersediaan
 Dosen ..> PerangkatVirtual : memantau
 
-%% Styling Navy Blue
-classDef navy fill:#142D4E,color:#FFFFFF,stroke:#315B89,stroke-width:2px
-classDef service fill:#DCE8F6,color:#142D4E,stroke:#315B89,stroke-width:2px
-classDef actor fill:#1C3F68,color:#FFFFFF,stroke:#527EAE,stroke-width:2px
+%% NAVY BLUE STYLING
+classDef navy fill:#142D4E,color:#FFFFFF,stroke:#315B89,stroke-width:2px;
+classDef actor fill:#1C3F68,color:#FFFFFF,stroke:#527EAE,stroke-width:2px;
+classDef service fill:#DCE8F6,color:#142D4E,stroke:#315B89,stroke-width:2px;
 
-class Pengguna,RuangKelas,JadwalKuliah,MataKuliah,PerangkatVirtual,SimulasiOkupansi,DataSensor navy
-class Administrator,Dosen,PengelolaFasilitas actor
-class ValidasiJadwal,AnalitikUtilisasi,AuthService service
+class Pengguna,RuangKelas,JadwalKuliah,MataKuliah,PerangkatVirtual,SimulasiOkupansi,DataSensor navy;
+class Administrator,Dosen,PengelolaFasilitas actor;
+class ValidasiJadwal,AnalitikUtilisasi,AuthService service;
 ```
