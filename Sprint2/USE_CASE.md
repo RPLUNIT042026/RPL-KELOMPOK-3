@@ -6,7 +6,7 @@
 > Sistem Smart Classroom Digital Twin merepresentasikan ruang kuliah secara digital tanpa menggunakan perangkat keras IoT fisik. Seluruh data kondisi ruang, okupansi, dan perangkat virtual (lampu, AC, proyektor) disimulasikan oleh perangkat lunak serta dilindungi autentikasi JWT dan Role-Based Access Control (RBAC).
 
 ---
-## Diagram Use Case
+## 1. Diagram Use Case
 
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
