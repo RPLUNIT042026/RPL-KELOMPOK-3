@@ -11,7 +11,7 @@
 
 ## 1. Komponen & Arsitektur Interaksi
 
-Seluruh interaksi pada sistem dibagi ke dalam tiga lapisan utama agar pemisahan tanggung jawab (*separation of concerns*) tetap terstruktur:
+Interaksi pada sistem dibagi ke dalam tiga lapisan utama agar pembagian tugas antar komponen tetap terstruktur:
 
 | Lapisan | Komponen | Tanggung Jawab |
 |---|---|---|
@@ -24,42 +24,12 @@ Seluruh interaksi pada sistem dibagi ke dalam tiga lapisan utama agar pemisahan 
 ## 2. SD-01 — Login & Autentikasi RBAC (`UC-01`)
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "actorBkg": "#FFFFFF",
-    "actorBorder": "#2563EB",
-    "actorTextColor": "#0F172A",
-    "actorLineColor": "#94A3B8",
-    "signalColor": "#1E3A8A",
-    "signalTextColor": "#0F172A",
-    "labelBoxBkgColor": "#1E3A8A",
-    "labelBoxBorderColor": "#1E3A8A",
-    "labelTextColor": "#FFFFFF",
-    "loopTextColor": "#1E293B",
-    "noteBkgColor": "#F8FAFC",
-    "noteBorderColor": "#64748B",
-    "noteTextColor": "#0F172A",
-    "activationBkgColor": "#DBEAFE",
-    "activationBorderColor": "#2563EB",
-    "sequenceNumberColor": "#FFFFFF",
-    "textColor": "#0F172A",
-    "fontFamily": "Inter, Arial, sans-serif",
-    "fontSize": "13px"
-  }
-}}%%
 sequenceDiagram
     autonumber
-    box rgb(241, 245, 249) Client Tier
-        actor User as Pengguna
-        participant UI as Web Frontend
-    end
-    box rgb(239, 246, 255) Security Tier
-        participant Auth as Auth & RBAC
-    end
-    box rgb(240, 253, 244) Data Tier
-        participant DB as Database
-    end
+    actor User as Pengguna
+    participant UI as Web Frontend
+    participant Auth as Auth & RBAC
+    participant DB as Database
 
     User->>UI: Input username & password
     activate UI
@@ -88,43 +58,13 @@ sequenceDiagram
 ## 3. SD-02 — Kelola Jadwal & Validasi Konflik Otomatis (`UC-03`, `UC-09`)
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "actorBkg": "#FFFFFF",
-    "actorBorder": "#2563EB",
-    "actorTextColor": "#0F172A",
-    "actorLineColor": "#94A3B8",
-    "signalColor": "#1E3A8A",
-    "signalTextColor": "#0F172A",
-    "labelBoxBkgColor": "#1E3A8A",
-    "labelBoxBorderColor": "#1E3A8A",
-    "labelTextColor": "#FFFFFF",
-    "loopTextColor": "#1E293B",
-    "noteBkgColor": "#F8FAFC",
-    "noteBorderColor": "#64748B",
-    "noteTextColor": "#0F172A",
-    "activationBkgColor": "#DBEAFE",
-    "activationBorderColor": "#2563EB",
-    "sequenceNumberColor": "#FFFFFF",
-    "textColor": "#0F172A",
-    "fontFamily": "Inter, Arial, sans-serif",
-    "fontSize": "13px"
-  }
-}}%%
 sequenceDiagram
     autonumber
-    box rgb(241, 245, 249) Client Tier
-        actor Admin as Administrator
-        participant UI as Halaman Jadwal
-    end
-    box rgb(239, 246, 255) Application Tier
-        participant API as Backend API
-        participant Validator as Schedule Validator
-    end
-    box rgb(240, 253, 244) Data Tier
-        participant DB as Database
-    end
+    actor Admin as Administrator
+    participant UI as Halaman Jadwal
+    participant API as Backend API
+    participant Validator as Schedule Validator
+    participant DB as Database
 
     Admin->>UI: Input / ubah data jadwal kuliah
     activate UI
@@ -133,15 +73,13 @@ sequenceDiagram
     API->>API: Verifikasi JWT & Role Admin
 
     alt Hak Akses Valid
-        rect rgba(219, 234, 254, 0.35)
-            Note over API,DB: Validasi Konflik Jadwal Otomatis (UC-09)
-            API->>Validator: Cek bentrok ruang & dosen
-            activate Validator
-            Validator->>DB: Query jadwal pada waktu terkait
-            activate DB
-            DB-->>Validator: Daftar jadwal eksisting
-            deactivate DB
-        end
+        Note over API,DB: Validasi Konflik Jadwal Otomatis (UC-09)
+        API->>Validator: Cek bentrok ruang & dosen
+        activate Validator
+        Validator->>DB: Query jadwal pada waktu terkait
+        activate DB
+        DB-->>Validator: Daftar jadwal eksisting
+        deactivate DB
 
         alt Konflik Ditemukan
             Validator-->>API: Konflik terdeteksi
@@ -171,87 +109,54 @@ sequenceDiagram
 ## 4. SD-03 — Digital Twin 2D & Simulasi Virtual (`UC-06`, `UC-07`)
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "actorBkg": "#FFFFFF",
-    "actorBorder": "#2563EB",
-    "actorTextColor": "#0F172A",
-    "actorLineColor": "#94A3B8",
-    "signalColor": "#1E3A8A",
-    "signalTextColor": "#0F172A",
-    "labelBoxBkgColor": "#1E3A8A",
-    "labelBoxBorderColor": "#1E3A8A",
-    "labelTextColor": "#FFFFFF",
-    "loopTextColor": "#1E293B",
-    "noteBkgColor": "#F8FAFC",
-    "noteBorderColor": "#64748B",
-    "noteTextColor": "#0F172A",
-    "activationBkgColor": "#DBEAFE",
-    "activationBorderColor": "#2563EB",
-    "sequenceNumberColor": "#FFFFFF",
-    "textColor": "#0F172A",
-    "fontFamily": "Inter, Arial, sans-serif",
-    "fontSize": "13px"
-  }
-}}%%
 sequenceDiagram
     autonumber
-    box rgb(241, 245, 249) Client Tier
-        actor User as Pengelola / Admin
-        participant UI as Digital Twin 2D
-    end
-    box rgb(239, 246, 255) Simulation Tier
-        participant API as Backend API
-        participant Sim as Simulation Engine
-    end
-    box rgb(240, 253, 244) Data Tier
-        participant DB as Database
+    actor User as Pengelola / Admin
+    participant UI as Digital Twin 2D
+    participant API as Backend API
+    participant Sim as Simulation Engine
+    participant DB as Database
+
+    Note over User,DB: Bagian A - Monitoring Kondisi Ruang 2D (UC-06)
+    User->>UI: Pilih ruang kelas pada denah 2D
+    activate UI
+    UI->>API: GET /api/rooms/{id}/digital-twin
+    activate API
+    API->>DB: Ambil status ruang & fasilitas virtual
+    activate DB
+    DB-->>API: Data kondisi ruang terkini
+    deactivate DB
+    API-->>UI: 200 OK (State Digital Twin)
+    deactivate API
+    UI-->>User: Render denah 2D & status perangkat
+    deactivate UI
+
+    Note over User,DB: Bagian B - Simulasi Okupansi & Sensor Virtual (UC-07)
+    User->>UI: Atur parameter okupansi & perangkat virtual
+    activate UI
+    UI->>API: POST /api/rooms/{id}/simulate
+    activate API
+    API->>Sim: Proses simulasi kondisi ruang
+    activate Sim
+    Sim->>Sim: Hitung okupansi, suhu & cahaya virtual
+    Sim->>DB: Simpan status terbaru & log simulasi
+    activate DB
+    DB-->>Sim: Konfirmasi tersimpan
+    deactivate DB
+
+    alt Kondisi Tidak Normal
+        Sim-->>API: Status Warning (Over-capacity / Anomali)
+        API-->>UI: 200 OK + Notifikasi Peringatan
+        UI-->>User: Update denah 2D & tampilkan alert
+    else Kondisi Normal
+        Sim-->>API: Status Normal
+        API-->>UI: 200 OK (State terbaru)
+        UI-->>User: Perbarui visualisasi Digital Twin 2D
     end
 
-    rect rgba(241, 245, 249, 0.45)
-        Note over User,DB: Monitoring Kondisi Ruang 2D (UC-06)
-        User->>UI: Pilih ruang kelas pada denah 2D
-        activate UI
-        UI->>API: GET /api/rooms/{id}/digital-twin
-        activate API
-        API->>DB: Ambil status ruang & fasilitas virtual
-        activate DB
-        DB-->>API: Data kondisi ruang terkini
-        deactivate DB
-        API-->>UI: 200 OK (State Digital Twin)
-        deactivate API
-        UI-->>User: Render denah 2D & status perangkat
-        deactivate UI
-    end
-
-    rect rgba(219, 234, 254, 0.35)
-        Note over User,DB: Simulasi Okupansi & Sensor Virtual (UC-07)
-        User->>UI: Atur parameter okupansi & perangkat virtual
-        activate UI
-        UI->>API: POST /api/rooms/{id}/simulate
-        activate API
-        API->>Sim: Proses simulasi kondisi ruang
-        activate Sim
-        Sim->>Sim: Hitung okupansi, suhu & cahaya virtual
-        Sim->>DB: Simpan status terbaru & log simulasi
-        activate DB
-        DB-->>Sim: Konfirmasi tersimpan
-        deactivate DB
-
-        alt Kondisi Tidak Normal
-            Sim-->>API: Status Warning (Over-capacity / Anomali)
-            API-->>UI: 200 OK + Notifikasi Peringatan
-            UI-->>User: Update denah 2D & tampilkan alert
-        else Kondisi Normal
-            Sim-->>API: Status Normal
-            API-->>UI: 200 OK (State terbaru)
-            UI-->>User: Perbarui visualisasi Digital Twin 2D
-        end
-        deactivate Sim
-        deactivate API
-        deactivate UI
-    end
+    deactivate Sim
+    deactivate API
+    deactivate UI
 ```
 
 ---
@@ -259,14 +164,54 @@ sequenceDiagram
 ## 5. SD-04 — Ketersediaan Ruang & Dashboard Analitik (`UC-05`, `UC-08`)
 
 ```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "actorBkg": "#FFFFFF",
-    "actorBorder": "#2563EB",
-    "actorTextColor": "#0F172A",
-    "actorLineColor": "#94A3B8",
-    "signalColor": "#1E3A8A",
-    "signalTextColor": "#0F172A",
-    "labelBoxBkgColor": "#1E3A8A",
-    "labelBoxBorderColor": "#1E
+sequenceDiagram
+    autonumber
+    actor Dosen as Dosen
+    actor Fasilitas as Pengelola Fasilitas
+    participant UI as Web Frontend
+    participant API as Backend API
+    participant Analytics as Analytics Service
+    participant DB as Database
+
+    Note over Dosen,DB: Skenario 1 - Ketersediaan Ruang & Jadwal (UC-05)
+    Dosen->>UI: Filter waktu, kapasitas, atau ruang
+    activate UI
+    UI->>API: GET /api/rooms/availability
+    activate API
+    API->>DB: Query ruang kosong, kapasitas & fasilitas
+    activate DB
+    DB-->>API: Daftar ruang tersedia
+    deactivate DB
+    API-->>UI: 200 OK
+    deactivate API
+    UI-->>Dosen: Tampilkan ruang tersedia & fasilitas
+    deactivate UI
+
+    Note over Fasilitas,DB: Skenario 2 - Dashboard Analitik Utilisasi (UC-08)
+    Fasilitas->>UI: Buka Dashboard Analitik
+    activate UI
+    UI->>API: GET /api/analytics/utilization
+    activate API
+    API->>Analytics: Proses analitik pemakaian ruang
+    activate Analytics
+    Analytics->>DB: Ambil histori jadwal & log simulasi
+    activate DB
+    DB-->>Analytics: Dataset historis
+    deactivate DB
+    Analytics->>Analytics: Hitung tingkat utilisasi & jam sibuk
+    Analytics-->>API: Hasil metrik & grafik
+    deactivate Analytics
+    API-->>UI: 200 OK
+    deactivate API
+    UI-->>Fasilitas: Tampilkan grafik utilisasi & peak hours
+    deactivate UI
+```
+
+---
+
+## 6. Penjelasan Singkat Alur Diagram
+
+- **SD-01 (Login & RBAC):** Pengguna masuk dengan *username* dan *password*. Sistem memverifikasi akun lalu memberikan **Token JWT** agar tampilan dashboard menyesuaikan *role* (Admin, Dosen, atau Pengelola Fasilitas).
+- **SD-02 (Kelola Jadwal & Cek Konflik):** Admin menginput atau mengubah jadwal kuliah. Sistem otomatis memeriksa potensi bentrok ruang dan dosen (`UC-09`) sebelum menyimpan data ke database.
+- **SD-03 (Digital Twin 2D & Simulasi Virtual):** Pengguna memantau status ruang dan perangkat virtual (lampu, AC, proyektor) pada denah 2D. Admin atau Pengelola Fasilitas dapat menjalankan simulasi okupansi/sensor, dan sistem akan memunculkan peringatan jika terjadi kondisi tidak normal.
+- **SD-04 (Ketersediaan Ruang & Analitik):** Dosen mengecek ruang yang kosong beserta kapasitasnya, sedangkan Pengelola Fasilitas melihat grafi
