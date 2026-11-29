@@ -1,14 +1,5 @@
-
 <div align="center">
-
-# SEQUENCE DIAGRAM
-
-
-*Alur interaksi antar objek dan komponen sistem berdasarkan skenario Use Case*
-
-![Navy](https://img.shields.io/badge/THEME-DEEP_NAVY-172554?style=for-the-badge)
-![Mermaid](https://img.shields.io/badge/DIAGRAM-MERMAID-1E40AF?style=for-the-badge)
-
+  <img src="../assets/UML/3.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
 ---
