@@ -8,7 +8,6 @@
 ---
 
 <img src="./assets/header-use-case-2.png" width="100%" alt="1. Diagram Use Case">
-
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
 ```mermaid
