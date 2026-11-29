@@ -54,9 +54,22 @@ Design System digunakan untuk menjaga konsistensi visual seluruh halaman aplikas
 
 ---
 
-## 🗺️ 03. PETA NAVIGASI & MATRIKS RBAC
+<div align="center">
+
+# 🗺️ 03. PETA NAVIGASI & MATRIKS RBAC
+
+<p>
+  <b style="color:#1E3A8A;">NAVIGATION FLOW & ROLE-BASED ACCESS CONTROL</b>
+</p>
+
+</div>
+
+<div style="background-color:#EFF6FF; border-left:5px solid #1E3A8A; padding:14px; border-radius:8px;">
 
 Peta navigasi menggambarkan hubungan antara proses autentikasi pengguna dengan halaman-halaman utama sistem.
+
+</div>
+
 ### 🔗 Navigation Flow
 
 ```mermaid
@@ -76,11 +89,24 @@ flowchart TD
     G --> J[Room Data]
     G --> K[Accounts & Roles]
     G --> L[Utilization Analytics]
+
+    classDef navy fill:#1E3A8A,stroke:#172554,color:#FFFFFF,stroke-width:2px;
+    classDef blue fill:#2563EB,stroke:#1E40AF,color:#FFFFFF,stroke-width:2px;
+    classDef light fill:#DBEAFE,stroke:#1E3A8A,color:#172554,stroke-width:2px;
+
+    class A,B navy;
+    class C blue;
+    class D,E,F light;
+    class G,H,I,J,K,L navy;
 ```
 
 ### 🔐 Hak Akses Menu per Role
 
-Isi matriks RBAC di sini.
+<div style="background-color:#EFF6FF; border-left:5px solid #1E3A8A; padding:12px; border-radius:8px;">
+
+Matriks Role-Based Access Control (RBAC) menunjukkan pembagian hak akses setiap pengguna berdasarkan peran masing-masing dalam sistem.
+
+</div>
 
 | Kode | Nama Halaman | Administrator | Dosen | Pengelola Fasilitas |
 |---|---|---|---|---|
@@ -91,6 +117,8 @@ Isi matriks RBAC di sini.
 | **M-05** | Kelola Data Ruang Kelas | Full CRUD | - | - |
 | **M-06** | Kelola Akun & Hak Akses | Full CRUD | - | - |
 | **M-07** | Dashboard Analitik Utilisasi | Lihat Analitik | - | Lihat Analitik |
+
+---
 
 ---
 
