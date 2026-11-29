@@ -1,7 +1,6 @@
 <div align="center">
 
 #  CONTEXT DIAGRAM
-## SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Gambaran hubungan sistem dengan aktor eksternal*
 
