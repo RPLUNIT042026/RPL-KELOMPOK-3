@@ -14,12 +14,34 @@
 Diagram konteks merupakan gambaran umum dari Smart Classroom Digital Twin System yang menunjukkan hubungan antara sistem dengan entitas eksternal yang berinteraksi di dalamnya. Sistem ini memiliki tiga aktor utama, yaitu Administrator, Dosen, dan Pengelola Fasilitas Kampus.
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#0B1B33",
+    "primaryColor": "#F5E8C8",
+    "primaryTextColor": "#243047",
+    "primaryBorderColor": "#D9B77A",
+    "lineColor": "#B7D4ED",
+    "secondaryColor": "#DCEAF7",
+    "tertiaryColor": "#E8EEF5",
+    "fontFamily": "Arial",
+    "edgeLabelBackground": "#F5E8C8"
+  },
+  "flowchart": {
+    "htmlLabels": true,
+    "curve": "step",
+    "nodeSpacing": 65,
+    "rankSpacing": 75
+  }
+}}%%
+
 flowchart TD
+
     A["🛡️ Administrator"]
     D["👨‍🏫 Dosen"]
     P["🏢 Pengelola Fasilitas Kampus"]
 
-    S(("💻 Smart Classroom<br/>Digital Twin System"))
+    S(("💻 SMART CLASSROOM<br/>DIGITAL TWIN SYSTEM"))
 
     A -->|"Data ruang, jadwal, pengguna,<br/>dan konfigurasi sistem"| S
     S -->|"Informasi ruang, jadwal,<br/>dan status sistem"| A
@@ -30,10 +52,13 @@ flowchart TD
     P -->|"Permintaan monitoring<br/>dan analisis ruang"| S
     S -->|"Status ruang, simulasi okupansi,<br/>dan analitik pemakaian"| P
 
-    style S fill:#164E83,color:#FFFFFF,stroke:#38BDF8,stroke-width:3px
-    style A fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
-    style D fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
-    style P fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
+    classDef actor fill:#F5E8C8,stroke:#D9B77A,color:#243047,stroke-width:2px;
+    classDef system fill:#DCEAF7,stroke:#78A9D4,color:#142A45,stroke-width:4px;
+
+    class A,D,P actor;
+    class S system;
+
+    linkStyle default stroke:#B7D4ED,stroke-width:2px,color:#FFFFFF;
 ```
 
 ---
