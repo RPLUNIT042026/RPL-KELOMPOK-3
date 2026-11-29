@@ -225,7 +225,7 @@ sequenceDiagram
 
 ##   6. Penjelasan Detail Setiap Sequence Diagram
 
-### 1️⃣ Penjelasan SD-01: Login & Autentikasi RBAC (`UC-01`)
+###  1️ Penjelasan SD-01: Login & Autentikasi RBAC (`UC-01`)
 Diagram ini menjelaskan mekanisme keamanan akses awal bagi seluruh pengguna (**Administrator**, **Dosen**, dan **Pengelola Fasilitas Kampus**):
 1. Pengguna membuka halaman login dan memasukkan `username` serta `password` melalui antarmuka web.
 2. Frontend mengirimkan permintaan autentikasi (`POST /api/auth/login`) ke **Auth & RBAC Service**.
@@ -235,7 +235,7 @@ Diagram ini menjelaskan mekanisme keamanan akses awal bagi seluruh pengguna (**A
 
 ---
 
-### 2️⃣ Penjelasan SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (`UC-03` & `UC-09`)
+###  2️ Penjelasan SD-02: Kelola Jadwal Kuliah & Validasi Konflik Otomatis (`UC-03` & `UC-09`)
 Diagram ini menggambarkan alur penyusunan atau perubahan jadwal perkuliahan oleh **Administrator** yang terhubung langsung dengan relasi `<<include>>` ke **UC-09**:
 1. Administrator mengisi data jadwal baru atau pembaruan jadwal (mata kuliah, dosen pengampu, ruang kelas, dan rentang waktu).
 2. Backend memverifikasi **Token JWT** dan memastikan bahwa pengguna memiliki *role* **Administrator**. Jika tidak sesuai, permintaan ditolak dengan kode `403 Forbidden`.
@@ -246,7 +246,7 @@ Diagram ini menggambarkan alur penyusunan atau perubahan jadwal perkuliahan oleh
 
 ---
 
-### 3️⃣ Penjelasan SD-03: Pantau Digital Twin 2D & Simulasi Virtual (`UC-06` & `UC-07`)
+###  3️ Penjelasan SD-03: Pantau Digital Twin 2D & Simulasi Virtual (`UC-06` & `UC-07`)
 Diagram ini dibagi menjadi dua bagian yang merepresentasikan pemantauan ruang secara *real-time* dan simulasi perangkat lunak tanpa perangkat keras IoT fisik:
 - **Bagian A (Pantau Digital Twin 2D - `UC-06`):**
   1. Pengguna memilih ruang kelas pada tampilan antarmuka denah 2D.
@@ -259,7 +259,7 @@ Diagram ini dibagi menjadi dua bagian yang merepresentasikan pemantauan ruang se
 
 ---
 
-### 4️⃣ Penjelasan SD-04: Ketersediaan Ruang & Dashboard Analitik Utilisasi (`UC-05` & `UC-08`)
+###  4️ Penjelasan SD-04: Ketersediaan Ruang & Dashboard Analitik Utilisasi (`UC-05` & `UC-08`)
 Diagram ini memperlihatkan dua alur layanan informasi dan analisis pemakaian ruang:
 - **Skenario 1 (Cek Ketersediaan Ruang & Jadwal - `UC-05`):**
   1. **Dosen** memfilter pencarian berdasarkan waktu, kapasitas ruangan, atau ruang kelas tertentu.
