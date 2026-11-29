@@ -7,7 +7,7 @@
 
 ---
 
-## 📐 1. Diagram Use Case
+<img src="./assets/header-use-case.png" width="100%" alt="1. Diagram Use Case">
 
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
