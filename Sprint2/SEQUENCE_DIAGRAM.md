@@ -1,7 +1,7 @@
 <div align="center">
 
 #   SEQUENCE DIAGRAM
-## SMART CLASSROOM DIGITAL TWIN SYSTEM
+
 
 *Alur interaksi antar objek dan komponen sistem berdasarkan skenario Use Case*
 
