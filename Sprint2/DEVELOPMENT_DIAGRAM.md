@@ -15,13 +15,13 @@ Development diagram menunjukkan tahapan pengembangan Smart Classroom Digital Twi
 
 ```mermaid
 flowchart TD
-    T1["📋 1. Perencanaan<br/>Tujuan, ruang lingkup,<br/>dan tim proyek"]
-    T2["🔎 2. Analisis Kebutuhan<br/>Aktor, kebutuhan fungsional,<br/>dan hak akses"]
-    T3["📐 3. Perancangan<br/>Rancangan sistem,<br/>alur, dan antarmuka"]
-    T4["💻 4. Implementasi<br/>Pembuatan frontend,<br/>backend, dan database"]
-    T5["🧪 5. Pengujian<br/>Uji fungsi, validasi,<br/>dan hak akses"]
-    T6["🚀 6. Deployment<br/>Peluncuran ke server<br/>dan akses pengguna"]
-    T7["🔧 7. Pemeliharaan<br/>Perbaikan dan<br/>pengembangan lanjutan"]
+    T1[" 1. Perencanaan<br/>Tujuan, ruang lingkup,<br/>dan tim proyek"]
+    T2[" 2. Analisis Kebutuhan<br/>Aktor, kebutuhan fungsional,<br/>dan hak akses"]
+    T3[" 3. Perancangan<br/>Rancangan sistem,<br/>alur, dan antarmuka"]
+    T4[" 4. Implementasi<br/>Pembuatan frontend,<br/>backend, dan database"]
+    T5[" 5. Pengujian<br/>Uji fungsi, validasi,<br/>dan hak akses"]
+    T6[" 6. Deployment<br/>Peluncuran ke server<br/>dan akses pengguna"]
+    T7[" 7. Pemeliharaan<br/>Perbaikan dan<br/>pengembangan lanjutan"]
 
     T1 --> T2 --> T3 --> T4 --> T5 --> T6 --> T7
 
@@ -63,13 +63,13 @@ Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Seti
 
 | Tahap | Kegiatan | Keluaran |
 |---|---|---|
-| 📋 **1. Perencanaan** | Menentukan tujuan sistem, ruang lingkup, anggota tim, dan jadwal proyek. | Proposal dan jadwal proyek |
-| 🔎 **2. Analisis Kebutuhan** | Mengidentifikasi aktor (Administrator, Dosen, Pengelola Fasilitas Kampus), kebutuhan fungsional, dan hak akses (RBAC). | Context Diagram dan Use Case Diagram |
-| 📐 **3. Perancangan** | Merancang alur sistem, urutan interaksi antar komponen, penempatan komponen, dan tampilan antarmuka. | System Flowchart, Sequence Diagram, Deployment Diagram |
-| 💻 **4. Implementasi** | Membuat frontend, backend API, dan database sesuai rancangan. | Kode aplikasi web dan database |
-| 🧪 **5. Pengujian** | Menguji fitur, validasi input, pengecekan bentrok jadwal, dan pembatasan hak akses. | Hasil uji dan laporan perbaikan |
-| 🚀 **6. Deployment** | Meluncurkan sistem ke server agar bisa diakses lewat browser. | Sistem aktif dan panduan pengguna |
-| 🔧 **7. Pemeliharaan** | Memperbaiki masalah setelah sistem dipakai dan menambah fitur baru. | Catatan perbaikan dan versi baru |
+|  **1. Perencanaan** | Menentukan tujuan sistem, ruang lingkup, anggota tim, dan jadwal proyek. | Proposal dan jadwal proyek |
+|  **2. Analisis Kebutuhan** | Mengidentifikasi aktor (Administrator, Dosen, Pengelola Fasilitas Kampus), kebutuhan fungsional, dan hak akses (RBAC). | Context Diagram dan Use Case Diagram |
+|  **3. Perancangan** | Merancang alur sistem, urutan interaksi antar komponen, penempatan komponen, dan tampilan antarmuka. | System Flowchart, Sequence Diagram, Deployment Diagram |
+|  **4. Implementasi** | Membuat frontend, backend API, dan database sesuai rancangan. | Kode aplikasi web dan database |
+|  **5. Pengujian** | Menguji fitur, validasi input, pengecekan bentrok jadwal, dan pembatasan hak akses. | Hasil uji dan laporan perbaikan |
+|  **6. Deployment** | Meluncurkan sistem ke server agar bisa diakses lewat browser. | Sistem aktif dan panduan pengguna |
+|  **7. Pemeliharaan** | Memperbaiki masalah setelah sistem dipakai dan menambah fitur baru. | Catatan perbaikan dan versi baru |
 
 ###  Jalur Umpan Balik
 
