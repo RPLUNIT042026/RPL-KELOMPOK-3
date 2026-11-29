@@ -80,7 +80,7 @@ GitHub: <a href="https://github.com/agilramadhannn">@agilramadhannn</a><br><br>
 <td>
 <b>Al Ichsan Irawadi</b><br>
 <code>240504120</code><br>
-GitHub: <a href="https://github.com/al-ichsan">@al-ichsan</a><br><br>
+GitHub: <a href="https://github.com/al-ichsan">@alichsanirawadi</a><br><br>
 🚀 Kru 05
 </td>
 </tr>
