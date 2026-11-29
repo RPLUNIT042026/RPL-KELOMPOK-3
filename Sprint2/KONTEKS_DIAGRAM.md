@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧩 CONTEXT DIAGRAM
+#  CONTEXT DIAGRAM
 ## SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Gambaran hubungan sistem dengan aktor eksternal*
@@ -9,7 +9,7 @@
 
 ---
 
-## 📌 1. Diagram Konteks
+##  1. Diagram Konteks
 
 Diagram konteks merupakan gambaran umum dari Smart Classroom Digital Twin System yang menunjukkan hubungan antara sistem dengan entitas eksternal yang berinteraksi di dalamnya. Sistem ini memiliki tiga aktor utama, yaitu Administrator, Dosen, dan Pengelola Fasilitas Kampus.
 
@@ -54,9 +54,9 @@ Diagram konteks di atas memperlihatkan hubungan antara sistem dengan tiga aktor 
 
 ---
 
-## 🔄 3. Penjelasan Alur Diagram Konteks
+##   3. Penjelasan Alur Diagram Konteks
 
-### 1️⃣ Administrator ↔ Sistem
+###  1️ Administrator ↔ Sistem
 
 Administrator berinteraksi langsung dengan sistem untuk melakukan pengelolaan data utama aplikasi.
 
@@ -76,7 +76,7 @@ Administrator dapat menambahkan, mengubah, dan mengelola data yang diperlukan ag
 
 ---
 
-### 2️⃣ Dosen ↔ Sistem
+###  2️ Dosen ↔ Sistem
 
 Dosen menggunakan sistem untuk mendapatkan informasi yang berkaitan dengan kegiatan perkuliahan dan ketersediaan ruang.
 
@@ -95,7 +95,7 @@ Melalui sistem ini, dosen dapat memperoleh informasi ruang dan jadwal kuliah sec
 
 ---
 
-### 3️⃣ Pengelola Fasilitas Kampus ↔ Sistem
+###  3️ Pengelola Fasilitas Kampus ↔ Sistem
 
 Pengelola Fasilitas Kampus menggunakan sistem untuk memantau dan menganalisis pemanfaatan ruang kelas.
 
@@ -115,7 +115,7 @@ Informasi tersebut membantu pengelola dalam mengetahui pola pemanfaatan ruang ke
 
 ---
 
-## ⚙️ 4. Alur Kerja Sistem Secara Keseluruhan
+##   4. Alur Kerja Sistem Secara Keseluruhan
 
 1. **Administrator memasukkan data** ruang kelas, jadwal kuliah, pengguna, dan konfigurasi sistem.
 2. **Sistem mengolah dan menyimpan data** yang telah dimasukkan untuk digunakan pada fitur-fitur aplikasi.
@@ -126,7 +126,7 @@ Informasi tersebut membantu pengelola dalam mengetahui pola pemanfaatan ruang ke
 
 ---
 
-## 🎯 5. Tujuan Diagram Konteks
+##   5. Tujuan Diagram Konteks
 
 Diagram konteks ini dibuat untuk:
 
@@ -140,7 +140,7 @@ Diagram konteks ini dibuat untuk:
 
 <div align="center">
 
-### 🌐 SMART CLASSROOM DIGITAL TWIN SYSTEM
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Smart Campus | Digital Twin Project*
 
