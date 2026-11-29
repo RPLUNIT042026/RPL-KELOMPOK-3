@@ -103,18 +103,19 @@ Project ini dikembangkan dengan beberapa tujuan:
 
 <img src="https://skillicons.dev/icons?i=vscode,github,html,python,css,js" />
 
-<br><br>
+<br>
 
 <img src="https://img.shields.io/badge/Code%20Editor-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode">
 <img src="https://img.shields.io/badge/Version%20Control-GitHub-181717?style=for-the-badge&logo=github">
 
-<div align="center">
+<br>
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=20&duration=3000&pause=1200&color=FFFFFF&center=true&vCenter=true&width=650&height=50&lines=THANK+YOU+FOR+VISITING!;SMART+CLASSROOM+DIGITAL+TWIN;INNOVATION+MEETS+EDUCATION." alt="Closing Animation">
 
-<br><br>
+<br>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=082043&height=110&section=footer&text=REKAYASA%20PERANGKAT%20LUNAK&fontSize=20&fontColor=FFFFFF&fontAlignY=55" width="100%" alt="Footer">
+<img src="./assets/header_bawah.png" width="100%" alt="Smart Classroom Digital Twin System">
 
 INFORMATIKA TEAM © 2026
+
 </div>
