@@ -1,130 +1,115 @@
 
 <div align="center">
 
-# 🎭 USE CASE DIAGRAM
-### SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*Gambaran fungsi sistem berdasarkan hak akses pengguna*
+# 🎭 DIAGRAM ALUR SISTEM
+## SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 </div>
 
----
-
-## 📌 Diagram Use Case
-
 ```mermaid
-usecaseDiagram
-    direction LR
+flowchart TD
 
-    actor Admin as Administrator
-    actor Dosen
-    actor Pengelola as "Pengelola Fasilitas Kampus"
+    Admin["Administrator"]
+    Dosen["Dosen"]
+    Pengelola["Pengelola Fasilitas Kampus"]
 
-    rectangle "Smart Classroom Digital Twin System" {
+    subgraph SYS["SMART CLASSROOM DIGITAL TWIN SYSTEM"]
 
-        (Mengelola Data Ruang Kelas) as UC1
-        (Mengelola Jadwal Kuliah) as UC2
-        (Validasi Bentrok Jadwal) as UC3
-        (Mengelola Data Pengguna) as UC4
-        (Mengatur Konfigurasi Sistem) as UC5
+        A["Mengelola Data Ruang Kelas"]
+        B["Mengelola Jadwal Kuliah"]
+        C["Validasi Bentrok Jadwal"]
+        D["Mengelola Data Pengguna"]
+        E["Mengatur Konfigurasi Sistem"]
 
-        (Melihat Digital Twin Ruang) as UC6
-        (Simulasi Okupansi) as UC7
-        (Melihat Fasilitas Virtual) as UC8
+        F["Melihat Digital Twin Ruang"]
+        G["Simulasi Okupansi"]
+        H["Melihat Fasilitas Virtual"]
 
-        (Melihat Ruang dan Jadwal Tersedia) as UC9
-        (Memantau Kondisi Ruang) as UC10
-        (Melihat Analitik Pemakaian Ruang) as UC11
+        I["Melihat Ruang dan Jadwal Tersedia"]
+        J["Memantau Kondisi Ruang"]
+        K["Melihat Analitik Pemakaian Ruang"]
 
-        UC2 ..> UC3 : <<include>>
-        UC10 ..> UC7 : <<include>>
-        UC11 ..> UC7 : <<include>>
-    }
+        B --> C
+        J --> G
+        K --> G
+    end
 
-    Admin --> UC1
-    Admin --> UC2
-    Admin --> UC4
-    Admin --> UC5
-    Admin --> UC6
-    Admin --> UC7
-    Admin --> UC8
+    Admin --> A
+    Admin --> B
+    Admin --> D
+    Admin --> E
+    Admin --> F
+    Admin --> G
+    Admin --> H
 
-    Dosen --> UC9
-    Dosen --> UC6
-    Dosen --> UC8
+    Dosen --> I
+    Dosen --> F
+    Dosen --> H
 
-    Pengelola --> UC6
-    Pengelola --> UC7
-    Pengelola --> UC10
-    Pengelola --> UC11
+    Pengelola --> F
+    Pengelola --> G
+    Pengelola --> J
+    Pengelola --> K
+
+    classDef actor fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
+    classDef feature fill:#ecfeff,stroke:#0891b2,color:#164e63,stroke-width:1.5px;
+    class Admin,Dosen,Pengelola actor;
+    class A,B,C,D,E,F,G,H,I,J,K feature;
+    style SYS fill:#f0f9ff,stroke:#0284c7,stroke-width:3px,color:#075985
 ```
 
 ---
 
-## 📖 Penjelasan Diagram Use Case
+## 2. Penjelasan Diagram
 
-Diagram use case Smart Classroom Digital Twin System menggambarkan fungsi-fungsi yang dapat digunakan oleh setiap aktor dalam sistem. Setiap aktor memiliki hak akses yang berbeda sesuai dengan tugas dan kebutuhannya.
+Diagram alur di atas menggambarkan fungsi-fungsi yang terdapat pada Smart Classroom Digital Twin System serta hubungan antara tiga aktor dengan fitur yang dapat digunakan di dalam sistem.
 
-### 👥 Aktor dan Fungsinya
+### 👥 Aktor dan aktivitasnya
 
-| Aktor | Fungsi |
+| Aktor | Aktivitas |
 |---|---|
-| 🛡️ Administrator | Mengelola data ruang kelas, jadwal kuliah, pengguna, konfigurasi sistem, serta fitur simulasi dan digital twin. |
+| 🛡️ Administrator | Mengelola data ruang kelas, jadwal kuliah, data pengguna, konfigurasi sistem, digital twin, simulasi okupansi, dan fasilitas virtual. |
 | 👨‍🏫 Dosen | Melihat ruang dan jadwal tersedia, digital twin ruang, serta fasilitas virtual. |
-| 🏢 Pengelola Fasilitas Kampus | Memantau kondisi ruang, melakukan simulasi okupansi, serta melihat analitik pemakaian ruang. |
+| 🏢 Pengelola Fasilitas Kampus | Melihat digital twin, melakukan simulasi okupansi, memantau kondisi ruang, dan melihat analitik pemakaian ruang. |
+
+## 3. Penjelasan Alur Diagram
+
+### 1. Administrator
+
+Administrator memiliki akses untuk mengelola data utama sistem, meliputi data ruang kelas, jadwal kuliah, pengguna, dan konfigurasi. Administrator juga dapat melihat digital twin ruang, simulasi okupansi, serta fasilitas virtual.
+
+### 2. Dosen
+
+Dosen dapat menggunakan sistem untuk melihat ruang dan jadwal kuliah yang tersedia. Dosen juga dapat melihat digital twin ruang serta informasi fasilitas virtual seperti lampu, AC, dan proyektor.
+
+### 3. Pengelola Fasilitas Kampus
+
+Pengelola fasilitas kampus dapat melihat digital twin ruang, melakukan simulasi okupansi, memantau kondisi ruang, dan melihat analitik pemakaian ruang. Informasi tersebut dapat digunakan untuk mengetahui tingkat pemanfaatan ruang kelas.
+
+### 4. Validasi Bentrok Jadwal
+
+Pada proses pengelolaan jadwal kuliah, sistem melakukan validasi bentrok jadwal untuk memastikan tidak ada jadwal perkuliahan yang menggunakan ruangan yang sama pada waktu yang bersamaan.
+
+### 5. Simulasi Okupansi
+
+Simulasi okupansi digunakan untuk memperkirakan jumlah pengguna ruangan dan menentukan status ruang, seperti kosong atau terisi. Data simulasi ini juga dapat mendukung proses pemantauan kondisi ruang dan analitik pemakaian.
 
 ---
 
-## ⚙️ Penjelasan Use Case
+## 4. Fungsi yang Terdapat di dalam Sistem
 
-| Use Case | Penjelasan |
-|---|---|
-| Mengelola Data Ruang Kelas | Menambahkan, mengubah, dan mengelola informasi ruang, kapasitas, dan fasilitas. |
-| Mengelola Jadwal Kuliah | Mengatur jadwal penggunaan ruang kelas untuk kegiatan perkuliahan. |
-| Validasi Bentrok Jadwal | Memeriksa apakah terdapat jadwal yang bertabrakan pada ruangan dan waktu yang sama. |
-| Mengelola Data Pengguna | Mengelola akun pengguna dan hak akses sistem. |
-| Mengatur Konfigurasi Sistem | Mengatur konfigurasi aplikasi sesuai kebutuhan sistem. |
-| Melihat Digital Twin Ruang | Melihat representasi digital ruang kelas dan status ruang. |
-| Simulasi Okupansi | Menyimulasikan jumlah pengguna dan status kosong atau terisi pada ruangan. |
-| Melihat Fasilitas Virtual | Melihat status fasilitas simulasi seperti lampu, AC, dan proyektor. |
-| Melihat Ruang dan Jadwal Tersedia | Melihat informasi ketersediaan ruangan dan jadwal kuliah. |
-| Memantau Kondisi Ruang | Memantau status dan kondisi ruang kelas melalui sistem digital. |
-| Melihat Analitik Pemakaian Ruang | Melihat statistik pemanfaatan ruang dan informasi jam sibuk. |
+| No. | Fungsi | Keterangan |
+|---:|---|---|
+| 1 | Mengelola Data Ruang Kelas | Mengelola profil ruang, kapasitas, dan fasilitas |
+| 2 | Mengelola Jadwal Kuliah | Mengatur jadwal penggunaan ruang |
+| 3 | Validasi Bentrok Jadwal | Memeriksa jadwal yang bertabrakan |
+| 4 | Mengelola Data Pengguna | Mengelola akun dan pengguna |
+| 5 | Mengatur Konfigurasi Sistem | Mengatur konfigurasi aplikasi |
+| 6 | Melihat Digital Twin Ruang | Melihat representasi digital ruang kelas |
+| 7 | Simulasi Okupansi | Simulasi jumlah peserta dan status ruang |
+| 8 | Melihat Fasilitas Virtual | Melihat status lampu, AC, dan proyektor virtual |
+| 9 | Melihat Ruang dan Jadwal Tersedia | Mengetahui ketersediaan ruang dan jadwal |
+| 10 | Memantau Kondisi Ruang | Melihat kondisi ruang melalui sistem digital |
+| 11 | Melihat Analitik Pemakaian Ruang | Menampilkan analisis tingkat penggunaan ruang |
 
----
-
-## 🔗 Penjelasan Relasi Use Case
-
-### `<<include>>` Mengelola Jadwal Kuliah → Validasi Bentrok Jadwal
-
-Ketika administrator mengelola jadwal kuliah, sistem melakukan validasi bentrok jadwal untuk memastikan tidak terjadi penggunaan ruang pada waktu yang bersamaan.
-
-### `<<include>>` Memantau Kondisi Ruang → Simulasi Okupansi
-
-Pemantauan kondisi ruang melibatkan data simulasi okupansi untuk mengetahui status ruang, seperti kosong atau terisi, serta jumlah pengguna yang disimulasikan.
-
-### `<<include>>` Melihat Analitik Pemakaian Ruang → Simulasi Okupansi
-
-Analitik penggunaan ruang memanfaatkan data okupansi simulasi untuk membantu mengetahui tingkat pemanfaatan ruangan dan pola penggunaan ruang kelas.
-
----
-
-## 🎯 Tujuan Diagram Use Case
-
-- Mengidentifikasi fungsi utama sistem.
-- Menjelaskan hak akses masing-masing aktor.
-- Menampilkan interaksi antara aktor dengan sistem.
-- Menjadi dasar dalam pengembangan fitur aplikasi.
-- Membantu proses analisis kebutuhan fungsional.
-
----
-
-<div align="center">
-
-### 🌐 SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*SMART CAMPUS | DIGITAL TWIN PROJECT*
-
-**INFORMATIKA TEAM © 2026**
-
-</div>
+**Catatan:** Diagram ini merupakan diagram alur pemodelan fungsi sistem, bukan notasi UML Use Case murni. Format ini digunakan agar diagram dapat dirender dengan baik oleh GitHub Mermaid, tetapi isi dan fungsi yang dijelaskan tetap berdasarkan use case proyek kalian.
