@@ -10,7 +10,7 @@
 
 <div align="center">
 
-### 🌌 *“FIVE MINDS, ONE MISSION.”*
+###   *“FIVE MINDS, ONE MISSION.”*
 
 </div>
 
