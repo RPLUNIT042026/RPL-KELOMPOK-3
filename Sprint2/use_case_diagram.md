@@ -112,4 +112,3 @@ Simulasi okupansi digunakan untuk memperkirakan jumlah pengguna ruangan dan mene
 | 10 | Memantau Kondisi Ruang | Melihat kondisi ruang melalui sistem digital |
 | 11 | Melihat Analitik Pemakaian Ruang | Menampilkan analisis tingkat penggunaan ruang |
 
-**Catatan:** Diagram ini merupakan diagram alur pemodelan fungsi sistem, bukan notasi UML Use Case murni. Format ini digunakan agar diagram dapat dirender dengan baik oleh GitHub Mermaid, tetapi isi dan fungsi yang dijelaskan tetap berdasarkan use case proyek kalian.
