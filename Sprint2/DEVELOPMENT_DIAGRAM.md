@@ -9,7 +9,7 @@
 
 ---
 
-## 🗺️ 1. Diagram Development
+##  1. Diagram Development
 
 Development diagram menunjukkan tahapan pengembangan Smart Classroom Digital Twin System beserta keluaran (artefak) yang dihasilkan di setiap tahap. Sistem dikembangkan sebagai aplikasi web tanpa perangkat keras IoT fisik, sehingga sensor dan okupansi dibuat melalui simulasi perangkat lunak.
 
@@ -55,11 +55,11 @@ flowchart TD
 
 ---
 
-## 📖 2. Penjelasan Development Diagram
+##  2. Penjelasan Development Diagram
 
 Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Setiap tahap menghasilkan artefak yang menjadi masukan bagi tahap berikutnya, dan ada jalur umpan balik bila ditemukan kesalahan atau kebutuhan baru.
 
-### 🪜 Tahapan Pengembangan
+###  Tahapan Pengembangan
 
 | Tahap | Kegiatan | Keluaran |
 |---|---|---|
@@ -71,14 +71,14 @@ Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Seti
 | 🚀 **6. Deployment** | Meluncurkan sistem ke server agar bisa diakses lewat browser. | Sistem aktif dan panduan pengguna |
 | 🔧 **7. Pemeliharaan** | Memperbaiki masalah setelah sistem dipakai dan menambah fitur baru. | Catatan perbaikan dan versi baru |
 
-### 🔁 Jalur Umpan Balik
+###  Jalur Umpan Balik
 
 | Dari | Ke | Penjelasan |
 |---|---|---|
 | Pengujian | Implementasi | Bila ada kesalahan, kode diperbaiki lalu diuji ulang. |
 | Pemeliharaan | Analisis Kebutuhan | Kebutuhan baru dianalisis kembali sebelum dikembangkan. |
 
-### 🔗 Keterkaitan dengan Fitur Sistem
+###  Keterkaitan dengan Fitur Sistem
 
 | Fitur | Use Case | Dibangun pada Tahap |
 |---|---|---|
@@ -95,7 +95,7 @@ Pengembangan Smart Classroom Digital Twin System dilakukan secara bertahap. Seti
 
 ## 🔍 3. Penjelasan Alur Development Diagram
 
-### 1️⃣ Perencanaan dan Analisis Kebutuhan
+### 1️ Perencanaan dan Analisis Kebutuhan
 
 Tim menentukan tujuan dan ruang lingkup sistem, lalu mengidentifikasi siapa saja yang memakai sistem dan apa yang dibutuhkan masing-masing.
 
@@ -106,7 +106,7 @@ Tim menentukan tujuan dan ruang lingkup sistem, lalu mengidentifikasi siapa saja
 
 ---
 
-### 2️⃣ Perancangan
+### 2️ Perancangan
 
 Kebutuhan yang sudah dianalisis diubah menjadi rancangan sistem.
 
@@ -117,7 +117,7 @@ Kebutuhan yang sudah dianalisis diubah menjadi rancangan sistem.
 
 ---
 
-### 3️⃣ Implementasi dan Pengujian
+### 3️ Implementasi dan Pengujian
 
 Rancangan diwujudkan menjadi aplikasi web, lalu diuji sebelum diluncurkan.
 
@@ -131,13 +131,13 @@ Bila ada kesalahan, pengembangan kembali ke tahap Implementasi untuk perbaikan.
 
 ---
 
-### 4️⃣ Deployment dan Pemeliharaan
+### 4️ Deployment dan Pemeliharaan
 
 Sistem diluncurkan ke server sehingga bisa diakses pengguna lewat browser. Setelah itu tim memperbaiki masalah yang muncul dan menganalisis kebutuhan baru bila ada.
 
 ---
 
-## ⚙️ 4. Alur Kerja Pengembangan Secara Keseluruhan
+##  4. Alur Kerja Pengembangan Secara Keseluruhan
 
 1. **Tim merencanakan proyek** dan menentukan ruang lingkup sistem.
 2. **Tim menganalisis kebutuhan** tiga aktor dan hak akses masing-masing.
@@ -149,7 +149,7 @@ Sistem diluncurkan ke server sehingga bisa diakses pengguna lewat browser. Setel
 
 ---
 
-## 🎯 5. Tujuan Development Diagram
+##  5. Tujuan Development Diagram
 
 Development diagram ini dibuat untuk:
 
@@ -163,7 +163,7 @@ Development diagram ini dibuat untuk:
 
 <div align="center">
 
-### 🏫 SMART CLASSROOM DIGITAL TWIN SYSTEM
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 *Smart Campus | Digital Twin Project*
 
