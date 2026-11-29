@@ -23,12 +23,14 @@
 
 
 ---
-
-## 🧑‍🚀 Kenalan dengan Kru
+<div align="center">
+  
 <img src="./assets/kel.png" width="100%" alt="Smart Classroom Digital Twin System"><br>
 
 
-<h2 align="center">🌐 ABOUT THE PROJECT</h2>
+
+<div align="center">
+<img src="./assets/header_about.png" width="65%" alt="About the Project"/>
 
 **Smart Classroom Digital Twin System** merupakan project pengembangan sistem yang mengangkat konsep Digital Twin dalam lingkungan pendidikan, khususnya ruang kelas perkuliahan.
 
