@@ -250,6 +250,12 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 
 ---
 
-**Dokumentasi Activity Diagram Smart Classroom Digital Twin System**
+<div align="center">
 
-*System Workflow | IoT Monitoring | Digital Twin Visualization | Device Control*
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
+
+*Smart Campus | Digital Twin Project*
+
+**INFORMATIKA TEAM © 2026**
+
+</div>
