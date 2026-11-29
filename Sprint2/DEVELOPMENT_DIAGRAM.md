@@ -1,8 +1,6 @@
 <div align="center">
 
-<div align="center">
-  <img src="../assets/development-header.png.png" width="100%" alt="Development Diagram">
-</div>
+#  DEVELOPMENT DIAGRAM
 
 
 *Gambaran tahapan pengembangan sistem dari perencanaan sampai pemeliharaan*
@@ -164,5 +162,11 @@ Development diagram ini dibuat untuk:
 ---
 
 <div align="center">
-  <img src="/asset/banner_diagram_2.jpeg" alt="Smart Classroom Digital Twin System - Informatika Team 2026" width="100%">
-</div>>
+
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
+
+*Smart Campus | Digital Twin Project*
+
+**INFORMATIKA TEAM © 2026**
+
+</div>
