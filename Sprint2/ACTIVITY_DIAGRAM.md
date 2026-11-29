@@ -206,7 +206,7 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 
 ## 4. Penjelasan Alur Aktivitas Sistem
 
-### 🔐 A. Login Sistem
+###  A. Login Sistem
 
 1. Admin atau Dosen membuka aplikasi Smart Classroom.
 2. Pengguna memasukkan username dan password.
@@ -214,7 +214,7 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 4. Jika akun tidak valid, sistem menampilkan pesan kesalahan dan pengguna diminta memasukkan kembali akun.
 5. Jika akun valid, sistem menampilkan Dashboard.
 
-### 📊 B. Monitoring Ruang Kelas
+###  B. Monitoring Ruang Kelas
 
 1. Pengguna memilih aktivitas monitoring.
 2. Pengguna memilih ruang kelas yang ingin dipantau.
@@ -225,7 +225,7 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 7. Sistem memperbarui model Digital Twin.
 8. Dashboard menampilkan visualisasi kondisi ruang kelas.
 
-### ⚠️ C. Deteksi Kondisi Ruangan
+###  C. Deteksi Kondisi Ruangan
 
 1. Sistem melakukan evaluasi terhadap kondisi ruangan.
 2. Jika kondisi tidak normal, sistem mengirimkan notifikasi peringatan.
@@ -233,7 +233,7 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 4. Pengguna melakukan tindakan perbaikan.
 5. Sistem kembali melakukan monitoring untuk memeriksa kondisi ruangan.
 
-### 🎮 D. Pengendalian Perangkat IoT
+###  D. Pengendalian Perangkat IoT
 
 1. Jika kondisi ruangan normal, pengguna dapat memilih untuk mengontrol perangkat.
 2. Pengguna memilih perangkat kelas yang ingin dikendalikan.
@@ -242,7 +242,7 @@ Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memil
 5. Perangkat mengirimkan status terbaru kepada sistem.
 6. Sistem memperbarui status perangkat dan model Digital Twin.
 
-### 🚪 E. Logout
+###  E. Logout
 
 1. Pengguna memilih menu Logout atau aktivitas Keluar.
 2. Sistem mengakhiri aktivitas pengguna.
