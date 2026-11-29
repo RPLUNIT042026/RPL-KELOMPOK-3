@@ -1,5 +1,5 @@
 
-# 🔄 ACTIVITY DIAGRAM
+# ACTIVITY DIAGRAM
 # SMART CLASSROOM DIGITAL TWIN SYSTEM
 
 Activity Diagram menggambarkan alur aktivitas Admin/Dosen dan sistem dalam melakukan login, monitoring kondisi ruang kelas, visualisasi Digital Twin, pengelolaan perangkat IoT, serta deteksi kondisi lingkungan ruang kelas secara digital.
