@@ -164,11 +164,5 @@ Development diagram ini dibuat untuk:
 ---
 
 <div align="center">
-
-###  SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*Smart Campus | Digital Twin Project*
-
-**INFORMATIKA TEAM © 2026**
-
-</div>
+  <img src="/asset/banner_diagram_2.jpeg" alt="Smart Classroom Digital Twin System - Informatika Team 2026" width="100%">
+</div>>
