@@ -28,59 +28,39 @@
 
 <table>
 <tr>
-<td align="center" width="170">
-<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.27.34.jpeg" alt="Nazua" width="145">
-</td>
-<td>
+<td align="center" width="20%">
+<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.27.34.jpeg" alt="Nazua" width="120"><br><br>
 <b>Nazua</b><br>
 <code>250504128</code><br>
-GitHub: <a href="https://github.com/nazua4868-coder">@nazua4868-coder</a><br><br>
+<a href="https://github.com/nazua4868-coder">@nazua4868-coder</a><br><br>
 🚀 Kru 01
 </td>
-</tr>
-<tr>
-<td align="center" width="170">
-<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.38.50.jpeg" alt="Grace" width="145"> 
-</td>
-<td>
+<td align="center" width="20%">
+<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.38.50.jpeg" alt="Grace Anastasya Siahaan" width="120"><br><br>
 <b>Grace Anastasya Siahaan</b><br>
 <code>250504110</code><br>
-GitHub: <a href="https://github.com/geyesanastasya05-hub">@geyesanastasya05-hub</a><br><br>
+<a href="https://github.com/geyesanastasya05-hub">@geyesanastasya05-hub</a><br><br>
 🚀 Kru 02
 </td>
-</tr>
-<tr>
-<td align="center" width="170">
-<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2002.04.04.jpeg"
-     width="100"
-     alt="Maulana Yoga Syahputra"><br>
-</td>
-<td>
+<td align="center" width="20%">
+<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2002.04.04.jpeg" alt="Maulana Yoga Syahputra" width="120"><br><br>
 <b>Maulana Yoga Syahputra</b><br>
 <code>240504104</code><br>
-GitHub: <a href="https://github.com/Nganggurr">@Nganggurr</a><br><br>
+<a href="https://github.com/Nganggurr">@Nganggurr</a><br><br>
 🚀 Kru 03
 </td>
-</tr>
-<tr>
-<td align="center" width="170">
-<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.27.52.jpeg" width="145" alt="Muhammad Agil Ramadhan">
-</td>
-<td>
+<td align="center" width="20%">
+<img src="../assets/WhatsApp%20Image%202026-11-23%20at%2003.27.52.jpeg" alt="Muhammad Agil Ramadhan" width="120"><br><br>
 <b>Muhammad Agil Ramadhan</b><br>
 <code>240504000</code><br>
-GitHub: <a href="https://github.com/agilramadhannn">@agilramadhannn</a><br><br>
+<a href="https://github.com/agilramadhannn">@agilramadhannn</a><br><br>
 🚀 Kru 04
 </td>
-</tr>
-<tr>
-<td align="center" width="170">
-<img src="https://api.dicebear.com/9.x/adventurer/png?seed=Al%20Ichsan&radius=20&size=200&backgroundColor=4ade80" width="145" alt="Al Ichsan Irawadi">
-</td>
-<td>
+<td align="center" width="20%">
+<img src="https://api.dicebear.com/9.x/adventurer/png?seed=Al%20Ichsan&radius=20&size=200&backgroundColor=4ade80" alt="Al Ichsan Irawadi" width="120"><br><br>
 <b>Al Ichsan Irawadi</b><br>
 <code>240504120</code><br>
-GitHub: <a href="https://github.com/al-ichsan">@alichsanirawadi</a><br><br>
+<a href="https://github.com/al-ichsan">@alichsanirawadi</a><br><br>
 🚀 Kru 05
 </td>
 </tr>
