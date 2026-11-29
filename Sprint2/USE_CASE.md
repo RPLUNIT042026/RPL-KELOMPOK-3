@@ -86,7 +86,7 @@ flowchart LR
 
 ---
 
-## 👥 2. Aktor & Hak Akses (Role-Based Access Control)
+<img src="./assets/header-aktor-hak-akses-2.png" width="100%" alt="2. Aktor & Hak Akses (Role-Based Access Control)">
 
 Tabel berikut menjelaskan pembagian hak akses berdasarkan peran pengguna di dalam sistem.
 
