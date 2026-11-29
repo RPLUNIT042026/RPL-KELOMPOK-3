@@ -1,7 +1,7 @@
 <div align="center">
 
 <div align="center">
-  <img src="../assets/development-header.png" width="100%" alt="Development Diagram">
+  <img src="../assets/development-header.png.png" width="100%" alt="Development Diagram">
 </div>
 
 
