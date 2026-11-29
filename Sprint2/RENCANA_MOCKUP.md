@@ -57,46 +57,30 @@ Design System digunakan untuk menjaga konsistensi visual seluruh halaman aplikas
 ## 🗺️ 03. PETA NAVIGASI & MATRIKS RBAC
 
 Peta navigasi menggambarkan hubungan antara proses autentikasi pengguna dengan halaman-halaman utama sistem.
-
 ### 🔗 Navigation Flow
 
 ```mermaid
 flowchart TD
-    A(["🔐 M-01<br/>HALAMAN LOGIN"])
-    B{"Validasi JWT<br/>& RBAC"}
-    C["👨‍💻 Administrator"]
-    D["👨‍🏫 Dosen"]
-    E["🏢 Pengelola Fasilitas"]
-    F["📊 M-02<br/>DASHBOARD UTAMA"]
+    A[Login] --> B[Autentikasi JWT]
+    B --> C{Validasi Role}
+    C --> D[Administrator]
+    C --> E[Dosen]
+    C --> F[Pengelola Fasilitas]
 
-    A --> B
-    B --> C
-    B --> D
-    B --> E
+    D --> G[Dashboard]
+    E --> G
+    F --> G
 
-    C --> F
-    D --> F
-    E --> F
+    G --> H[Digital Twin 2D & Simulation]
+    G --> I[Availability & Schedule]
+    G --> J[Room Data]
+    G --> K[Accounts & Roles]
+    G --> L[Utilization Analytics]
+```
 
-    F --> G["🖥️ M-03<br/>Digital Twin 2D & Simulasi"]
-    F --> H["📅 M-04<br/>Ketersediaan & Jadwal Kuliah"]
-    F --> I["🏫 M-05<br/>Kelola Data Ruang"]
-    F --> J["👥 M-06<br/>Kelola Akun & Role"]
-    F --> K["📈 M-07<br/>Analitik Utilisasi"]
+### 🔐 Hak Akses Menu per Role
 
-    classDef login fill:#0F2B55,color:#fff,stroke:#38BDF8,stroke-width:2px
-    classDef decision fill:#164E63,color:#fff,stroke:#22D3EE,stroke-width:2px
-    classDef role fill:#1E3A8A,color:#fff,stroke:#818CF8,stroke-width:2px
-    classDef dashboard fill:#115E59,color:#fff,stroke:#2DD4BF,stroke-width:2px
-    classDef page fill:#102A43,color:#fff,stroke:#38BDF8,stroke-width:1.5px
-
-    class A login
-    class B decision
-    class C,D,E role
-    class F dashboard
-    class G,H,I,J,K page
-
-### Hak Akses Menu per Role
+Isi matriks RBAC di sini.
 
 | Kode | Nama Halaman | Administrator | Dosen | Pengelola Fasilitas |
 |---|---|---|---|---|
