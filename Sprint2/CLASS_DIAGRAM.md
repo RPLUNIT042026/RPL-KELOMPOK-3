@@ -1,3 +1,4 @@
+
 # CLASS DIAGRAM
 ## Smart Classroom Digital Twin System
 
@@ -8,165 +9,148 @@ classDiagram
 direction TB
 
 class Pengguna {
-    <<abstract>>
-    +int idPengguna
-    +string nama
-    +string email
-    +string passwordHash
-    +string role
-    +string status
-    +login()
-    +logout()
-    +lihatDashboard()
+  +int idPengguna
+  +string nama
+  +string email
+  +string passwordHash
+  +string role
+  +string status
+  +login()
+  +logout()
 }
 
 class Administrator {
-    +kelolaDataRuang()
-    +kelolaJadwal()
-    +kelolaAkun()
-    +jalankanSimulasi()
-    +lihatAnalitik()
+  +kelolaDataRuang()
+  +kelolaJadwal()
+  +kelolaAkun()
+  +jalankanSimulasi()
+  +lihatAnalitik()
 }
 
 class Dosen {
-    +lihatJadwal()
-    +cekKetersediaanRuang()
-    +pantauFasilitas()
+  +lihatJadwal()
+  +cekKetersediaanRuang()
+  +pantauFasilitas()
 }
 
 class PengelolaFasilitas {
-    +pantauDigitalTwin()
-    +jalankanSimulasi()
-    +lihatAnalitik()
+  +pantauDigitalTwin()
+  +jalankanSimulasi()
+  +lihatAnalitik()
 }
 
 class RuangKelas {
-    +int idRuang
-    +string namaRuang
-    +int kapasitas
-    +string lokasi
-    +string statusRuang
-    +tambahRuang()
-    +ubahRuang()
-    +hapusRuang()
-    +cekKapasitas()
+  +int idRuang
+  +string namaRuang
+  +int kapasitas
+  +string lokasi
+  +string statusRuang
+  +tambahRuang()
+  +ubahRuang()
+  +hapusRuang()
 }
 
 class JadwalKuliah {
-    +int idJadwal
-    +date tanggal
-    +time jamMulai
-    +time jamSelesai
-    +string status
-    +buatJadwal()
-    +ubahJadwal()
-    +hapusJadwal()
+  +int idJadwal
+  +date tanggal
+  +time jamMulai
+  +time jamSelesai
+  +string status
+  +buatJadwal()
+  +ubahJadwal()
+  +hapusJadwal()
 }
 
 class MataKuliah {
-    +int idMataKuliah
-    +string namaMataKuliah
-    +string kodeMataKuliah
-    +int sks
-    +lihatDetail()
+  +int idMataKuliah
+  +string namaMataKuliah
+  +string kodeMataKuliah
+  +int sks
 }
 
 class PerangkatVirtual {
-    +int idPerangkat
-    +string namaPerangkat
-    +string jenisPerangkat
-    +string statusPerangkat
-    +ubahStatus()
-    +lihatStatus()
+  +int idPerangkat
+  +string namaPerangkat
+  +string jenisPerangkat
+  +string statusPerangkat
+  +ubahStatus()
+  +lihatStatus()
 }
 
 class SimulasiOkupansi {
-    +int idSimulasi
-    +int jumlahPengguna
-    +datetime waktuSimulasi
-    +string statusSimulasi
-    +mulaiSimulasi()
-    +ubahJumlahPengguna()
-    +hitungOkupansi()
-    +hentikanSimulasi()
+  +int idSimulasi
+  +int jumlahPengguna
+  +datetime waktuSimulasi
+  +string statusSimulasi
+  +mulaiSimulasi()
+  +hitungOkupansi()
+  +hentikanSimulasi()
 }
 
 class DataSensor {
-    +int idSensor
-    +string jenisSensor
-    +float nilaiSensor
-    +datetime waktuPerekaman
-    +string statusSensor
-    +rekamData()
-    +perbaruiStatus()
+  +int idSensor
+  +string jenisSensor
+  +float nilaiSensor
+  +datetime waktuPerekaman
+  +string statusSensor
+  +rekamData()
 }
 
 class ValidasiJadwal {
-    +cekKonflikRuang()
-    +cekKonflikDosen()
-    +validasiWaktu()
-    +tampilkanHasilValidasi()
+  +cekKonflikRuang()
+  +cekKonflikDosen()
+  +validasiWaktu()
 }
 
 class AnalitikUtilisasi {
-    +hitungTingkatUtilisasi()
-    +hitungJamSibuk()
-    +hitungKeterisian()
-    +tampilkanGrafik()
+  +hitungTingkatUtilisasi()
+  +hitungJamSibuk()
+  +hitungKeterisian()
+  +tampilkanGrafik()
 }
 
 class AuthService {
-    +verifikasiKredensial()
-    +generateJWT()
-    +validasiToken()
-    +cekHakAkses()
-    +logout()
+  +verifikasiKredensial()
+  +generateJWT()
+  +validasiToken()
+  +cekHakAkses()
 }
 
-%% INHERITANCE
 Pengguna <|-- Administrator
 Pengguna <|-- Dosen
 Pengguna <|-- PengelolaFasilitas
 
-%% ASSOCIATION
 Dosen "1" --> "0..*" JadwalKuliah : mengajar
 MataKuliah "1" --> "0..*" JadwalKuliah : memiliki
 RuangKelas "1" --> "0..*" JadwalKuliah : digunakan
 
-%% COMPOSITION
 RuangKelas "1" *-- "0..*" PerangkatVirtual : memiliki
+RuangKelas "1" --> "0..*" SimulasiOkupansi : disimulasikan
 SimulasiOkupansi "1" *-- "0..*" DataSensor : menghasilkan
 
-%% SIMULATION RELATIONSHIP
-RuangKelas "1" --> "0..*" SimulasiOkupansi : disimulasikan
-
-%% DEPENDENCY
 JadwalKuliah ..> ValidasiJadwal : divalidasi
 AuthService ..> Pengguna : autentikasi
+
 AnalitikUtilisasi ..> RuangKelas : mengambil data
 AnalitikUtilisasi ..> JadwalKuliah : menganalisis
 AnalitikUtilisasi ..> SimulasiOkupansi : mengolah
 
-%% ADMINISTRATOR ACCESS
 Administrator ..> RuangKelas : mengelola
 Administrator ..> JadwalKuliah : mengelola
 Administrator ..> Pengguna : mengelola
 
-%% FACILITY MANAGER ACCESS
 PengelolaFasilitas ..> SimulasiOkupansi : menjalankan
 PengelolaFasilitas ..> PerangkatVirtual : memantau
 PengelolaFasilitas ..> AnalitikUtilisasi : melihat
 
-%% LECTURER ACCESS
 Dosen ..> RuangKelas : melihat ketersediaan
 Dosen ..> PerangkatVirtual : memantau
 
-%% NAVY BLUE STYLING
-classDef navy fill:#142D4E,color:#FFFFFF,stroke:#315B89,stroke-width:2px;
-classDef actor fill:#1C3F68,color:#FFFFFF,stroke:#527EAE,stroke-width:2px;
-classDef service fill:#DCE8F6,color:#142D4E,stroke:#315B89,stroke-width:2px;
+classDef navy fill:#142D4E,color:#FFFFFF,stroke:#315B89
+classDef actor fill:#1C3F68,color:#FFFFFF,stroke:#527EAE
+classDef service fill:#DCE8F6,color:#142D4E,stroke:#315B89
 
-class Pengguna,RuangKelas,JadwalKuliah,MataKuliah,PerangkatVirtual,SimulasiOkupansi,DataSensor navy;
-class Administrator,Dosen,PengelolaFasilitas actor;
-class ValidasiJadwal,AnalitikUtilisasi,AuthService service;
+class Pengguna,RuangKelas,JadwalKuliah,MataKuliah,PerangkatVirtual,SimulasiOkupansi,DataSensor navy
+class Administrator,Dosen,PengelolaFasilitas actor
+class ValidasiJadwal,AnalitikUtilisasi,AuthService service
 ```
