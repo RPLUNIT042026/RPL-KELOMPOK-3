@@ -66,7 +66,6 @@ Konsep ini menghubungkan dunia nyata dengan representasi digital sehingga kondis
 </div>
 
 ---
-
 <h2 align="center">🎯 PROJECT OBJECTIVES</h2>
 
 Project ini dikembangkan dengan beberapa tujuan:
@@ -76,7 +75,6 @@ Project ini dikembangkan dengan beberapa tujuan:
 - 📊 Memvisualisasikan kondisi lingkungan ruang kelas.
 - 💡 Menerapkan konsep Digital Twin dalam bidang pendidikan.
 - 🚀 Mengembangkan pemahaman mengenai teknologi pendidikan berbasis digital.
-
 ---
 
 <h2 align="center">🔄 SYSTEM DEVELOPMENT</h2>
