@@ -132,4 +132,3 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 Kampus Pintar | Proyek Kembaran Digital
 
 TIM INFORMATIKA © 2026
-
