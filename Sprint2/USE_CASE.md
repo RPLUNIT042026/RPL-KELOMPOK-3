@@ -128,7 +128,12 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 ---
 
-## SISTEM KEMBAR DIGITAL KELAS CERDAS
-Kampus Pintar | Proyek Kembaran Digital
+<div align="center">
 
-TIM INFORMATIKA © 2026
+###  SMART CLASSROOM DIGITAL TWIN SYSTEM
+
+*Smart Campus | Digital Twin Project*
+
+**INFORMATIKA TEAM © 2026**
+
+</div>
