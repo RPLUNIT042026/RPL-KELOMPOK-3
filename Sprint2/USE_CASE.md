@@ -128,21 +128,14 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 ---
 
+
 <div align="center">
 
-<h2 style="
-  color: #0b132b;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-shadow: 2px 3px 0px #c5d3e8;
-">
-  SMART CLASSROOM DIGITAL TWIN SYSTEM
-</h2>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b132b,50:1c2541,100:3a506b&height=65&section=header&text=&fontSize=0" width="100%">
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=800&size=24&duration=3000&pause=800&color=0B132B&center=true&vCenter=true&width=750&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
 
 *Smart Campus | Digital Twin Project*
 
 **INFORMATIKA TEAM © 2026**
 
 </div>
+
