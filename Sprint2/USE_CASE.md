@@ -129,11 +129,6 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 ---
 
 <div align="center">
-
-###  SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*Smart Campus | Digital Twin Project*
-
-**INFORMATIKA TEAM © 2026**
-
+  <img src="../aset/1796000217783.jpg" alt="Sistem Kembar Digital Kelas Cerdas" width="100%">
 </div>
+
