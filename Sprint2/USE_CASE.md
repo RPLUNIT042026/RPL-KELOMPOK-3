@@ -128,7 +128,8 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 ---
 
-<div align="center">
-  <img src="assets/1796000217783.jpg" alt="Sistem Kembar Digital Kelas Cerdas" width="100%">
-</div>
+## SISTEM KEMBAR DIGITAL KELAS CERDAS
+Kampus Pintar | Proyek Kembaran Digital
+
+TIM INFORMATIKA © 2026
 
