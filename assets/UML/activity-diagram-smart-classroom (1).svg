@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1800" width="1520" height="1800" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#0B1F4B"/></marker></defs>
+<rect width="1520" height="1800" fill="#fff"/>
+<rect x="0" y="0" width="380" height="1800" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<rect x="0" y="0" width="380" height="56" fill="#0B1F4B" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Admin / Dosen</text>
+<rect x="380" y="0" width="380" height="1800" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<rect x="380" y="0" width="380" height="56" fill="#0B1F4B" stroke="#0B1F4B" stroke-width="2"/>
+<text x="570" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Sistem Smart Classroom</text>
+<rect x="760" y="0" width="380" height="1800" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<rect x="760" y="0" width="380" height="56" fill="#0B1F4B" stroke="#0B1F4B" stroke-width="2"/>
+<text x="950" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Sensor IoT</text>
+<rect x="1140" y="0" width="380" height="1800" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<rect x="1140" y="0" width="380" height="56" fill="#0B1F4B" stroke="#0B1F4B" stroke-width="2"/>
+<text x="1330" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Perangkat IoT</text>
+<circle cx="190" cy="90" r="11" fill="#0B1F4B"/>
+<circle cx="190" cy="1755" r="14" fill="#fff" stroke="#0B1F4B" stroke-width="2"/><circle cx="190" cy="1755" r="8" fill="#0B1F4B"/>
+<rect x="100.0" y="120.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="137" text-anchor="middle" font-size="13" fill="#0B1F4B">Membuka aplikasi</text>
+<text x="190" y="153" text-anchor="middle" font-size="13" fill="#0B1F4B">Smart Classroom</text>
+<rect x="100.0" y="193.0" width="180" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="212" text-anchor="middle" font-size="13" fill="#0B1F4B">Memasukkan username</text>
+<text x="190" y="228" text-anchor="middle" font-size="13" fill="#0B1F4B">dan password</text>
+<rect x="415.0" y="280.0" width="170" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="305" text-anchor="middle" font-size="13" fill="#0B1F4B">Memvalidasi akun</text>
+<polygon points="500,350 565,385 500,420 435,385" fill="#C7D5F0" stroke="#0B1F4B" stroke-width="1.5"/>
+<text x="500" y="390" text-anchor="middle" font-size="12" fill="#0B1F4B">Akun valid?</text>
+<rect x="600.0" y="363.0" width="150" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="675" y="382" text-anchor="middle" font-size="13" fill="#0B1F4B">Menampilkan pesan</text>
+<text x="675" y="398" text-anchor="middle" font-size="13" fill="#0B1F4B">kesalahan</text>
+<rect x="415.0" y="455.0" width="170" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="480" text-anchor="middle" font-size="13" fill="#0B1F4B">Menampilkan Dashboard</text>
+<rect x="100.0" y="455.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="480" text-anchor="middle" font-size="13" fill="#0B1F4B">Membuka Dashboard</text>
+<polygon points="190,525 275,560 190,595 105,560" fill="#C7D5F0" stroke="#0B1F4B" stroke-width="1.5"/>
+<text x="190" y="557" text-anchor="middle" font-size="12" fill="#0B1F4B">Memilih</text>
+<text x="190" y="573" text-anchor="middle" font-size="12" fill="#0B1F4B">aktivitas</text>
+<rect x="100.0" y="630.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="655" text-anchor="middle" font-size="13" fill="#0B1F4B">Memilih ruang kelas</text>
+<rect x="415.0" y="628.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="647" text-anchor="middle" font-size="13" fill="#0B1F4B">Meminta data</text>
+<text x="500" y="663" text-anchor="middle" font-size="13" fill="#0B1F4B">sensor IoT</text>
+<rect x="760" y="711" width="380" height="8" fill="#0B1F4B"/>
+<rect x="770.0" y="738.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="855" y="757" text-anchor="middle" font-size="13" fill="#0B1F4B">Membaca suhu</text>
+<text x="855" y="773" text-anchor="middle" font-size="13" fill="#0B1F4B">dan kelembapan</text>
+<rect x="960.0" y="738.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="1045" y="757" text-anchor="middle" font-size="13" fill="#0B1F4B">Membaca intensitas</text>
+<text x="1045" y="773" text-anchor="middle" font-size="13" fill="#0B1F4B">cahaya</text>
+<rect x="760" y="801" width="380" height="8" fill="#0B1F4B"/>
+<rect x="865.0" y="845.0" width="170" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="950" y="870" text-anchor="middle" font-size="13" fill="#0B1F4B">Mengirim data sensor</text>
+<rect x="415.0" y="843.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="862" text-anchor="middle" font-size="13" fill="#0B1F4B">Menerima dan</text>
+<text x="500" y="878" text-anchor="middle" font-size="13" fill="#0B1F4B">memproses data</text>
+<rect x="415.0" y="923.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="942" text-anchor="middle" font-size="13" fill="#0B1F4B">Memperbarui model</text>
+<text x="500" y="958" text-anchor="middle" font-size="13" fill="#0B1F4B">Digital Twin</text>
+<rect x="415.0" y="1003.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="1022" text-anchor="middle" font-size="13" fill="#0B1F4B">Menampilkan kondisi</text>
+<text x="500" y="1038" text-anchor="middle" font-size="13" fill="#0B1F4B">ruang kelas</text>
+<rect x="100.0" y="1003.0" width="180" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="1022" text-anchor="middle" font-size="13" fill="#0B1F4B">Melihat visualisasi</text>
+<text x="190" y="1038" text-anchor="middle" font-size="13" fill="#0B1F4B">Digital Twin</text>
+<polygon points="500,1067 565,1105 500,1143 435,1105" fill="#C7D5F0" stroke="#0B1F4B" stroke-width="1.5"/>
+<text x="500" y="1102" text-anchor="middle" font-size="12" fill="#0B1F4B">Kondisi</text>
+<text x="500" y="1118" text-anchor="middle" font-size="12" fill="#0B1F4B">normal?</text>
+<rect x="600.0" y="1083.0" width="150" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="675" y="1102" text-anchor="middle" font-size="13" fill="#0B1F4B">Mengirim notifikasi</text>
+<text x="675" y="1118" text-anchor="middle" font-size="13" fill="#0B1F4B">peringatan</text>
+<rect x="100.0" y="1165.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="1190" text-anchor="middle" font-size="13" fill="#0B1F4B">Memeriksa notifikasi</text>
+<rect x="100.0" y="1238.0" width="180" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="1257" text-anchor="middle" font-size="13" fill="#0B1F4B">Melakukan tindakan</text>
+<text x="190" y="1273" text-anchor="middle" font-size="13" fill="#0B1F4B">perbaikan</text>
+<polygon points="190,1312 275,1350 190,1388 105,1350" fill="#C7D5F0" stroke="#0B1F4B" stroke-width="1.5"/>
+<text x="190" y="1347" text-anchor="middle" font-size="12" fill="#0B1F4B">Ingin mengontrol</text>
+<text x="190" y="1363" text-anchor="middle" font-size="12" fill="#0B1F4B">perangkat?</text>
+<rect x="100.0" y="1420.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="1445" text-anchor="middle" font-size="13" fill="#0B1F4B">Memilih perangkat kelas</text>
+<rect x="415.0" y="1418.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="1437" text-anchor="middle" font-size="13" fill="#0B1F4B">Memproses perintah</text>
+<text x="500" y="1453" text-anchor="middle" font-size="13" fill="#0B1F4B">perangkat</text>
+<rect x="1245.0" y="1418.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="1330" y="1437" text-anchor="middle" font-size="13" fill="#0B1F4B">Menerima perintah</text>
+<text x="1330" y="1453" text-anchor="middle" font-size="13" fill="#0B1F4B">sistem</text>
+<rect x="1245.0" y="1493.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="1330" y="1512" text-anchor="middle" font-size="13" fill="#0B1F4B">Menjalankan perintah</text>
+<text x="1330" y="1528" text-anchor="middle" font-size="13" fill="#0B1F4B">perangkat</text>
+<rect x="1245.0" y="1568.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="1330" y="1587" text-anchor="middle" font-size="13" fill="#0B1F4B">Mengirim status</text>
+<text x="1330" y="1603" text-anchor="middle" font-size="13" fill="#0B1F4B">perangkat</text>
+<rect x="415.0" y="1568.0" width="170" height="44" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="500" y="1587" text-anchor="middle" font-size="13" fill="#0B1F4B">Memperbarui status</text>
+<text x="500" y="1603" text-anchor="middle" font-size="13" fill="#0B1F4B">perangkat</text>
+<rect x="100.0" y="1660.0" width="180" height="40" rx="16" fill="#E8EEF9" stroke="#0B1F4B" stroke-width="2"/>
+<text x="190" y="1685" text-anchor="middle" font-size="13" fill="#0B1F4B">Logout</text>
+<polyline points="190,101 190,120" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,160 190,193" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,237 190,300 415,300" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="500,320 500,350" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="565,385 600,385" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="568" y="377" font-size="12" font-style="italic" fill="#0B1F4B">[Tidak]</text>
+<polyline points="675,363 675,215 280,215" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="500,420 500,455" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="508" y="438" font-size="12" font-style="italic" fill="#0B1F4B">[Ya]</text>
+<polyline points="415,475 280,475" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,495 190,525" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,595 190,630" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="198" y="612" font-size="12" font-style="italic" fill="#0B1F4B">[Monitoring]</text>
+<polyline points="105,560 25,560 25,1680 100,1680" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="30" y="548" font-size="12" font-style="italic" fill="#0B1F4B">[Keluar]</text>
+<polyline points="280,650 415,650" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="585,650 950,650 950,711" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="855,719 855,738" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="1045,719 1045,738" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="855,782 855,801" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="1045,782 1045,801" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="950,809 950,845" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="865,865 585,865" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="500,887 500,923" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="500,967 500,1003" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="415,1025 280,1025" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,1047 190,1105 435,1105" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="565,1105 600,1105" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="568" y="1097" font-size="12" font-style="italic" fill="#0B1F4B">[Tidak]</text>
+<polyline points="675,1127 675,1185 280,1185" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,1205 190,1238" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="280,1260 335,1260 335,650" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<circle cx="335" cy="650" r="4" fill="#0B1F4B"/>
+<polyline points="500,1143 500,1350 275,1350" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="508" y="1250" font-size="12" font-style="italic" fill="#0B1F4B">[Ya]</text>
+<polyline points="190,1388 190,1420" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<text x="198" y="1408" font-size="12" font-style="italic" fill="#0B1F4B">[Ya]</text>
+<polyline points="105,1350 25,1350" fill="none" stroke="#0B1F4B" stroke-width="2"/>
+<text x="40" y="1340" font-size="12" font-style="italic" fill="#0B1F4B">[Tidak]</text>
+<circle cx="25" cy="1350" r="4" fill="#0B1F4B"/>
+<polyline points="280,1440 415,1440" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="585,1440 1245,1440" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="1330,1462 1330,1493" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="1330,1537 1330,1568" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="1245,1590 585,1590" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="415,1590 395,1590 395,945 415,945" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<polyline points="190,1700 190,1741" fill="none" stroke="#0B1F4B" stroke-width="2" marker-end="url(#ar)"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYjlkMjUwNy0yMjc3LTRkMWEtOTBlOS05Y2JjNjg2ZWZmMTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB5mcc9zDrqhV2vsHoLOqiAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5MGY5MzUwMy1lMDQzLTQ5MDctOWFmNi0xNmExNTg5MGRmODlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDiXVXnJZwlHk3JDunD4gBgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtpayhkURNQx0i+nf1XKkbu9q2XfLbUWAZnXtmNiJlsakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLaa3mJb4Grz5Qthhi06dc8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAjF2ZoAi2DdKTH1wnbty19iUjNw56YakYSnR1QJdTVlZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTifZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFiOWQyNTA3LTIyNzctNGQxYS05MGU5LTljYmM2ODZlZmYxOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjczNzU5NzAxLTRlNTItNDIxNy1hNGFmLWQxN2VjMWUyOTIwZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC2lrKGRRE1DHSL6d/VcqRu72rZd8ttRYBmde2Y2ImWxqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRPM9BQFOPG55yyc36Z528tS/57PM3V2mZuoG8+j5usCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggd3Gdf8C4I79U436LDsXELsYsXglEeoXJhTjIj77OzUh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHOghXtejaGOLKRRdniZjEnLs532ymsJGSr/nQHa+Ug++3QU3AioA0HifdsP3rQX9ccmuqUqghT9CjB30d8iKP0=</c2pa:manifest></metadata></svg>
