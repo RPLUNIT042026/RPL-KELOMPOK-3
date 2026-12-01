@@ -72,4 +72,3 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 </div>
 
-buatkan ulang kodenya yang harus diganti adalah gambar diagram use casenya, saya mau gambar use case itu yang misal seperti dosen admin dan yang satunya itu adalah gambar orang, kayak memang use case, yang ada di kode itu bukan use case dosen minta use case yang admin dan 2 lainnya itu gambar orang gitu, terus arah garis2 nya itu salah  juga, setelahnya gambar nya tetap warna navy ya
