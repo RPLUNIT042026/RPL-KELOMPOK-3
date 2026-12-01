@@ -7,78 +7,11 @@
 
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
-```mermaid
-%%{init: {
-  "theme": "base",
-  "themeVariables": {
-    "background": "#F4F7FC",
-    "primaryColor": "#142D4E",
-    "primaryTextColor": "#FFFFFF",
-    "primaryBorderColor": "#315B89",
-    "lineColor": "#315B89",
-    "secondaryColor": "#E4EDF8",
-    "tertiaryColor": "#FFFFFF",
-    "fontFamily": "Segoe UI, Arial, sans-serif",
-    "fontSize": "14px"
-  },
-  "flowchart": {
-    "curve": "basis",
-    "nodeSpacing": 45,
-    "rankSpacing": 65,
-    "htmlLabels": true
-  }
-}}%%
-
-flowchart LR
-
-    Admin(["🛡️ Administrator"])
-    Dosen(["👨‍🏫 Dosen"])
-    Fasilitas(["🏢 Pengelola Fasilitas"])
-
-    subgraph System ["SMART CLASSROOM DIGITAL TWIN SYSTEM"]
-        direction TB
-
-        UC1(["UC-01<br/>Login & Autentikasi<br/>(RBAC)"])
-        UC2(["UC-02<br/>Kelola Data Ruang Kelas"])
-        UC3(["UC-03<br/>Kelola Jadwal Kuliah"])
-        UC4(["UC-04<br/>Kelola Akun & Hak Akses"])
-        UC5(["UC-05<br/>Lihat Ketersediaan Ruang & Jadwal"])
-        UC6(["UC-06<br/>Pantau Digital Twin 2D & Fasilitas"])
-        UC7(["UC-07<br/>Jalankan Simulasi Okupansi & Sensor"])
-        UC8(["UC-08<br/>Lihat Dashboard Analitik Utilisasi"])
-        UC9{"UC-09<br/>Validasi Konflik<br/>Jadwal Otomatis"}
-
-    end
-
-    Admin --> UC1
-    Admin --> UC2
-    Admin --> UC3
-    Admin --> UC4
-    Admin --> UC6
-    Admin --> UC7
-    Admin --> UC8
-
-    Dosen --> UC1
-    Dosen --> UC5
-    Dosen --> UC6
-
-    Fasilitas --> UC1
-    Fasilitas --> UC6
-    Fasilitas --> UC7
-    Fasilitas --> UC8
-
-    UC3 -.->|«include»| UC9
-
-    classDef actor fill:#142D4E,stroke:#315B89,color:#FFFFFF,stroke-width:2px;
-    classDef usecase fill:#1C3F68,stroke:#527EAE,color:#FFFFFF,stroke-width:1.8px;
-    classDef decision fill:#DCE8F6,stroke:#315B89,color:#142D4E,stroke-width:2px;
-
-    class Admin,Dosen,Fasilitas actor;
-    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8 usecase;
-    class UC9 decision;
-
-    style System fill:#EAF0F8,stroke:#142D4E,stroke-width:3px,color:#142D4E
-```
+<div align="center">
+  <img src="../assets/UML/gambar.use.case.jpeg"
+       width="100%"
+       alt="Use Case Diagram Smart Classroom Digital Twin System">
+</div>
 
 ---
 
