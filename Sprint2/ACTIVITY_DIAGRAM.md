@@ -7,7 +7,9 @@
 ## 1. Activity Diagram Smart Classroom Digital Twin System
 
 <div align="center">
-  <img src="../assets/UML/activity-diagram-smart-classroom.svg" width="100%" alt="Activity Diagram Smart Classroom Digital Twin System">
+  <img src="../assets/UML/activity-diagram-smart-classroom%20(1).svg"
+       width="100%"
+       alt="Activity Diagram Smart Classroom Digital Twin System">
 </div>
 
 ---
