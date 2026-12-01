@@ -64,11 +64,11 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&height=150&color=0B1330&text=SMART%20CLASSROOM%20DIGITAL%20TWIN%20SYSTEM&fontColor=E5399B&fontSize=34&fontAlign=50&fontAlignY=42&desc=Smart%20Campus%20%7C%20Digital%20Twin%20Project&descSize=17&descAlign=50&descAlignY=70&animation=fadeIn" width="100%" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
+<img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=28&duration=3500&pause=1000&color=E5399B&center=true&vCenter=true&width=850&height=60&letterSpacing=2px&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&size=18&duration=3000&pause=1200&color=F5A623&center=true&vCenter=true&width=800&height=35&lines=Monitoring+%E2%80%A2+Simulasi+%E2%80%A2+Analitik+Ruang+Kelas" alt="Monitoring, Simulasi, Analitik Ruang Kelas" />
+<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&size=18&duration=3000&pause=1200&color=F5A623&center=true&vCenter=true&width=850&height=35&lines=Smart+Campus+%7C+Digital+Twin+Project;Monitoring+%E2%80%A2+Simulasi+%E2%80%A2+Analitik+Ruang+Kelas" alt="Smart Campus | Digital Twin Project" />
 
-<img src="https://capsule-render.vercel.app/api?type=rect&section=footer&height=70&color=0B1330&text=INFORMATIKA%20TEAM%20%C2%A9%202026&fontColor=FFFFFF&fontSize=18&fontAlignY=55" width="100%" alt="INFORMATIKA TEAM © 2026" />
+<img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=16&duration=3000&pause=1500&color=2B3A8C&center=true&vCenter=true&width=850&height=35&lines=INFORMATIKA+TEAM+%C2%A9+2026" alt="INFORMATIKA TEAM © 2026" />
 
 </div>
 
