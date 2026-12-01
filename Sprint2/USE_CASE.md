@@ -64,11 +64,11 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=800&size=24&duration=3000&pause=800&color=0B132B&center=true&vCenter=true&width=750&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
+<img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=28&duration=3500&pause=1000&color=1C3D7A&center=true&vCenter=true&width=800&height=60&letterSpacing=2px&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
 
-*Smart Campus | Digital Twin Project*
+<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&weight=400&size=18&duration=3000&pause=1200&color=E09F00&center=true&vCenter=true&width=800&height=35&lines=Smart+Campus+%7C+Digital+Twin+Project;Monitoring+%E2%80%A2+Simulasi+%E2%80%A2+Analitik+Ruang+Kelas" alt="Smart Campus | Digital Twin Project" />
 
-**INFORMATIKA TEAM © 2026**
+<img src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=gradient&customColorList=0B132B,1C2541,3A506B&text=INFORMATIKA%20TEAM%20%C2%A9%202026&fontColor=FFFFFF&fontSize=20&fontAlignY=62&animation=fadeIn" width="100%" alt="INFORMATIKA TEAM © 2026" />
 
 </div>
 
