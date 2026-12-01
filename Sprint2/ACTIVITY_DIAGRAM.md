@@ -20,72 +20,84 @@ Keterangan simbol digunakan untuk menjelaskan bentuk dan fungsi setiap simbol ya
 
 | No. | Simbol | Nama Simbol | Keterangan |
 |:---:|:---:|---|---|
-| 1 | 🟢 `((Mulai))` | **Start State** | Menandai awal aktivitas atau proses sistem. |
-| 2 | 🔴 `(((Selesai)))` | **End State** | Menandai akhir aktivitas atau proses sistem. |
-| 3 | 🟦 `Subgraph` | **Swimlane** | Membagi aktivitas berdasarkan aktor atau komponen sistem. |
-| 4 | ▭ `[Aktivitas]` | **Activity** | Menunjukkan kegiatan atau proses yang dilakukan. |
-| 5 | ◆ `{Kondisi?}` | **Decision** | Menunjukkan percabangan alur berdasarkan kondisi tertentu. |
-| 6 | ➡️ `A --> B` | **Transition** | Menunjukkan arah perpindahan dari satu aktivitas ke aktivitas lainnya. |
+| 1 | ● | **Initial Node** | Menandai awal aktivitas atau proses sistem. |
+| 2 | ◉ | **Final Node** | Menandai akhir aktivitas atau proses sistem. |
+| 3 | ▯▯▯▯ | **Swimlane** | Membagi aktivitas ke dalam kolom berdasarkan aktor atau komponen sistem yang bertanggung jawab. |
+| 4 | ▢ | **Action** | Menunjukkan kegiatan atau proses yang dilakukan oleh aktor atau sistem. |
+| 5 | ◇ | **Decision** | Menunjukkan percabangan alur berdasarkan kondisi (*guard*) tertentu, misalnya `[Ya]` atau `[Tidak]`. |
+| 6 | ━ | **Fork / Join** | Fork memecah alur menjadi aktivitas paralel, sedangkan Join menyatukan kembali aktivitas paralel tersebut. |
+| 7 | ➝ | **Control Flow** | Menunjukkan arah perpindahan dari satu aktivitas ke aktivitas berikutnya. |
 
 ---
 
 ## 3. Aktor yang Terlibat
 
-Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System memiliki peran masing-masing dalam menjalankan aktivitas monitoring, pengolahan data, dan pengendalian perangkat IoT.
+Aktor dan komponen yang terlibat dalam Smart Classroom Digital Twin System ditampilkan sebagai empat *swimlane* pada diagram. Masing-masing memiliki peran dalam menjalankan aktivitas monitoring, pengolahan data, dan pengendalian perangkat IoT.
 
-| No. | Ikon | Aktor | Keterangan |
+| No. | Ikon | Swimlane | Keterangan |
 |:---:|:---:|---|---|
-| 1 | 👨‍💼 | **Admin** | Mengelola sistem, memantau ruang kelas, mengakses dashboard, serta mengontrol perangkat IoT. |
-| 2 | 👨‍🏫 | **Dosen** | Mengakses dashboard, melihat visualisasi Digital Twin, memantau kondisi ruang kelas, dan mengontrol perangkat sesuai kebutuhan. |
-| 3 | ⚙️ | **Sistem Smart Classroom** | Memvalidasi login, mengolah data sensor, memperbarui model Digital Twin, menampilkan kondisi ruangan, serta memproses perintah perangkat. |
-| 4 | 🌡️ | **Sensor IoT** | Mengukur suhu, kelembapan, dan intensitas cahaya serta mengirimkan data ke sistem. |
-| 5 | 🔌 | **Perangkat IoT** | Menerima perintah dari sistem, menjalankan kontrol perangkat kelas, dan mengirimkan status perangkat. |
+| 1 | 👨‍💼👨‍🏫 | **Admin / Dosen** | Membuka aplikasi, melakukan login, mengakses dashboard, memilih aktivitas dan ruang kelas, melihat visualisasi Digital Twin, memeriksa notifikasi, melakukan tindakan perbaikan, mengontrol perangkat, serta melakukan logout. |
+| 2 | ⚙️ | **Sistem Smart Classroom** | Memvalidasi akun, menampilkan dashboard, meminta dan memproses data sensor, memperbarui model Digital Twin, menampilkan kondisi ruang kelas, mengirim notifikasi peringatan, memproses perintah perangkat, serta memperbarui status perangkat. |
+| 3 | 🌡️ | **Sensor IoT** | Membaca suhu, kelembapan, dan intensitas cahaya, serta mengirimkan data sensor ke sistem. |
+| 4 | 🔌 | **Perangkat IoT** | Menerima perintah dari sistem, menjalankan perintah perangkat kelas, dan mengirimkan status perangkat. |
 
 ---
 
 ## 4. Penjelasan Alur Aktivitas Sistem
 
-###  A. Login Sistem
+### A. Login Sistem
 
-1. Admin atau Dosen membuka aplikasi Smart Classroom.
-2. Pengguna memasukkan username dan password.
-3. Sistem melakukan validasi akun.
-4. Jika akun tidak valid, sistem menampilkan pesan kesalahan dan pengguna diminta memasukkan kembali akun.
-5. Jika akun valid, sistem menampilkan Dashboard.
+1. Aktivitas dimulai dari *initial node* pada swimlane Admin / Dosen.
+2. Admin / Dosen membuka aplikasi Smart Classroom.
+3. Admin / Dosen memasukkan username dan password.
+4. Sistem memvalidasi akun.
+5. Pada *decision* **Akun valid?**:
+   - `[Tidak]` → Sistem menampilkan pesan kesalahan, lalu alur kembali ke aktivitas memasukkan username dan password.
+   - `[Ya]` → Sistem menampilkan Dashboard.
+6. Admin / Dosen membuka Dashboard.
+7. Pada *decision* **Memilih aktivitas**:
+   - `[Monitoring]` → lanjut ke alur Monitoring Ruang Kelas.
+   - `[Keluar]` → lanjut ke alur Logout.
 
-###  B. Monitoring Ruang Kelas
+### B. Monitoring Ruang Kelas
 
-1. Pengguna memilih aktivitas monitoring.
-2. Pengguna memilih ruang kelas yang ingin dipantau.
-3. Sistem meminta data dari sensor IoT.
-4. Sensor membaca suhu, kelembapan, dan intensitas cahaya.
-5. Sensor mengirimkan data ke sistem.
-6. Sistem menerima dan memproses data sensor.
-7. Sistem memperbarui model Digital Twin.
-8. Dashboard menampilkan visualisasi kondisi ruang kelas.
+1. Admin / Dosen memilih ruang kelas yang ingin dipantau.
+2. Sistem meminta data sensor IoT.
+3. Alur dipecah oleh *fork* sehingga Sensor IoT menjalankan dua aktivitas secara paralel:
+   - Membaca suhu dan kelembapan.
+   - Membaca intensitas cahaya.
+4. Kedua aktivitas disatukan kembali oleh *join*, kemudian Sensor IoT mengirim data sensor.
+5. Sistem menerima dan memproses data sensor.
+6. Sistem memperbarui model Digital Twin.
+7. Sistem menampilkan kondisi ruang kelas.
+8. Admin / Dosen melihat visualisasi Digital Twin.
 
-###  C. Deteksi Kondisi Ruangan
+### C. Deteksi Kondisi Ruangan
 
-1. Sistem melakukan evaluasi terhadap kondisi ruangan.
-2. Jika kondisi tidak normal, sistem mengirimkan notifikasi peringatan.
-3. Pengguna memeriksa notifikasi.
-4. Pengguna melakukan tindakan perbaikan.
-5. Sistem kembali melakukan monitoring untuk memeriksa kondisi ruangan.
+1. Setelah visualisasi ditampilkan, alur menuju *decision* **Kondisi normal?**.
+2. Jika `[Tidak]`:
+   - Sistem mengirim notifikasi peringatan.
+   - Admin / Dosen memeriksa notifikasi.
+   - Admin / Dosen melakukan tindakan perbaikan.
+   - Alur kembali ke aktivitas Sistem meminta data sensor IoT untuk memeriksa ulang kondisi ruangan.
+3. Jika `[Ya]`, alur lanjut ke Pengendalian Perangkat IoT.
 
-###  D. Pengendalian Perangkat IoT
+### D. Pengendalian Perangkat IoT
 
-1. Jika kondisi ruangan normal, pengguna dapat memilih untuk mengontrol perangkat.
-2. Pengguna memilih perangkat kelas yang ingin dikendalikan.
-3. Sistem memproses perintah perangkat.
-4. Perangkat IoT menerima dan menjalankan perintah.
-5. Perangkat mengirimkan status terbaru kepada sistem.
-6. Sistem memperbarui status perangkat dan model Digital Twin.
+1. Pada *decision* **Ingin mengontrol perangkat?**:
+   - `[Tidak]` → lanjut ke alur Logout.
+   - `[Ya]` → Admin / Dosen memilih perangkat kelas.
+2. Sistem memproses perintah perangkat.
+3. Perangkat IoT menerima perintah sistem.
+4. Perangkat IoT menjalankan perintah perangkat.
+5. Perangkat IoT mengirim status perangkat.
+6. Sistem memperbarui status perangkat.
+7. Alur kembali ke aktivitas Sistem memperbarui model Digital Twin, kemudian kondisi ruang kelas ditampilkan dan dievaluasi kembali.
 
-###  E. Logout
+### E. Logout
 
-1. Pengguna memilih menu Logout atau aktivitas Keluar.
-2. Sistem mengakhiri aktivitas pengguna.
-3. Proses selesai.
+1. Admin / Dosen melakukan Logout, baik dari pilihan `[Keluar]` pada menu aktivitas maupun dari pilihan `[Tidak]` pada kontrol perangkat.
+2. Alur berakhir pada *final node*.
 
 ---
 
