@@ -8,66 +8,66 @@
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
 ```mermaid
-
 %%{init: {
   "theme": "base",
   "themeVariables": {
-    "background": "#FFFFFF",
-    "primaryColor": "#19385C",
+    "background": "#F4F7FC",
+    "primaryColor": "#142D4E",
     "primaryTextColor": "#FFFFFF",
-    "primaryBorderColor": "#527EAA",
-    "lineColor": "#365C83",
-    "actorBkg": "#FFFFFF",
-    "actorBorder": "#19385C",
-    "actorTextColor": "#19385C",
-    "actorLineColor": "#365C83",
-    "usecaseBkg": "#19385C",
-    "usecaseBorder": "#527EAA",
-    "usecaseTextColor": "#FFFFFF",
-    "fontFamily": "Segoe UI, Arial, sans-serif"
+    "primaryBorderColor": "#315B89",
+    "lineColor": "#315B89",
+    "secondaryColor": "#E4EDF8",
+    "tertiaryColor": "#FFFFFF",
+    "fontFamily": "Segoe UI, Arial, sans-serif",
+    "fontSize": "14px"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 45,
+    "rankSpacing": 65,
+    "htmlLabels": true
   }
 }}%%
 
-usecaseDiagram
-direction LR
+flowchart LR
 
-actor "Administrator" as Admin
-actor "Dosen" as Dosen
-actor "Pengelola Fasilitas Kampus" as Fasilitas
+    Admin(["🛡️ Administrator"])
+    Dosen(["👨‍🏫 Dosen"])
+    Fasilitas(["🏢 Pengelola Fasilitas"])
 
-rectangle "SMART CLASSROOM DIGITAL TWIN SYSTEM" {
+    subgraph System ["SMART CLASSROOM DIGITAL TWIN SYSTEM"]
+        direction TB
 
-    usecase "UC-01\nLogin & Autentikasi" as UC1
-    usecase "UC-02\nKelola Data Ruang Kelas" as UC2
-    usecase "UC-03\nKelola Jadwal Kuliah" as UC3
-    usecase "UC-04\nKelola Akun & Hak Akses" as UC4
-    usecase "UC-05\nLihat Ketersediaan Ruang & Jadwal" as UC5
-    usecase "UC-06\nPantau Digital Twin 2D & Fasilitas" as UC6
-    usecase "UC-07\nSimulasi Okupansi & Sensor" as UC7
-    usecase "UC-08\nDashboard Analitik Utilisasi" as UC8
-    usecase "UC-09\nValidasi Konflik Jadwal" as UC9
-}
+        UC1(["UC-01<br/>Login & Autentikasi<br/>(RBAC)"])
+        UC2(["UC-02<br/>Kelola Data Ruang Kelas"])
+        UC3(["UC-03<br/>Kelola Jadwal Kuliah"])
+        UC4(["UC-04<br/>Kelola Akun & Hak Akses"])
+        UC5(["UC-05<br/>Lihat Ketersediaan Ruang & Jadwal"])
+        UC6(["UC-06<br/>Pantau Digital Twin 2D & Fasilitas"])
+        UC7(["UC-07<br/>Jalankan Simulasi Okupansi & Sensor"])
+        UC8(["UC-08<br/>Lihat Dashboard Analitik Utilisasi"])
+        UC9{"UC-09<br/>Validasi Konflik<br/>Jadwal Otomatis"}
 
-Admin -- UC1
-Admin -- UC2
-Admin -- UC3
-Admin -- UC4
-Admin -- UC5
-Admin -- UC6
-Admin -- UC7
-Admin -- UC8
+    end
 
-Dosen -- UC1
-Dosen -- UC5
-Dosen -- UC6
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
 
-Fasilitas -- UC1
-Fasilitas -- UC6
-Fasilitas -- UC7
-Fasilitas -- UC8
+    Dosen --> UC1
+    Dosen --> UC5
+    Dosen --> UC6
 
-UC3 ..> UC9 : <<include>>
+    Fasilitas --> UC1
+    Fasilitas --> UC6
+    Fasilitas --> UC7
+    Fasilitas --> UC8
 
+    UC3 -.->|«include»| UC9
 
     classDef actor fill:#142D4E,stroke:#315B89,color:#FFFFFF,stroke-width:2px;
     classDef usecase fill:#1C3F68,stroke:#527EAE,color:#FFFFFF,stroke-width:1.8px;
@@ -139,3 +139,4 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 </div>
 
+buatkan ulang kodenya yang harus diganti adalah gambar diagram use casenya, saya mau gambar use case itu yang misal seperti dosen admin dan yang satunya itu adalah gambar orang, kayak memang use case, yang ada di kode itu bukan use case dosen minta use case yang admin dan 2 lainnya itu gambar orang gitu, terus arah garis2 nya itu salah  juga, setelahnya gambar nya tetap warna navy ya
