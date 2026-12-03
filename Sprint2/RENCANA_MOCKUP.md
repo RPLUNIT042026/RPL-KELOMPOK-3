@@ -1,138 +1,53 @@
+<div align="center">
 
-# ✦ RENCANA MOCKUP ✦
+# RENCANA MOCKUP (GRAYSCALE UI/UX BLUEPRINT)
 
-*Rancangan Awal Tampilan Halaman, Fitur Utama, dan Teknologi Smart Classroom Digital Twin System*
+*Cetak biru antarmuka web low-fidelity (monokrom/grayscale) berbasis simulasi perangkat lunak, autentikasi JWT, dan Role-Based Access Control (RBAC).*
 
----
-
-## 🟣 01. PENGERTIAN & TUJUAN MOCKUP
-
-Mockup merupakan gambaran awal tampilan aplikasi yang dibuat sebelum proses pengembangan sistem. Rancangan ini membantu tim melihat bagaimana halaman aplikasi akan disusun, fitur apa saja yang tersedia, serta bagaimana pengguna berinteraksi dengan sistem.
-
-### 🔹 Tujuan Pembuatan Mockup
-
-- Memberikan gambaran awal tampilan aplikasi.
-- Mempermudah tim dalam menentukan susunan halaman dan fitur.
-- Menyesuaikan tampilan dengan kebutuhan Admin, Dosen, dan Pengelola Fasilitas.
-- Menjadi pedoman dalam pembuatan antarmuka aplikasi.
-- Membantu proses pengembangan agar lebih terarah.
-
-### 🔸 Elemen Pendukung Mockup
-
-- **Tata Letak Halaman:** Mengatur posisi sidebar, header, menu navigasi, tabel, dan informasi.
-- **Konsistensi Tampilan:** Menjaga keseragaman warna, ikon, dan jenis huruf.
-- **Hak Akses Pengguna:** Menyesuaikan menu dan fitur berdasarkan role pengguna.
-- **Kemudahan Penggunaan:** Membuat tampilan sederhana agar mudah dipahami.
+</div>
 
 ---
 
-## 🟣 02. RANCANGAN HALAMAN APLIKASI
+## 1. Tujuan & Standar Tata Letak
 
-Smart Classroom Digital Twin System direncanakan memiliki tujuh halaman utama. Setiap halaman memiliki fungsi yang berbeda sesuai kebutuhan sistem dan hak akses pengguna.
+Dokumen ini menjadi acuan perancangan desain struktur antarmuka (*Grayscale Wireframe*) sebelum tahap pewarnaan (*High-Fidelity*). Fokus utama adalah **hierarki informasi, tata letak, keterbacaan kontras monokrom, dan alur interaksi**.
 
-### 🔸 A. Halaman Login
+Tata letak aplikasi menggunakan struktur **Dashboard Shell** standar:
+- **Sidebar Navigasi (Kiri, 240px):** Latar abu-abu terang (`#F3F4F6`) dengan garis pemisah kanan (`#D1D5DB`), menampilkan menu dinamis sesuai *role* pengguna.
+- **Top Header (Atas, 64px):** Latar putih (`#FFFFFF`) dengan garis bawah (`#D1D5DB`), menampilkan judul halaman aktif, lencana *role* berbingkai (`Administrator` / `Dosen` / `Pengelola Fasilitas`), dan tombol *Logout*.
+- **Workspace Utama (Tengah-Kanan, Fluid):** Area kerja berlatar *off-white* (`#F9FAFB`) untuk kartu, tabel, denah 2D, panel simulasi, atau grafik analitik.
 
-Halaman login digunakan oleh pengguna untuk masuk ke dalam sistem menggunakan akun yang telah terdaftar.
+---
 
-- **Fitur:**
-  - Input username atau email.
-  - Input password.
-  - Tombol masuk.
-  - Pesan kesalahan jika login gagal.
-  - Pengarahan ke halaman utama sesuai role pengguna.
+## 2. Design System Ringkas (Skala Grayscale)
 
-### 🔸 B. Dashboard Utama
+Karena seluruh komponen masih dalam tahap **Grayscale**, pembedaan fungsi dan status dilakukan melalui **tingkat kecerahan (luminansi), ketebalan garis (*border*), dan pola/ikon**.
 
-Dashboard merupakan halaman utama yang ditampilkan setelah pengguna berhasil login.
+| Kategori | Token / Nilai Grayscale | Penggunaan pada Antarmuka |
+|---|---|---|
+| **Primary / Aksi Utama** | `#111827` (*Charcoal Black*), Teks `#FFFFFF` | Tombol aksi utama (*Simpan*, *Masuk*, *Simulasi*), indikator menu aktif. |
+| **Secondary / Header Card** | `#374151` (*Dark Gray*) / `#E5E7EB` (*Light Gray*) | Latar header kartu ringkasan, tombol sekunder (*outline* `#4B5563`), header tabel. |
+| **Canvas & Surface** | `#F9FAFB` (*Canvas*) & `#FFFFFF` (*Card Surface*) | Latar belakang halaman dan kontainer kartu dengan *border* tipis `1px solid #D1D5DB`. |
+| **Status: Kosong** | Latar `#FFFFFF`, *Border* putus-putus `#9CA3AF` | Badge `[KOSONG]` (*outline*), menandakan ruang tersedia & perangkat nonaktif. |
+| **Status: Terisi** | Latar `#E5E7EB`, *Border* solid `1px #4B5563` | Badge `[TERISI]` latar `#4B5563` teks `#FFFFFF`, menandakan ruang aktif/terjadwal. |
+| **Status: Peringatan** | Latar `#D1D5DB` (arsir), *Border* tebal `2px #111827` | Alert bentrok jadwal (`UC-09`) dan peringatan *over-capacity* (`UC-07`) wajib disertai ikon `[!]`. |
+| **Disabled / Read-Only** | Latar `#F3F4F6`, Teks `#9CA3AF`, *Border* `#E5E7EB` | Tombol tidak aktif (misal saat terjadi konflik jadwal atau mode baca). |
+| **Tipografi** | `Inter` / `Roboto` (Skala Bobot: Regular, Medium, Bold) | Angka kapasitas, tabel jadwal, dan label grafik (*tabular numbers*). |
 
-- **Fitur:**
-  - Jumlah seluruh ruang.
-  - Jumlah ruang kosong dan terisi.
-  - Jadwal yang sedang berlangsung.
-  - Informasi peringatan dari sistem.
-  - Ringkasan kondisi ruang.
+---
 
-### 🔸 C. Halaman Digital Twin 2D dan Simulasi Virtual
-
-Halaman ini menampilkan gambaran ruang kelas dalam bentuk denah 2D. Pengguna dapat melihat kondisi ruang dan perangkat virtual yang tersedia.
-
-- **Fitur:**
-  - Tampilan denah ruang kelas 2D.
-  - Informasi status ruang.
-  - Jumlah kursi terisi dan kapasitas ruang.
-  - Status perangkat virtual seperti lampu, AC, dan proyektor.
-  - Pengaturan jumlah peserta simulasi.
-  - Informasi suhu dan pencahayaan virtual.
-  - Peringatan jika kapasitas ruang terlampaui.
-
-### 🔸 D. Halaman Ketersediaan Ruang dan Jadwal
-
-Halaman ini digunakan untuk melihat informasi jadwal kuliah dan mencari ruang yang tersedia berdasarkan waktu dan kapasitas tertentu.
-
-- **Fitur:**
-  - Filter berdasarkan tanggal.
-  - Filter berdasarkan jam.
-  - Filter berdasarkan kapasitas ruang.
-  - Informasi jadwal penggunaan ruang.
-  - Informasi ruang kosong.
-  - Penambahan dan pengelolaan jadwal oleh Admin.
-  - Peringatan jika terdapat jadwal yang bentrok.
-
-### 🔸 E. Halaman Manajemen Data Ruang
-
-Halaman ini digunakan Admin untuk mengelola informasi ruang kelas yang terdaftar di dalam sistem.
-
-- **Fitur:**
-  - Menambahkan data ruang.
-  - Mengubah informasi ruang.
-  - Menghapus data ruang.
-  - Melihat kapasitas ruang.
-  - Mengelola informasi fasilitas ruang.
-
-### 🔸 F. Halaman Manajemen Akun dan Hak Akses
-
-Halaman ini digunakan Admin untuk mengelola akun pengguna serta menentukan hak akses berdasarkan role masing-masing.
-
-- **Fitur:**
-  - Membuat akun pengguna.
-  - Melihat daftar akun.
-  - Mengubah informasi akun.
-  - Mengatur role pengguna.
-  - Reset akun atau password.
-
-### 🔸 G. Halaman Analitik Penggunaan Ruang
-
-Halaman ini menampilkan informasi penggunaan ruang berdasarkan data jadwal dan hasil simulasi yang tersimpan di dalam sistem.
-
-- **Fitur:**
-  - Rata-rata penggunaan ruang.
-  - Informasi jam sibuk (*peak hours*).
-  - Grafik penggunaan ruang.
-  - Perbandingan tingkat keterisian setiap ruang.
-  - Unduh laporan penggunaan ruang.
-
-### 🔹 Peta Navigasi Antarhalaman
+## 3. Peta Navigasi & Matriks RBAC
 
 ```mermaid
-flowchart TD
-    A([Mulai]) --> B[Halaman Login]
-    B --> C{Login Berhasil?}
-    C -->|Tidak| B
-    C -->|Ya| D[Dashboard Utama]
+flowchart LR
+    Login["M-01: Halaman Login"] --> Auth{Validasi JWT & RBAC}
 
-    D --> E[Digital Twin 2D]
-    D --> F[Ketersediaan Ruang dan Jadwal]
-    D --> G[Manajemen Data Ruang]
-    D --> H[Manajemen Akun]
-    D --> I[Analitik Penggunaan Ruang]
+    Auth -->|Administrator| Dash["M-02: Dashboard Utama"]
+    Auth -->|Dosen| Dash
+    Auth -->|Pengelola Fasilitas| Dash
 
-    E --> J[Simulasi Virtual]
-    F --> K[Kelola Jadwal]
-    G --> L[Tambah / Ubah / Hapus Data]
-    H --> M[Atur Hak Akses]
-
-    J --> D
-    K --> D
-    L --> D
-    M --> D
-    I --> D
+    Dash --> Twin["M-03: Digital Twin 2D & Simulasi"]
+    Dash --> Jadwal["M-04: Ketersediaan & Jadwal Kuliah"]
+    Dash --> Ruang["M-05: Kelola Data Ruang"]
+    Dash --> Akun["M-06: Kelola Akun & Role"]
+    Dash --> Analitik["M-07: Analitik Utilisasi"]
