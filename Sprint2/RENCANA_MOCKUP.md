@@ -1,6 +1,4 @@
-from pathlib import Path
-
-content = r'''<div align="center">
+<div align="center">
 
 # SMART CLASSROOM DIGITAL TWIN SYSTEM
 ### Rencana Mockup UI/UX — Grayscale
@@ -13,10 +11,8 @@ content = r'''<div align="center">
 
 ## 1. Struktur Aplikasi
 
-Aplikasi menggunakan layout dashboard dengan tiga bagian utama:
-
-| Bagian | Ukuran | Isi |
-|---|---:|---|
+| Bagian | Ukuran | Fungsi |
+|---|---|---|
 | Sidebar | 240 px | Menu navigasi |
 | Header | 64 px | Judul halaman, role, logout |
 | Workspace | Fleksibel | Konten halaman |
@@ -38,8 +34,6 @@ Aplikasi menggunakan layout dashboard dengan tiga bagian utama:
 
 ## 2. Grayscale Design System
 
-Gunakan warna hitam, putih, dan abu-abu pada seluruh halaman.
-
 | Elemen | Warna |
 |---|---|
 | Background | `#F5F5F5` |
@@ -52,7 +46,7 @@ Gunakan warna hitam, putih, dan abu-abu pada seluruh halaman.
 | Teks utama | `#171717` |
 | Teks sekunder | `#737373` |
 
-**Gaya:** minimalis, tanpa gradient, tanpa warna mencolok, dan tanpa dekorasi berlebihan.
+**Gaya desain:** Minimalis, grayscale, tanpa gradient dan warna mencolok.
 
 ## 3. Hak Akses Pengguna
 
@@ -65,8 +59,6 @@ Gunakan warna hitam, putih, dan abu-abu pada seluruh halaman.
 | Data Ruang | Kelola | — | — |
 | Kelola Akun | Kelola | — | — |
 | Analitik | Lihat | — | Lihat |
-
-**Catatan:** Administrator dan Pengelola Fasilitas tetap dipisah karena hak akses pada rancangan awal berbeda.
 
 ---
 
@@ -262,10 +254,8 @@ Gunakan warna hitam, putih, dan abu-abu pada seluruh halaman.
 | Ruang terisi | Label **Terisi** |
 | Melebihi kapasitas | Label **Peringatan** |
 | Jadwal bentrok | Pesan konflik dan tombol simpan dinonaktifkan |
-| Data tidak tersedia | Pesan “Data tidak ditemukan” |
+| Data tidak tersedia | Pesan "Data tidak ditemukan" |
 | Dosen (read-only) | Tombol pengelolaan tidak ditampilkan |
-
----
 
 ## 6. Pemetaan Mockup dan Use Case
 
@@ -287,5 +277,3 @@ Gunakan warna hitam, putih, dan abu-abu pada seluruh halaman.
 INFORMATIKA TEAM · 2026
 
 </div>
-'''
-
