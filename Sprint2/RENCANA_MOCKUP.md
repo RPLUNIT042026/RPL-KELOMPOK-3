@@ -289,6 +289,3 @@ INFORMATIKA TEAM · 2026
 </div>
 '''
 
-path = Path("/mnt/data/RENCANA_MOCKUP_GRAYSCALE_MINIMALIS.md")
-path.write_text(content, encoding="utf-8")
-print(f"Berhasil dibuat: {path}")
