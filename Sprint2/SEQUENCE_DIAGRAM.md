@@ -2,46 +2,48 @@
   <img src="../assets/UML/3.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
+# Sequence Diagram — Smart Classroom Digital Twin System
+
+Sequence diagram berikut menggambarkan alur interaksi utama sistem secara ringkas dalam **4 fase** yang memetakan seluruh **9 Use Case (`UC-01` s.d. `UC-09`)**.
+
 ---
 
-## 1. Gambaran Umum
+## 1. Pemetaan Aktor & Use Case
 
 | Aktor | Hak Akses | Use Case |
 |:---|:---|:---|
 | 🛡️ **Administrator** | Full Access (CRUD) | `UC-01`, `UC-02`, `UC-03`, `UC-04`, `UC-05`, `UC-06`, `UC-07`, `UC-08` |
 | 👨‍🏫 **Dosen** | Read-Only Access | `UC-01`, `UC-05`, `UC-06` |
-| ⚙️ **Sistem** | Otomatis (`<<include>>`) | `UC-09` (dipanggil dari `UC-03`) |
+| ⚙️ **Sistem** | Otomatis (`<<include>>`) | `UC-09` (dipanggil otomatis dari `UC-03`) |
 
 ---
 
-## 2. Sequence Diagram Terpadu (UC-01 s.d. UC-09)
+## 2. Sequence Diagram Sistem
 
 ```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
-    'background': '#F8FAFC',
-    'primaryColor': '#172554',
-    'primaryTextColor': '#F8FAFC',
-    'primaryBorderColor': '#1E40AF',
-    'lineColor': '#3B82F6',
-    'secondaryColor': '#DBEAFE',
-    'tertiaryColor': '#EFF6FF',
-    'actorBkg': '#172554',
-    'actorBorder': '#3B82F6',
+    'background': '#FFFFFF',
+    'primaryColor': '#0F172A',
+    'primaryTextColor': '#FFFFFF',
+    'primaryBorderColor': '#38BDF8',
+    'lineColor': '#64748B',
+    'actorBkg': '#0F172A',
+    'actorBorder': '#38BDF8',
     'actorTextColor': '#FFFFFF',
-    'actorLineColor': '#64748B',
+    'actorLineColor': '#94A3B8',
     'signalColor': '#1E40AF',
-    'signalTextColor': '#1E293B',
-    'labelBoxBkgColor': '#172554',
+    'signalTextColor': '#0F172A',
+    'labelBoxBkgColor': '#1E3A8A',
     'labelBoxBorderColor': '#3B82F6',
     'labelTextColor': '#FFFFFF',
-    'loopTextColor': '#172554',
+    'loopTextColor': '#1E3A8A',
     'noteBkgColor': '#DBEAFE',
     'noteBorderColor': '#2563EB',
-    'noteTextColor': '#172554',
-    'activationBkgColor': '#1D4ED8',
-    'activationBorderColor': '#1E40AF'
+    'noteTextColor': '#1E3A8A',
+    'activationBkgColor': '#93C5FD',
+    'activationBorderColor': '#1D4ED8'
   }
 }}%%
 sequenceDiagram
@@ -49,174 +51,100 @@ sequenceDiagram
     actor Admin as 🛡️ Administrator
     actor Dosen as 👨‍🏫 Dosen
     participant UI as 🖥️ Web Frontend
-    participant API as ⚙️ Backend API & RBAC
-    participant Engine as 🧠 Engine (Validasi, Simulasi, Analitik)
+    participant API as ⚙️ Backend & Engine
     participant DB as 🗄️ Database
 
-    Note over Admin,DB: UC-01: Login & Autentikasi RBAC
-    alt Login Administrator
-        Admin->>UI: Input username & password
-    else Login Dosen
-        Dosen->>UI: Input username & password
-    end
-    activate UI
-    UI->>API: POST /api/auth/login
-    activate API
-    API->>DB: Cek akun, password & role
-    DB-->>API: Data akun & role
-
-    alt Kredensial Valid
+    rect rgb(239, 246, 255)
+        Note over Admin,DB: FASE 1 — Login & Autentikasi RBAC (UC-01)
+        alt Akses Administrator
+            Admin->>UI: Login (username & password)
+        else Akses Dosen
+            Dosen->>UI: Login (username & password)
+        end
+        UI->>API: Autentikasi pengguna
+        activate API
+        API->>DB: Verifikasi akun & role
+        DB-->>API: Status akun & role
         API-->>UI: Token JWT + Role
+        deactivate API
         alt Role = Administrator
             UI-->>Admin: Tampilkan Dashboard (Full Access)
         else Role = Dosen
             UI-->>Dosen: Tampilkan Dashboard (Read-Only)
         end
-    else Kredensial Tidak Valid
-        API-->>UI: 401 Unauthorized
-        alt Login Administrator
-            UI-->>Admin: Tampilkan pesan login gagal
-        else Login Dosen
-            UI-->>Dosen: Tampilkan pesan login gagal
-        end
-    end
-    deactivate API
-    deactivate UI
-
-    Note over Admin,DB: Fitur Pengelolaan Khusus Administrator (RBAC Verified)
-
-    opt UC-02: Kelola Data Ruang Kelas
-        Admin->>UI: Tambah / ubah / hapus data ruang
-        UI->>API: Request CRUD ruang (JWT)
-        activate API
-        API->>DB: Simpan / perbarui / hapus ruang & fasilitas virtual
-        DB-->>API: Konfirmasi
-        API-->>UI: Data ruang terbaru
-        deactivate API
-        UI-->>Admin: Tampilkan notifikasi & daftar ruang
     end
 
-    opt UC-03: Kelola Jadwal Kuliah («include» UC-09)
-        Admin->>UI: Tambah / ubah / hapus jadwal kuliah
-        UI->>API: Request CRUD jadwal (JWT)
+    rect rgb(248, 250, 252)
+        Note over Admin,DB: FASE 2 — Pengelolaan Data & Jadwal oleh Admin (UC-02, UC-03, UC-04, UC-09)
+        Admin->>UI: Kelola ruang (UC-02), akun (UC-04), atau jadwal (UC-03)
+        UI->>API: Kirim request CRUD (JWT)
         activate API
-        opt Tambah / Ubah Jadwal («include» UC-09: Validasi Konflik)
-            API->>Engine: Validasi bentrok ruang, dosen & waktu
-            activate Engine
-            Engine->>DB: Cek jadwal eksisting
-            DB-->>Engine: Daftar jadwal terkait
-            Engine-->>API: Hasil validasi (Konflik / Aman)
-            deactivate Engine
+        opt Tambah / Ubah Jadwal («include» UC-09)
+            API->>DB: Cek jadwal eksisting
+            DB-->>API: Data jadwal terkait
+            API->>API: UC-09: Validasi konflik ruang & dosen
         end
-        alt Konflik Terdeteksi
-            API-->>UI: 409 Conflict
-            UI-->>Admin: Tampilkan peringatan jadwal bentrok
-        else Aman / Hapus Jadwal
-            API->>DB: Simpan / perbarui / hapus jadwal
-            DB-->>API: Konfirmasi
-            API-->>UI: Jadwal berhasil diproses
-            UI-->>Admin: Tampilkan jadwal terbaru
+        alt Jadwal Bentrok
+            API-->>UI: 409 Conflict (Jadwal bentrok)
+            UI-->>Admin: Tampilkan peringatan konflik
+        else Valid / Sukses
+            API->>DB: Simpan / perbarui / hapus data
+            DB-->>API: Konfirmasi berhasil
+            API-->>UI: 200 OK (Data terbaru)
+            UI-->>Admin: Tampilkan notifikasi & data terbaru
         end
         deactivate API
     end
 
-    opt UC-04: Kelola Akun & Hak Akses
-        Admin->>UI: Buat akun, reset password, ubah role, atau hapus akun
-        UI->>API: Request kelola akun (JWT)
-        activate API
-        API->>DB: Simpan / perbarui / hapus data akun & role
-        DB-->>API: Konfirmasi
-        API-->>UI: Data akun terbaru
-        deactivate API
-        UI-->>Admin: Tampilkan notifikasi & daftar akun
-    end
-
-    Note over Admin,DB: Fitur Pemantauan Bersama (Administrator & Dosen)
-
-    opt UC-05 & UC-06: Ketersediaan Ruang, Jadwal & Digital Twin 2D
-        alt Akses Administrator
-            Admin->>UI: Filter ruang/jadwal atau pilih ruang pada denah 2D
-        else Akses Dosen
-            Dosen->>UI: Filter ruang/jadwal atau pilih ruang pada denah 2D
+    rect rgb(240, 249, 255)
+        Note over Admin,DB: FASE 3 — Pemantauan Ruang & Digital Twin 2D (UC-05, UC-06)
+        alt Aktor = Administrator
+            Admin->>UI: Buka ketersediaan ruang & denah 2D
+        else Aktor = Dosen
+            Dosen->>UI: Buka ketersediaan ruang & denah 2D
         end
-        UI->>API: GET ketersediaan ruang, jadwal & state Digital Twin 2D (JWT)
+        UI->>API: GET ketersediaan, jadwal & state Digital Twin (JWT)
         activate API
-        API->>DB: Query ruang, jadwal, okupansi & perangkat virtual
-        DB-->>API: Data ruang & fasilitas virtual
-        API-->>UI: Response data & state Digital Twin
+        API->>DB: Query ruang, jadwal & fasilitas virtual
+        DB-->>API: Data ruang & status perangkat
+        API-->>UI: Data ketersediaan & Digital Twin 2D
         deactivate API
         alt Role = Administrator
-            UI-->>Admin: Tampilkan ketersediaan, jadwal & denah 2D
+            UI-->>Admin: Tampilkan jadwal & denah 2D
         else Role = Dosen
-            UI-->>Dosen: Tampilkan ketersediaan, jadwal & denah 2D (Read-Only)
+            UI-->>Dosen: Tampilkan jadwal & denah 2D (Read-Only)
         end
     end
 
-    Note over Admin,DB: Fitur Simulasi & Analitik Khusus Administrator
-
-    opt UC-07: Jalankan Simulasi Okupansi & Sensor Virtual
-        Admin->>UI: Atur parameter simulasi (peserta, suhu, perangkat)
-        UI->>API: POST /api/rooms/{id}/simulate (JWT)
+    rect rgb(236, 253, 245)
+        Note over Admin,DB: FASE 4 — Simulasi Okupansi & Analitik Utilisasi (UC-07, UC-08)
+        Admin->>UI: Jalankan simulasi (UC-07) / buka analitik (UC-08)
+        UI->>API: Request simulasi sensor atau agregasi analitik (JWT)
         activate API
-        API->>Engine: Hitung okupansi & respons perangkat virtual
-        activate Engine
-        Engine->>DB: Simpan status ruang & log simulasi
-        DB-->>Engine: Konfirmasi
-        Engine-->>API: State terbaru (Normal / Warning)
-        deactivate Engine
-        API-->>UI: Hasil simulasi Digital Twin
+        API->>API: Hitung okupansi, perangkat virtual & peak hours
+        API->>DB: Simpan log simulasi / ambil histori jadwal
+        DB-->>API: Data hasil & histori
+        API-->>UI: State Digital Twin terbaru & grafik analitik
         deactivate API
-        UI-->>Admin: Perbarui denah 2D (+ alert jika over-capacity)
-    end
-
-    opt UC-08: Lihat Dashboard Analitik Utilisasi
-        Admin->>UI: Buka Dashboard Analitik Utilisasi
-        UI->>API: GET /api/analytics/utilization (JWT)
-        activate API
-        API->>Engine: Hitung persentase utilisasi & jam sibuk (peak hours)
-        activate Engine
-        Engine->>DB: Ambil histori jadwal & log simulasi
-        DB-->>Engine: Dataset historis
-        Engine-->>API: Agregasi metrik & grafik
-        deactivate Engine
-        API-->>UI: Data dashboard analitik
-        deactivate API
-        UI-->>Admin: Tampilkan grafik utilisasi & peak hours
+        UI-->>Admin: Perbarui denah 2D (+ alert) & tampilkan grafik
     end
 ```
 
 ---
 
-## 3. Ringkasan Alur per Use Case
+## 3. Ringkasan Alur Tiap Fase
 
-- **`UC-01` (Login & RBAC):** Administrator atau Dosen melakukan autentikasi. Sistem memvalidasi kredensial di database dan mengembalikan token JWT sesuai hak akses (*Full Access* untuk Administrator, *Read-Only* untuk Dosen).
-- **`UC-02` (Kelola Ruang):** Administrator melakukan tambah, ubah, atau hapus data ruang kelas beserta fasilitas virtualnya.
-- **`UC-03` & `UC-09` (Kelola Jadwal & Validasi Konflik):** Saat Administrator menambah atau mengubah jadwal, sistem otomatis menjalankan `UC-09` untuk mengecek irisan waktu ruang dan dosen agar tidak bentrok.
-- **`UC-04` (Kelola Akun):** Administrator mengelola akun pengguna, kata sandi, dan penetapan *role*.
-- **`UC-05` & `UC-06` (Ketersediaan Ruang & Digital Twin 2D):** Administrator dan Dosen dapat memantau ketersediaan ruang, jadwal kuliah, serta kondisi ruang dan perangkat virtual pada denah 2D (Dosen bersifat *Read-Only*).
-- **`UC-07` (Simulasi Okupansi & Sensor):** Administrator mensimulasikan jumlah peserta dan sensor virtual untuk memperbarui status Digital Twin 2D dan mendeteksi kondisi *over-capacity*.
-- **`UC-08` (Analitik Utilisasi):** Administrator melihat grafik utilisasi ruang dan jam sibuk (*peak hours*) berdasarkan histori jadwal dan log simulasi.
-
----
-
-## 4. Keterangan Simbol
-
-| Simbol | Nama | Fungsi |
+| Fase | Cakupan Use Case | Penjelasan Singkat |
 |:---|:---|:---|
-| `actor` / `participant` | **Actor & Lifeline** | Entitas pengguna dan komponen sistem yang berinteraksi. |
-| `->>` / `-->>` | **Message / Reply** | Pengiriman permintaan dan pesan balasan antar komponen. |
-| `activate` / `deactivate` | **Activation Bar** | Menunjukkan durasi komponen aktif memproses permintaan. |
-| `alt ... else ... end` | **Alternative** | Percabangan kondisi (valid/gagal, konflik/aman, perbedaan *role*). |
-| `opt ... end` | **Optional** | Blok fitur/use case yang dijalankan sesuai pilihan aksi pengguna. |
+| **Fase 1** | `UC-01` | Administrator atau Dosen masuk dengan kredensial; sistem memvalidasi akun lalu mengarahkan ke dashboard sesuai hak akses (*Full Access* vs *Read-Only*). |
+| **Fase 2** | `UC-02`, `UC-03`, `UC-04`, `UC-09` | Administrator mengelola ruang, akun, dan jadwal kuliah. Khusus penambahan/perubahan jadwal, sistem otomatis menjalankan validasi bentrok (`UC-09`). |
+| **Fase 3** | `UC-05`, `UC-06` | Administrator dan Dosen memantau ketersediaan ruang, jadwal kuliah, serta kondisi ruang & fasilitas virtual melalui denah Digital Twin 2D. |
+| **Fase 4** | `UC-07`, `UC-08` | Administrator menjalankan simulasi okupansi/sensor virtual pada denah 2D serta melihat grafik analitik utilisasi dan jam sibuk (*peak hours*). |
 
 ---
 
 <div align="center">
 
-### SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*Smart Campus | Digital Twin Project*
-
-**INFORMATIKA TEAM © 2026**
+**SMART CLASSROOM DIGITAL TWIN SYSTEM** · *INFORMATIKA TEAM © 2026*
 
 </div>
