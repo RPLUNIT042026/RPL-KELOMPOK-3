@@ -6,8 +6,6 @@
 
 ## 1. Gambaran Umum Sequence Diagram
 
-Sequence Diagram menggambarkan urutan interaksi antar aktor, antarmuka web (*Frontend*), layanan backend (*API & RBAC*), *Simulation/Validation/Analytics Engine*, dan *Database* secara kronologis berdasarkan waktu. Setiap **use case** pada Use Case Diagram memiliki **satu Sequence Diagram** (9 use case = 9 sequence diagram) dengan nomor yang sama (`SD-01` untuk `UC-01`, dan seterusnya). Seluruh aktor pada diagram ini **sama dengan Use Case Diagram**, yaitu Administrator dan Dosen.
-
 ### Aktor (sesuai Use Case Diagram)
 
 | Aktor | Hak Akses | Use Case yang Diakses |
