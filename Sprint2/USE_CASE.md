@@ -21,9 +21,10 @@ Tabel berikut menjelaskan pembagian hak akses berdasarkan peran pengguna di dala
 
 | **AKTOR** | **HAK AKSES** | **PENJELASAN PERAN & WEWENANG** |
 |:---|:---|:---|
-| 🛡️ **Administrator** | **Full Access (CRUD)** | Mengelola data ruang kelas, jadwal kuliah, akun serta *role* pengguna, sekaligus memantau Digital Twin, simulasi okupansi, dan analitik pemakaian ruang. |
+| 🛡️ **Administrator (Pengelola Fasilitas)** | **Full Access (CRUD)** | Mengelola data ruang kelas, jadwal kuliah, akun serta *role* pengguna, sekaligus memantau kondisi ruang melalui Digital Twin 2D, menjalankan simulasi okupansi/sensor virtual, dan menganalisis tingkat utilisasi ruang. |
 | 👨‍🏫 **Dosen** | **Read-Only Access** | Melihat ketersediaan ruang kelas dan jadwal kuliah, memeriksa kapasitas ruangan, serta memantau status fasilitas virtual sebelum kelas berlangsung. |
-| 🏢 **Pengelola Fasilitas Kampus** | **Monitoring & Simulation** | Memantau kondisi ruang melalui tampilan Digital Twin 2D, menjalankan simulasi okupansi/sensor virtual, dan menganalisis tingkat utilisasi ruang. |
+
+> **Catatan:** Peran Pengelola Fasilitas Kampus digabungkan ke dalam Administrator karena seluruh kewenangannya (memantau Digital Twin 2D, menjalankan simulasi, dan melihat analitik utilisasi) sudah dimiliki Administrator. Dengan demikian, sistem hanya memiliki dua aktor manusia.
 
 ---
 
@@ -33,31 +34,54 @@ Berikut merupakan penjelasan fungsi dari setiap use case yang terdapat pada sist
 
 | **KODE** | **NAMA USE CASE** | **AKTOR TERKAIT** | **PENJELASAN FUNGSI** |
 |:---:|:---|:---|:---|
-| **UC-01** | Login & Autentikasi (RBAC) | Administrator, Dosen, Pengelola Fasilitas | Pengguna masuk ke sistem dengan kredensial terdaftar; sistem memverifikasi token JWT dan mengatur hak akses sesuai peran (*role*). |
+| **UC-01** | Login & Autentikasi (RBAC) | Administrator, Dosen | Pengguna masuk ke sistem dengan kredensial terdaftar; sistem memverifikasi token JWT dan mengatur hak akses sesuai peran (*role*). |
 | **UC-02** | Kelola Data Ruang Kelas | Administrator | Menambah, mengubah, dan menghapus profil ruang, kapasitas kursi, serta fasilitas virtual (lampu, AC, proyektor). |
 | **UC-03** | Kelola Jadwal Kuliah | Administrator | Menyusun dan mengatur jadwal perkuliahan (mata kuliah, dosen, waktu, ruang) dengan memanggil **UC-09** secara otomatis. |
-| **UC-04** | Kelola Akun & Hak Akses | Administrator | Membuat akun pengguna, mengatur ulang kata sandi, dan menetapkan *role* (Administrator, Dosen, Pengelola Fasilitas). |
-| **UC-05** | Lihat Ketersediaan Ruang & Jadwal | Dosen | Mengecek ruang kelas yang kosong atau terjadwal pada waktu tertentu beserta kapasitasnya untuk menyesuaikan kebutuhan kelas. |
-| **UC-06** | Pantau Digital Twin 2D & Fasilitas | Administrator, Dosen, Pengelola Fasilitas | Menampilkan representasi denah 2D/kartu status ruang secara *real-time* beserta status kosong/terisi dan kondisi fasilitas virtual. |
-| **UC-07** | Jalankan Simulasi Okupansi & Sensor | Administrator, Pengelola Fasilitas | Mensimulasikan jumlah peserta di dalam kelas, perubahan status ruang, serta respons perangkat/sensor virtual tanpa hardware fisik. |
-| **UC-08** | Lihat Dashboard Analitik Utilisasi | Administrator, Pengelola Fasilitas | Menyajikan grafik jam sibuk (*peak hours*), tingkat keterisian ruang, dan efisiensi pemakaian ruang berbasis data jadwal & simulasi. |
+| **UC-04** | Kelola Akun & Hak Akses | Administrator | Membuat akun pengguna, mengatur ulang kata sandi, dan menetapkan *role* (Administrator atau Dosen). |
+| **UC-05** | Lihat Ketersediaan Ruang & Jadwal | Administrator, Dosen | Mengecek ruang kelas yang kosong atau terjadwal pada waktu tertentu beserta kapasitasnya untuk menyesuaikan kebutuhan kelas. |
+| **UC-06** | Pantau Digital Twin 2D & Fasilitas | Administrator, Dosen | Menampilkan representasi denah 2D/kartu status ruang secara *real-time* beserta status kosong/terisi dan kondisi fasilitas virtual. Dosen mengakses secara *read-only*. |
+| **UC-07** | Jalankan Simulasi Okupansi & Sensor | Administrator | Mensimulasikan jumlah peserta di dalam kelas, perubahan status ruang, serta respons perangkat/sensor virtual tanpa hardware fisik. |
+| **UC-08** | Lihat Dashboard Analitik Utilisasi | Administrator | Menyajikan grafik jam sibuk (*peak hours*), tingkat keterisian ruang, dan efisiensi pemakaian ruang berbasis data jadwal & simulasi. |
 | **UC-09** | Validasi Konflik Jadwal Otomatis | Sistem (`<<include>>` dari UC-03) | Memeriksa otomatis apakah ruang atau dosen sudah digunakan pada rentang waktu yang sama agar tidak terjadi jadwal bentrok. |
 
 ---
 
 ## 🔐 4. Ringkasan Hak Akses
 
-| **FITUR SISTEM** | **ADMINISTRATOR** | **DOSEN** | **PENGELOLA FASILITAS** |
-|:---|:---:|:---:|:---:|
-| Login & Autentikasi | ✅ | ✅ | ✅ |
-| Kelola Data Ruang | ✅ | ❌ | ❌ |
-| Kelola Jadwal Kuliah | ✅ | ❌ | ❌ |
-| Kelola Akun & Hak Akses | ✅ | ❌ | ❌ |
-| Lihat Ketersediaan Ruang | ✅ | ✅ | ❌ |
-| Pantau Digital Twin 2D | ✅ | ✅ | ✅ |
-| Simulasi Okupansi & Sensor | ✅ | ❌ | ✅ |
-| Dashboard Analitik | ✅ | ❌ | ✅ |
-| Validasi Konflik Jadwal | Otomatis | ❌ | ❌ |
+| **FITUR SISTEM** | **ADMINISTRATOR** | **DOSEN** |
+|:---|:---:|:---:|
+| Login & Autentikasi | ✅ | ✅ |
+| Kelola Data Ruang | ✅ | ❌ |
+| Kelola Jadwal Kuliah | ✅ | ❌ |
+| Kelola Akun & Hak Akses | ✅ | ❌ |
+| Lihat Ketersediaan Ruang | ✅ | ✅ |
+| Pantau Digital Twin 2D | ✅ | ✅ (read-only) |
+| Simulasi Okupansi & Sensor | ✅ | ❌ |
+| Dashboard Analitik | ✅ | ❌ |
+| Validasi Konflik Jadwal | Otomatis | ❌ |
+
+---
+
+## 🔗 5. Relasi Antar Use Case
+
+| **RELASI** | **DARI** | **KE** | **KETERANGAN** |
+|:---:|:---|:---|:---|
+| `<<include>>` | UC-03 Kelola Jadwal Kuliah | UC-09 Validasi Konflik Jadwal Otomatis | Setiap kali jadwal ditambah atau diubah, sistem **selalu** menjalankan validasi konflik sebelum data disimpan. |
+
+Selain relasi tersebut, hubungan antara aktor dan use case berupa *association* (garis lurus) sesuai tabel hak akses pada bagian 4.
+
+---
+
+## 📊 6. Ringkasan Jumlah
+
+| **ELEMEN** | **JUMLAH** | **RINCIAN** |
+|:---|:---:|:---|
+| Aktor manusia | 2 | Administrator, Dosen |
+| Use case | 9 | UC-01 sampai UC-09 (UC-09 dijalankan oleh Sistem) |
+| Use case Administrator | 8 | UC-01 sampai UC-08 |
+| Use case Dosen | 3 | UC-01, UC-05, UC-06 |
+| Relasi `<<include>>` | 1 | UC-03 → UC-09 |
+
 
 ---
 
