@@ -2,141 +2,23 @@
   <img src="../assets/UML/5.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
-##  1. Diagram Konteks
+## 1. Diagram Konteks
 
-Diagram konteks merupakan gambaran umum dari Smart Classroom Digital Twin System yang menunjukkan hubungan antara sistem dengan entitas eksternal yang berinteraksi di dalamnya. Sistem ini memiliki tiga aktor utama, yaitu Administrator, Dosen, dan Pengelola Fasilitas Kampus.
+Diagram konteks merupakan gambaran umum dari Smart Classroom Digital Twin System yang menunjukkan hubungan antara sistem dengan entitas eksternal yang berinteraksi di dalamnya. Sistem ini memiliki dua aktor utama, yaitu **Administrator** dan **Dosen**.
 
 ```mermaid
 flowchart TD
     A["🛡️ Administrator"]
     D["👨‍🏫 Dosen"]
-    P["🏢 Pengelola Fasilitas Kampus"]
 
     S(("💻 Smart Classroom<br/>Digital Twin System"))
 
-    A -->|"Data ruang, jadwal, pengguna,<br/>dan konfigurasi sistem"| S
-    S -->|"Informasi ruang, jadwal,<br/>dan status sistem"| A
+    A -->|"Data ruang, jadwal, pengguna,<br/>konfigurasi, & permintaan simulasi/analitik"| S
+    S -->|"Informasi ruang, jadwal, status Digital Twin,<br/>hasil simulasi okupansi, & analitik pemakaian"| A
 
     D -->|"Permintaan informasi<br/>ruang dan jadwal"| S
-    S -->|"Informasi ruang tersedia,<br/>jadwal, kapasitas,<br/>dan fasilitas virtual"| D
-
-    P -->|"Permintaan monitoring<br/>dan analisis ruang"| S
-    S -->|"Status ruang, simulasi okupansi,<br/>dan analitik pemakaian"| P
+    S -->|"Informasi ruang tersedia,<br/>jadwal, kapasitas,<br/>dan status fasilitas virtual (Read-Only)"| D
 
     style S fill:#164E83,color:#FFFFFF,stroke:#38BDF8,stroke-width:3px
     style A fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
     style D fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
-    style P fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
-```
-
----
-
-## 📖 2. Penjelasan Diagram Konteks
-
-Smart Classroom Digital Twin System merupakan aplikasi berbasis web yang dirancang untuk membantu pengelolaan dan pemantauan ruang kuliah secara digital. Sistem ini menyediakan informasi mengenai ruang kelas, jadwal kuliah, kapasitas ruangan, fasilitas virtual, simulasi okupansi, serta analitik penggunaan ruang.
-
-Diagram konteks di atas memperlihatkan hubungan antara sistem dengan tiga aktor eksternal yang memiliki kebutuhan dan hak akses berbeda.
-
-### 👥 Aktor yang Terlibat
-
-| Aktor | Penjelasan |
-|---|---|
-| 🛡️ **Administrator** | Bertanggung jawab mengelola data ruang kelas, jadwal kuliah, pengguna, serta konfigurasi sistem. |
-| 👨‍🏫 **Dosen** | Mengakses informasi ruang kelas, jadwal kuliah, kapasitas ruangan, dan fasilitas virtual yang tersedia. |
-| 🏢 **Pengelola Fasilitas Kampus** | Melakukan pemantauan kondisi ruang, simulasi okupansi, serta melihat analitik pemanfaatan ruang kelas. |
-
----
-
-##   3. Penjelasan Alur Diagram Konteks
-
-###  1️ Administrator ↔ Sistem
-
-Administrator berinteraksi langsung dengan sistem untuk melakukan pengelolaan data utama aplikasi.
-
-**Data yang dikirim ke sistem:**
-- Data ruang kelas
-- Data jadwal kuliah
-- Data pengguna
-- Konfigurasi sistem
-
-**Informasi yang diterima:**
-- Informasi ruang kelas
-- Informasi jadwal
-- Status pengelolaan sistem
-- Hasil pengelolaan data
-
-Administrator dapat menambahkan, mengubah, dan mengelola data yang diperlukan agar sistem dapat berjalan sesuai kebutuhan kampus.
-
----
-
-###  2️ Dosen ↔ Sistem
-
-Dosen menggunakan sistem untuk mendapatkan informasi yang berkaitan dengan kegiatan perkuliahan dan ketersediaan ruang.
-
-**Permintaan yang dikirim ke sistem:**
-- Permintaan informasi ruang kelas
-- Permintaan jadwal kuliah
-- Permintaan informasi kapasitas dan fasilitas
-
-**Informasi yang diterima:**
-- Ruang kelas yang tersedia
-- Jadwal kuliah
-- Kapasitas ruangan
-- Status fasilitas virtual
-
-Melalui sistem ini, dosen dapat memperoleh informasi ruang dan jadwal kuliah secara lebih mudah tanpa harus melakukan pengecekan secara manual.
-
----
-
-###  3️ Pengelola Fasilitas Kampus ↔ Sistem
-
-Pengelola Fasilitas Kampus menggunakan sistem untuk memantau dan menganalisis pemanfaatan ruang kelas.
-
-**Permintaan yang dikirim ke sistem:**
-- Permintaan monitoring kondisi ruang
-- Permintaan informasi okupansi
-- Permintaan analisis penggunaan ruang
-
-**Informasi yang diterima:**
-- Status kondisi ruang
-- Simulasi jumlah pengguna ruangan
-- Status ruang kosong atau terisi
-- Analitik pemakaian ruang
-- Informasi jam sibuk
-
-Informasi tersebut membantu pengelola dalam mengetahui pola pemanfaatan ruang kelas serta mendukung pengambilan keputusan terkait pengelolaan fasilitas kampus.
-
----
-
-##   4. Alur Kerja Sistem Secara Keseluruhan
-
-1. **Administrator memasukkan data** ruang kelas, jadwal kuliah, pengguna, dan konfigurasi sistem.
-2. **Sistem mengolah dan menyimpan data** yang telah dimasukkan untuk digunakan pada fitur-fitur aplikasi.
-3. **Dosen mengakses sistem** untuk melihat informasi ruang, jadwal kuliah, kapasitas, dan fasilitas virtual.
-4. **Pengelola fasilitas mengakses dashboard** untuk memantau kondisi ruang kelas dan simulasi okupansi.
-5. **Sistem menampilkan analitik** berupa tingkat pemanfaatan ruangan, jam sibuk, serta informasi kondisi ruang berdasarkan data simulasi.
-6. Seluruh informasi ditampilkan melalui **antarmuka web** yang terintegrasi.
-
----
-
-##   5. Tujuan Diagram Konteks
-
-Diagram konteks ini dibuat untuk:
-
-- Mengidentifikasi aktor eksternal yang berinteraksi dengan sistem.
-- Menjelaskan hubungan antara pengguna dengan Smart Classroom Digital Twin System.
-- Menunjukkan aliran data masuk dan keluar dari sistem.
-- Memberikan gambaran awal mengenai batasan dan ruang lingkup sistem.
-- Menjadi dasar dalam proses analisis kebutuhan dan perancangan sistem.
-
----
-
-<div align="center">
-
-###  SMART CLASSROOM DIGITAL TWIN SYSTEM
-
-*Smart Campus | Digital Twin Project*
-
-**INFORMATIKA TEAM © 2026**
-
-</div>
