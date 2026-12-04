@@ -19,8 +19,8 @@
 | Komponen | Peran dalam Sistem |
 |:---|:---|
 | **Web Frontend (`UI`)** | Antarmuka aplikasi web (login, kelola data, jadwal, Digital Twin 2D, dan dashboard analitik). |
-| **Backend API & RBAC (`API`)** | Layanan REST API yang menangani autentikasi JWT, otorisasi *role*, serta orkestrasi logika bisnis. |
-| **Validation / Simulation / Analytics Engine** | Modul validasi konflik jadwal (`UC-09`), simulasi okupansi/sensor virtual (`UC-07`), dan kalkulasi analitik (`UC-08`). |
+| **Auth & RBAC Service (`Auth`) / Backend API (`API`)** | Layanan REST API yang menangani autentikasi JWT, otorisasi *role* (RBAC), serta orkestrasi logika bisnis. |
+| **Validator / Simulation / Analytics Engine** | Modul validasi konflik jadwal (`UC-09`), simulasi okupansi/sensor virtual (`UC-07`), dan kalkulasi analitik (`UC-08`). |
 | **Database (`DB`)** | Penyimpanan data pengguna, ruang kelas, jadwal kuliah, status fasilitas virtual, dan log simulasi. |
 
 ---
@@ -63,9 +63,9 @@ sequenceDiagram
     participant Auth as 🔐 Auth & RBAC Service
     participant DB as 🗄️ Database
 
-    par Administrator
+    alt Aktor = Administrator
         Admin->>UI: Buka halaman login & masukkan kredensial
-    and Dosen
+    else Aktor = Dosen
         Dosen->>UI: Buka halaman login & masukkan kredensial
     end
 
@@ -74,7 +74,7 @@ sequenceDiagram
     activate Auth
     Auth->>DB: Query data akun & role pengguna
     activate DB
-    DB-->>Auth: Data akun & password hash
+    DB-->>Auth: Data akun, password hash & status akun
     deactivate DB
 
     Auth->>Auth: Verifikasi password & status akun
@@ -91,8 +91,11 @@ sequenceDiagram
         end
     else Kredensial Tidak Valid
         Auth-->>UI: 401 Unauthorized (Pesan kesalahan)
-        UI-->>Admin: Tampilkan notifikasi login gagal
-        UI-->>Dosen: Tampilkan notifikasi login gagal
+        alt Aktor = Administrator
+            UI-->>Admin: Tampilkan notifikasi login gagal
+        else Aktor = Dosen
+            UI-->>Dosen: Tampilkan notifikasi login gagal
+        end
     end
 
     deactivate Auth
@@ -153,23 +156,35 @@ sequenceDiagram
         UI-->>Admin: Tampilkan daftar ruang kelas
 
         alt Tambah Ruang
-            Admin->>UI: Isi data ruang (nama, kapasitas, fasilitas virtual)
+            Admin->>UI: Isi data ruang (kode, nama, kapasitas, fasilitas virtual)
             UI->>API: POST /api/rooms (JWT + Data Ruang)
             API->>API: Validasi input (kode ruang unik, kapasitas valid)
-            API->>DB: INSERT data ruang kelas
-            activate DB
-            DB-->>API: Konfirmasi tersimpan
-            deactivate DB
-            API-->>UI: 201 Created
+            alt Data Valid
+                API->>DB: INSERT data ruang kelas
+                activate DB
+                DB-->>API: Konfirmasi tersimpan
+                deactivate DB
+                API-->>UI: 201 Created
+                UI-->>Admin: Tampilkan notifikasi berhasil & daftar ruang terbaru
+            else Data Tidak Valid
+                API-->>UI: 400 Bad Request (Pesan validasi)
+                UI-->>Admin: Tampilkan pesan kesalahan input
+            end
         else Ubah Ruang
             Admin->>UI: Ubah profil, kapasitas, atau fasilitas virtual
             UI->>API: PUT /api/rooms/{id} (JWT + Data Ruang)
             API->>API: Validasi input
-            API->>DB: UPDATE data ruang kelas
-            activate DB
-            DB-->>API: Konfirmasi diperbarui
-            deactivate DB
-            API-->>UI: 200 OK
+            alt Data Valid
+                API->>DB: UPDATE data ruang kelas
+                activate DB
+                DB-->>API: Konfirmasi diperbarui
+                deactivate DB
+                API-->>UI: 200 OK
+                UI-->>Admin: Tampilkan notifikasi berhasil & daftar ruang terbaru
+            else Data Tidak Valid
+                API-->>UI: 400 Bad Request (Pesan validasi)
+                UI-->>Admin: Tampilkan pesan kesalahan input
+            end
         else Hapus Ruang
             Admin->>UI: Pilih ruang & konfirmasi penghapusan
             UI->>API: DELETE /api/rooms/{id} (JWT)
@@ -178,9 +193,8 @@ sequenceDiagram
             DB-->>API: Konfirmasi dihapus
             deactivate DB
             API-->>UI: 200 OK
+            UI-->>Admin: Tampilkan notifikasi berhasil & daftar ruang terbaru
         end
-
-        UI-->>Admin: Tampilkan notifikasi & daftar ruang terbaru
     else Akses Ditolak
         API-->>UI: 403 Forbidden
         UI-->>Admin: Tampilkan pesan akses ditolak
@@ -230,29 +244,69 @@ sequenceDiagram
     participant Validator as 🔍 Sistem: Validasi Konflik (UC-09)
     participant DB as 🗄️ Database
 
-    Admin->>UI: Input/ubah jadwal (ruang, dosen, mata kuliah, waktu)
+    Admin->>UI: Buka menu Kelola Jadwal Kuliah
     activate UI
-    UI->>API: POST /api/schedules (JWT + Data Jadwal)
+    UI->>API: GET /api/schedules (JWT)
     activate API
     API->>API: Verifikasi JWT & cek hak akses (Role = Administrator)
 
     alt Hak Akses Valid
-        Note over API,Validator: «include» UC-09 dipanggil otomatis (detail pada SD-09)
-        API->>Validator: Validasi konflik jadwal (ruang, dosen, rentang waktu)
-        activate Validator
-        Validator-->>API: Hasil validasi (Konflik / Aman)
-        deactivate Validator
+        API->>DB: Ambil daftar jadwal kuliah
+        activate DB
+        DB-->>API: Data jadwal kuliah
+        deactivate DB
+        API-->>UI: 200 OK (Daftar jadwal)
+        UI-->>Admin: Tampilkan daftar jadwal kuliah
 
-        alt Terjadi Konflik Jadwal
-            API-->>UI: 409 Conflict (Jadwal ruang/dosen bentrok)
-            UI-->>Admin: Tampilkan peringatan konflik jadwal
-        else Tidak Ada Konflik
-            API->>DB: INSERT / UPDATE data jadwal kuliah
+        alt Tambah Jadwal
+            Admin->>UI: Input jadwal baru (ruang, dosen, mata kuliah, waktu)
+            UI->>API: POST /api/schedules (JWT + Data Jadwal)
+            Note over API,Validator: «include» UC-09 dipanggil otomatis (detail pada SD-09)
+            API->>Validator: Validasi konflik jadwal (ruang, dosen, rentang waktu)
+            activate Validator
+            Validator-->>API: Hasil validasi (Konflik / Aman)
+            deactivate Validator
+
+            alt Terjadi Konflik Jadwal
+                API-->>UI: 409 Conflict (Jadwal ruang/dosen bentrok)
+                UI-->>Admin: Tampilkan peringatan konflik jadwal
+            else Tidak Ada Konflik
+                API->>DB: INSERT data jadwal kuliah
+                activate DB
+                DB-->>API: Konfirmasi jadwal tersimpan
+                deactivate DB
+                API-->>UI: 201 Created
+                UI-->>Admin: Tampilkan notifikasi jadwal berhasil disimpan
+            end
+        else Ubah Jadwal
+            Admin->>UI: Ubah data jadwal (ruang, dosen, mata kuliah, waktu)
+            UI->>API: PUT /api/schedules/{id} (JWT + Data Jadwal)
+            Note over API,Validator: «include» UC-09 dipanggil otomatis (detail pada SD-09)
+            API->>Validator: Validasi konflik jadwal (kecuali ID jadwal yang diubah)
+            activate Validator
+            Validator-->>API: Hasil validasi (Konflik / Aman)
+            deactivate Validator
+
+            alt Terjadi Konflik Jadwal
+                API-->>UI: 409 Conflict (Jadwal ruang/dosen bentrok)
+                UI-->>Admin: Tampilkan peringatan konflik jadwal
+            else Tidak Ada Konflik
+                API->>DB: UPDATE data jadwal kuliah
+                activate DB
+                DB-->>API: Konfirmasi jadwal diperbarui
+                deactivate DB
+                API-->>UI: 200 OK
+                UI-->>Admin: Tampilkan notifikasi jadwal berhasil diperbarui
+            end
+        else Hapus Jadwal
+            Admin->>UI: Pilih jadwal & konfirmasi penghapusan
+            UI->>API: DELETE /api/schedules/{id} (JWT)
+            API->>DB: DELETE data jadwal kuliah
             activate DB
-            DB-->>API: Konfirmasi jadwal tersimpan
+            DB-->>API: Konfirmasi jadwal dihapus
             deactivate DB
-            API-->>UI: 201 Created / 200 OK
-            UI-->>Admin: Tampilkan notifikasi jadwal berhasil disimpan
+            API-->>UI: 200 OK
+            UI-->>Admin: Tampilkan notifikasi jadwal berhasil dihapus
         end
     else Akses Ditolak
         API-->>UI: 403 Forbidden
@@ -320,20 +374,27 @@ sequenceDiagram
             Admin->>UI: Isi data akun & pilih role (Administrator / Dosen)
             UI->>API: POST /api/users (JWT + Data Akun & Role)
             API->>API: Validasi input (username unik) & hash password
-            API->>DB: INSERT akun & role
-            activate DB
-            DB-->>API: Konfirmasi tersimpan
-            deactivate DB
-            API-->>UI: 201 Created
+            alt Data Valid
+                API->>DB: INSERT akun & role
+                activate DB
+                DB-->>API: Konfirmasi tersimpan
+                deactivate DB
+                API-->>UI: 201 Created
+                UI-->>Admin: Tampilkan notifikasi & daftar akun terbaru
+            else Username Sudah Digunakan / Input Tidak Valid
+                API-->>UI: 400 Bad Request (Pesan validasi)
+                UI-->>Admin: Tampilkan pesan kesalahan input
+            end
         else Atur Ulang Kata Sandi
             Admin->>UI: Pilih akun & masukkan kata sandi baru
             UI->>API: PUT /api/users/{id}/password (JWT + Password Baru)
-            API->>API: Hash password baru
+            API->>API: Validasi & hash password baru
             API->>DB: UPDATE password hash
             activate DB
             DB-->>API: Konfirmasi diperbarui
             deactivate DB
             API-->>UI: 200 OK
+            UI-->>Admin: Tampilkan notifikasi kata sandi diperbarui
         else Tetapkan Role
             Admin->>UI: Pilih akun & ubah role
             UI->>API: PUT /api/users/{id}/role (JWT + Role Baru)
@@ -342,9 +403,17 @@ sequenceDiagram
             DB-->>API: Konfirmasi diperbarui
             deactivate DB
             API-->>UI: 200 OK
+            UI-->>Admin: Tampilkan notifikasi & daftar akun terbaru
+        else Hapus / Nonaktifkan Akun
+            Admin->>UI: Pilih akun & konfirmasi hapus/nonaktifkan
+            UI->>API: DELETE /api/users/{id} (JWT)
+            API->>DB: DELETE / UPDATE status akun
+            activate DB
+            DB-->>API: Konfirmasi akun dihapus/dinonaktifkan
+            deactivate DB
+            API-->>UI: 200 OK
+            UI-->>Admin: Tampilkan notifikasi & daftar akun terbaru
         end
-
-        UI-->>Admin: Tampilkan notifikasi & daftar akun terbaru
     else Akses Ditolak
         API-->>UI: 403 Forbidden
         UI-->>Admin: Tampilkan pesan akses ditolak
@@ -394,10 +463,10 @@ sequenceDiagram
     participant API as ⚙️ Backend API & RBAC
     participant DB as 🗄️ Database
 
-    par Administrator
-        Admin->>UI: Filter waktu, kapasitas, atau ruang kelas
-    and Dosen
-        Dosen->>UI: Filter waktu, kapasitas, atau ruang kelas
+    alt Aktor = Administrator
+        Admin->>UI: Buka & filter ketersediaan ruang (waktu, kapasitas, ruang)
+    else Aktor = Dosen
+        Dosen->>UI: Buka & filter ketersediaan ruang (waktu, kapasitas, ruang)
     end
 
     activate UI
@@ -406,21 +475,24 @@ sequenceDiagram
     API->>API: Verifikasi JWT & Role (Administrator / Dosen)
 
     alt Hak Akses Valid
-        API->>DB: Query ruang kosong/terjadwal, kapasitas & fasilitas virtual
+        API->>DB: Query ruang kosong/terjadwal, jadwal kuliah, kapasitas & fasilitas virtual
         activate DB
-        DB-->>API: Daftar ruang & jadwal kuliah
+        DB-->>API: Daftar ruang, jadwal & status fasilitas virtual
         deactivate DB
-        API-->>UI: 200 OK (Data ketersediaan ruang)
+        API-->>UI: 200 OK (Data ketersediaan ruang & jadwal)
 
-        par Administrator
-            UI-->>Admin: Tampilkan daftar ruang tersedia, kapasitas, & status fasilitas
-        and Dosen
-            UI-->>Dosen: Tampilkan daftar ruang tersedia (Read-Only)
+        alt Aktor = Administrator
+            UI-->>Admin: Tampilkan ruang tersedia, jadwal, kapasitas & fasilitas virtual
+        else Aktor = Dosen
+            UI-->>Dosen: Tampilkan ruang tersedia, jadwal, kapasitas & fasilitas virtual (Read-Only)
         end
     else Akses Ditolak
         API-->>UI: 403 Forbidden
-        UI-->>Admin: Tampilkan pesan akses ditolak
-        UI-->>Dosen: Tampilkan pesan akses ditolak
+        alt Aktor = Administrator
+            UI-->>Admin: Tampilkan pesan akses ditolak
+        else Aktor = Dosen
+            UI-->>Dosen: Tampilkan pesan akses ditolak
+        end
     end
 
     deactivate API
@@ -467,28 +539,39 @@ sequenceDiagram
     participant API as ⚙️ Backend API & RBAC
     participant DB as 🗄️ Database
 
-    par Administrator
-        Admin->>UI: Pilih ruang kelas pada denah Digital Twin 2D
-    and Dosen
-        Dosen->>UI: Pilih ruang kelas pada denah Digital Twin 2D
+    alt Aktor = Administrator
+        Admin->>UI: Buka denah Digital Twin 2D & pilih ruang kelas
+    else Aktor = Dosen
+        Dosen->>UI: Buka denah Digital Twin 2D & pilih ruang kelas
     end
 
     activate UI
     UI->>API: GET /api/rooms/{id}/digital-twin (JWT)
     activate API
     API->>API: Verifikasi JWT & Role (Administrator / Dosen)
-    API->>DB: Ambil data ruang, kapasitas, status okupansi & perangkat virtual
-    activate DB
-    DB-->>API: Data kondisi ruang terkini
-    deactivate DB
-    API-->>UI: 200 OK (State Digital Twin & fasilitas virtual)
-    deactivate API
 
-    par Administrator
-        UI-->>Admin: Render denah 2D (status kosong/terisi, lampu, AC, proyektor)
-    and Dosen
-        UI-->>Dosen: Render denah 2D (tampilan Read-Only)
+    alt Hak Akses Valid
+        API->>DB: Ambil data ruang, kapasitas, status okupansi & perangkat virtual
+        activate DB
+        DB-->>API: Data kondisi ruang terkini
+        deactivate DB
+        API-->>UI: 200 OK (State Digital Twin & fasilitas virtual)
+
+        alt Aktor = Administrator
+            UI-->>Admin: Render denah 2D (status kosong/terisi, lampu, AC, proyektor)
+        else Aktor = Dosen
+            UI-->>Dosen: Render denah 2D & fasilitas virtual (Read-Only)
+        end
+    else Akses Ditolak
+        API-->>UI: 403 Forbidden
+        alt Aktor = Administrator
+            UI-->>Admin: Tampilkan pesan akses ditolak
+        else Aktor = Dosen
+            UI-->>Dosen: Tampilkan pesan akses ditolak
+        end
     end
+
+    deactivate API
     deactivate UI
 ```
 
@@ -557,7 +640,7 @@ sequenceDiagram
             UI-->>Admin: Perbarui visualisasi Digital Twin 2D
         end
         deactivate Sim
-    else Akses Ditolak (mis. Role = Dosen)
+    else Akses Ditolak
         API-->>UI: 403 Forbidden
         UI-->>Admin: Tampilkan pesan akses ditolak
     end
@@ -667,20 +750,20 @@ sequenceDiagram
 }}%%
 sequenceDiagram
     autonumber
-    participant Jadwal as 📅 Sistem: Kelola Jadwal (UC-03)
+    participant API as ⚙️ Backend API - Kelola Jadwal (UC-03)
     participant Validator as 🔍 Sistem: Validasi Konflik (UC-09)
     participant DB as 🗄️ Database
 
-    Note over Jadwal,Validator: UC-09 dipanggil otomatis lewat «include» dari UC-03
-    Jadwal->>Validator: Validasi jadwal (ruang, dosen, tanggal, jam mulai & selesai)
+    Note over API,Validator: UC-09 dipanggil otomatis lewat «include» dari UC-03 (Tambah / Ubah Jadwal)
+    API->>Validator: Validasi jadwal (ruang, dosen, tanggal, jam mulai & selesai, opsional ID jadwal)
     activate Validator
 
-    Validator->>DB: Cek jadwal eksisting pada ruang yang sama
+    Validator->>DB: Cek jadwal eksisting pada ruang yang sama (kecuali ID jadwal yang diubah)
     activate DB
     DB-->>Validator: Daftar jadwal ruang pada rentang waktu tersebut
     deactivate DB
 
-    Validator->>DB: Cek jadwal eksisting pada dosen yang sama
+    Validator->>DB: Cek jadwal eksisting pada dosen yang sama (kecuali ID jadwal yang diubah)
     activate DB
     DB-->>Validator: Daftar jadwal dosen pada rentang waktu tersebut
     deactivate DB
@@ -688,9 +771,9 @@ sequenceDiagram
     Validator->>Validator: Analisis irisan waktu (jam mulai < jam selesai lain & sebaliknya)
 
     alt Ruang atau Dosen Bentrok
-        Validator-->>Jadwal: Konflik terdeteksi (detail jadwal bentrok)
+        Validator-->>API: Konflik terdeteksi (detail jadwal bentrok)
     else Tidak Ada Irisan Waktu
-        Validator-->>Jadwal: Validasi lolos (Aman)
+        Validator-->>API: Validasi lolos (Aman)
     end
 
     deactivate Validator
@@ -704,10 +787,10 @@ sequenceDiagram
 
 Aktor: **Administrator**, **Dosen**.
 
-1. Aktor memasukkan `username` dan `password` pada halaman login (fragment `par` karena keduanya memakai alur yang sama).
-2. Frontend mengirim `POST /api/auth/login` ke **Auth & RBAC Service**, yang mengambil data akun, *password hash*, dan *role* dari **Database**.
-3. Jika **valid**, sistem membuat **Token JWT** berisi *role*, lalu menampilkan Dashboard sesuai hak akses: Administrator (Full Access) atau Dosen (Read-Only).
-4. Jika **tidak valid**, sistem mengembalikan `401 Unauthorized` dan menampilkan pesan kesalahan.
+1. Salah satu aktor (**Administrator** atau **Dosen** melalui fragment `alt`) memasukkan `username` dan `password` pada halaman login.
+2. Frontend mengirim `POST /api/auth/login` ke **Auth & RBAC Service**, yang mengambil data akun, *password hash*, status akun, dan *role* dari **Database**.
+3. Jika **valid**, sistem membuat **Token JWT** berisi *role*, lalu menampilkan Dashboard sesuai hak akses: Administrator (Full Access CRUD) atau Dosen (Read-Only).
+4. Jika **tidak valid**, sistem mengembalikan `401 Unauthorized` dan menampilkan pesan kesalahan kepada aktor yang melakukan login.
 
 ### 2. SD-02: Kelola Data Ruang Kelas (`UC-02`)
 
@@ -715,68 +798,69 @@ Aktor: **Administrator**.
 
 1. Administrator membuka menu Kelola Data Ruang; API memverifikasi JWT dan *role* Administrator.
 2. Sistem menampilkan daftar ruang, kapasitas, dan fasilitas virtual (lampu, AC, proyektor).
-3. Administrator memilih **Tambah** (`POST`), **Ubah** (`PUT`), atau **Hapus** (`DELETE`) ruang, lalu data diproses ke Database.
+3. Administrator memilih **Tambah** (`POST`), **Ubah** (`PUT`), atau **Hapus** (`DELETE`) ruang. Data input divalidasi (`400 Bad Request` jika tidak valid) sebelum diproses ke Database.
 4. Sistem menampilkan notifikasi dan daftar terbaru. *Role* lain ditolak dengan `403 Forbidden`.
 
 ### 3. SD-03: Kelola Jadwal Kuliah (`UC-03` `<<include>>` `UC-09`)
 
 Aktor: **Administrator**.
 
-1. Administrator mengisi data jadwal (mata kuliah, dosen, ruang, waktu); API memverifikasi JWT dan *role*.
-2. API memanggil **UC-09** secara otomatis (relasi `<<include>>`) untuk memvalidasi konflik. Detail proses validasi ada pada SD-09.
-3. Jika **konflik**, API mengembalikan `409 Conflict` dan peringatan ditampilkan.
-4. Jika **aman**, jadwal disimpan ke Database (`201 Created` / `200 OK`).
+1. Administrator membuka menu Kelola Jadwal; API memverifikasi JWT dan *role* Administrator, lalu menampilkan daftar jadwal dari Database.
+2. Administrator memilih operasi **Tambah** (`POST`), **Ubah** (`PUT`), atau **Hapus** (`DELETE`) jadwal.
+3. Khusus operasi **Tambah** dan **Ubah**, API memanggil **UC-09** secara otomatis (relasi `<<include>>`) untuk memvalidasi konflik ruang dan dosen (detail pada `SD-09`).
+4. Jika **konflik**, API mengembalikan `409 Conflict` dan peringatan ditampilkan. Jika **aman**, jadwal disimpan/diperbarui di Database (`201 Created` / `200 OK`).
 
 ### 4. SD-04: Kelola Akun & Hak Akses (`UC-04`)
 
 Aktor: **Administrator**.
 
-1. Administrator membuka menu Kelola Akun; API memverifikasi JWT dan *role*.
+1. Administrator membuka menu Kelola Akun; API memverifikasi JWT dan *role* Administrator.
 2. Sistem menampilkan daftar akun dan *role*.
-3. Administrator memilih **Buat Akun Baru** (password di-*hash*), **Atur Ulang Kata Sandi**, atau **Tetapkan Role** (Administrator atau Dosen).
+3. Administrator memilih **Buat Akun Baru** (validasi *username* unik & *hash password*), **Atur Ulang Kata Sandi**, **Tetapkan Role** (Administrator atau Dosen), atau **Hapus / Nonaktifkan Akun**.
 4. Perubahan disimpan ke Database dan daftar terbaru ditampilkan. *Role* lain ditolak dengan `403 Forbidden`.
 
 ### 5. SD-05: Lihat Ketersediaan Ruang & Jadwal (`UC-05`)
 
 Aktor: **Administrator**, **Dosen**.
 
-1. Aktor memfilter berdasarkan waktu, kapasitas, atau ruang kelas.
-2. API memverifikasi JWT dan *role* (Administrator atau Dosen), lalu melakukan *query* ruang kosong/terjadwal beserta fasilitas virtual.
-3. Sistem menampilkan daftar ruang yang siap digunakan untuk perkuliahan. Dosen mendapat tampilan *Read-Only*.
+1. Aktor (**Administrator** atau **Dosen** melalui fragment `alt`) memfilter ketersediaan ruang berdasarkan waktu, kapasitas, atau ruang kelas.
+2. API memverifikasi JWT dan *role* (Administrator atau Dosen), lalu melakukan *query* ruang kosong/terjadwal beserta jadwal kuliah, kapasitas, dan fasilitas virtual.
+3. Sistem menampilkan daftar ruang, jadwal, kapasitas, dan fasilitas virtual. Dosen mendapatkan tampilan *Read-Only*.
 
 ### 6. SD-06: Pantau Digital Twin 2D & Fasilitas (`UC-06`)
 
 Aktor: **Administrator**, **Dosen**.
 
-1. Aktor memilih ruang kelas pada denah 2D.
-2. API memverifikasi JWT dan mengambil status ruang (kosong/terisi), kapasitas, serta status fasilitas virtual dari Database.
-3. Frontend merender Digital Twin 2D. Dosen mendapat tampilan *Read-Only*.
+1. Aktor (**Administrator** atau **Dosen** melalui fragment `alt`) membuka denah Digital Twin 2D dan memilih ruang kelas.
+2. API memverifikasi JWT dan *role* (Administrator atau Dosen). Jika ditolak, API mengembalikan `403 Forbidden`.
+3. Jika valid, API mengambil status ruang (kosong/terisi), kapasitas, okupansi, serta status fasilitas virtual dari Database.
+4. Frontend merender Digital Twin 2D. Dosen mendapatkan tampilan *Read-Only*.
 
 ### 7. SD-07: Jalankan Simulasi Okupansi & Sensor Virtual (`UC-07`)
 
 Aktor: **Administrator**.
 
 1. Administrator mengatur parameter simulasi (jumlah peserta, suhu/cahaya virtual, status perangkat).
-2. API memverifikasi *role*; *role* Dosen ditolak dengan `403 Forbidden`.
+2. API memverifikasi JWT dan *role* Administrator; akses tidak sah ditolak dengan `403 Forbidden`.
 3. **Simulation Engine** menghitung rasio okupansi dan respons perangkat virtual, lalu menyimpan status dan log simulasi ke Database.
-4. Kondisi **tidak normal** (mis. melebihi kapasitas) menampilkan *alert*; kondisi **normal** langsung memperbarui visualisasi Digital Twin.
+4. Kondisi **tidak normal** (mis. melebihi kapasitas atau suhu tinggi) menampilkan *alert* peringatan; kondisi **normal** langsung memperbarui visualisasi Digital Twin 2D.
 
 ### 8. SD-08: Lihat Dashboard Analitik Utilisasi (`UC-08`)
 
 Aktor: **Administrator**.
 
-1. Administrator membuka menu Dashboard Analitik; API memverifikasi JWT dan *role*.
-2. **Analytics Service** mengambil histori jadwal dan log simulasi dari Database.
+1. Administrator membuka menu Dashboard Analitik; API memverifikasi JWT dan *role* Administrator.
+2. **Analytics Service** mengambil histori jadwal dan log simulasi okupansi dari Database.
 3. Layanan menghitung tingkat keterisian, efisiensi pemakaian, dan jam sibuk (*peak hours*), lalu ditampilkan dalam bentuk grafik.
 
 ### 9. SD-09: Validasi Konflik Jadwal Otomatis (`UC-09`)
 
-Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
+Pelaku: **Sistem** (dipanggil otomatis oleh Backend API dari `UC-03`).
 
-1. Modul penjadwalan mengirim data jadwal (ruang, dosen, tanggal, jam mulai dan selesai) ke modul **Validasi Konflik**.
-2. Validator mengecek jadwal eksisting pada **ruang** yang sama dan pada **dosen** yang sama di Database.
+1. Modul penjadwalan (`UC-03`) mengirim data jadwal (ruang, dosen, tanggal, jam mulai & selesai, serta opsional ID jadwal saat mode ubah) ke modul **Validasi Konflik**.
+2. Validator mengecek jadwal eksisting pada **ruang** yang sama dan pada **dosen** yang sama di Database (dengan mengecualikan ID jadwal yang sedang diubah).
 3. Validator menganalisis irisan waktu antara jadwal baru dan jadwal eksisting.
-4. Hasilnya dikembalikan ke UC-03: **konflik terdeteksi** (beserta detail jadwal yang bentrok) atau **validasi lolos**.
+4. Hasilnya dikembalikan ke `UC-03`: **konflik terdeteksi** (beserta detail jadwal yang bentrok) atau **validasi lolos (aman)**.
 
 ---
 
@@ -792,7 +876,7 @@ Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
 | **SD-06** | Pantau Digital Twin 2D & Fasilitas | `UC-06` | Administrator, Dosen |
 | **SD-07** | Jalankan Simulasi Okupansi & Sensor | `UC-07` | Administrator |
 | **SD-08** | Lihat Dashboard Analitik Utilisasi | `UC-08` | Administrator |
-| **SD-09** | Validasi Konflik Jadwal Otomatis | `UC-09` | Sistem (`<<include>>` dari UC-03) |
+| **SD-09** | Validasi Konflik Jadwal Otomatis | `UC-09` | Sistem (`<<include>>` dari `UC-03`) |
 
 ---
 
@@ -805,8 +889,7 @@ Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
 | `->>` | **Synchronous Message** | Pengiriman permintaan/pesan dari satu komponen ke komponen lainnya. |
 | `-->>` | **Return / Reply Message** | Pesan balasan atau respons hasil pemrosesan. |
 | `activate` / `deactivate` | **Activation Bar** | Menunjukkan rentang waktu sebuah komponen aktif memproses pesan. |
-| `alt ... else ... end` | **Alternative Fragment** | Percabangan logika (*if-else*), misalnya valid/tidak valid, konflik/aman, atau pembagian *role*. |
-| `par ... and ... end` | **Parallel Fragment** | Beberapa aktor yang dapat melakukan interaksi yang sama pada satu diagram. |
+| `alt ... else ... end` | **Alternative Fragment** | Percabangan logika (*if-else*), misalnya valid/tidak valid, konflik/aman, pilihan operasi CRUD, atau perbedaan aktor. |
 | `Note` | **Note / Anotasi** | Penjelasan tambahan, misalnya relasi `«include»` antar use case. |
 
 ---
@@ -816,9 +899,9 @@ Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
 Sequence Diagram ini dibuat untuk:
 
 - Menggambarkan alur komunikasi antar objek dan layanan sistem secara kronologis berdasarkan waktu.
-- Memastikan **seluruh 9 use case** dan **2 aktor** pada Use Case Diagram memiliki representasi interaksi yang sesuai.
+- Memastikan **seluruh 9 use case** dan **aktor** pada Use Case Diagram memiliki representasi interaksi yang sesuai (*1-to-1 mapping*).
 - Menjelaskan penerapan autentikasi **JWT** dan **RBAC** pada setiap permintaan API.
-- Memperlihatkan validasi konflik jadwal otomatis (`UC-09`) yang dipanggil dari `UC-03`.
+- Memperlihatkan validasi konflik jadwal otomatis (`UC-09`) yang dipanggil melalui relasi `<<include>>` dari `UC-03`.
 - Menunjukkan cara kerja simulasi okupansi, sensor virtual, dan visualisasi **Digital Twin 2D** tanpa perangkat keras IoT fisik.
 - Menjadi acuan teknis bagi tim pengembang dalam implementasi *endpoint* API, logika bisnis, dan pengujian sistem.
 
