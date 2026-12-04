@@ -6,15 +6,14 @@
 
 ## 1. Gambaran Umum Sequence Diagram
 
-Sequence Diagram menggambarkan urutan interaksi antar aktor, antarmuka web (*Frontend*), layanan backend (*API & RBAC*), *Simulation/Validation/Analytics Engine*, dan *Database* secara kronologis berdasarkan waktu. Setiap **use case** pada Use Case Diagram memiliki **satu Sequence Diagram** (9 use case = 9 sequence diagram) dengan nomor yang sama (`SD-01` untuk `UC-01`, dan seterusnya).
+Sequence Diagram menggambarkan urutan interaksi antar aktor, antarmuka web (*Frontend*), layanan backend (*API & RBAC*), *Simulation/Validation/Analytics Engine*, dan *Database* secara kronologis berdasarkan waktu. Setiap **use case** pada Use Case Diagram memiliki **satu Sequence Diagram** (9 use case = 9 sequence diagram) dengan nomor yang sama (`SD-01` untuk `UC-01`, dan seterusnya). Seluruh aktor pada diagram ini **sama dengan Use Case Diagram**, yaitu Administrator dan Dosen.
 
 ### Aktor (sesuai Use Case Diagram)
 
 | Aktor | Hak Akses | Use Case yang Diakses |
 |:---|:---|:---|
-| 🛡️ **Administrator** | Full Access (CRUD) | `UC-01`, `UC-02`, `UC-03`, `UC-04`, `UC-06`, `UC-07`, `UC-08` |
+| 🛡️ **Administrator (Pengelola Fasilitas)** | Full Access (CRUD) | `UC-01`, `UC-02`, `UC-03`, `UC-04`, `UC-05`, `UC-06`, `UC-07`, `UC-08` |
 | 👨‍🏫 **Dosen** | Read-Only Access | `UC-01`, `UC-05`, `UC-06` |
-| 🏢 **Pengelola Fasilitas Kampus** | Monitoring & Simulation | `UC-01`, `UC-06`, `UC-07`, `UC-08` |
 | ⚙️ **Sistem** | Otomatis | `UC-09` (`<<include>>` dari `UC-03`) |
 
 ### Komponen / Lifeline Utama
@@ -62,7 +61,6 @@ sequenceDiagram
     autonumber
     actor Admin as 🛡️ Administrator
     actor Dosen as 👨‍🏫 Dosen
-    actor Fasilitas as 🏢 Pengelola Fasilitas
     participant UI as 🖥️ Web Frontend
     participant Auth as 🔐 Auth & RBAC Service
     participant DB as 🗄️ Database
@@ -71,8 +69,6 @@ sequenceDiagram
         Admin->>UI: Buka halaman login & masukkan kredensial
     and Dosen
         Dosen->>UI: Buka halaman login & masukkan kredensial
-    and Pengelola Fasilitas
-        Fasilitas->>UI: Buka halaman login & masukkan kredensial
     end
 
     activate UI
@@ -94,14 +90,11 @@ sequenceDiagram
             UI-->>Admin: Tampilkan Dashboard (Full Access CRUD)
         else Role = Dosen
             UI-->>Dosen: Tampilkan Dashboard (Read-Only Access)
-        else Role = Pengelola Fasilitas
-            UI-->>Fasilitas: Tampilkan Dashboard (Monitoring & Simulation)
         end
     else Kredensial Tidak Valid
         Auth-->>UI: 401 Unauthorized (Pesan kesalahan)
         UI-->>Admin: Tampilkan notifikasi login gagal
         UI-->>Dosen: Tampilkan notifikasi login gagal
-        UI-->>Fasilitas: Tampilkan notifikasi login gagal
     end
 
     deactivate Auth
@@ -326,7 +319,7 @@ sequenceDiagram
         UI-->>Admin: Tampilkan daftar akun & role
 
         alt Buat Akun Baru
-            Admin->>UI: Isi data akun & pilih role (Administrator / Dosen / Pengelola Fasilitas)
+            Admin->>UI: Isi data akun & pilih role (Administrator / Dosen)
             UI->>API: POST /api/users (JWT + Data Akun & Role)
             API->>API: Validasi input (username unik) & hash password
             API->>DB: INSERT akun & role
@@ -397,16 +390,22 @@ sequenceDiagram
 }}%%
 sequenceDiagram
     autonumber
+    actor Admin as 🛡️ Administrator
     actor Dosen as 👨‍🏫 Dosen
     participant UI as 🖥️ Web Frontend
     participant API as ⚙️ Backend API & RBAC
     participant DB as 🗄️ Database
 
-    Dosen->>UI: Filter waktu, kapasitas, atau ruang kelas
+    par Administrator
+        Admin->>UI: Filter waktu, kapasitas, atau ruang kelas
+    and Dosen
+        Dosen->>UI: Filter waktu, kapasitas, atau ruang kelas
+    end
+
     activate UI
     UI->>API: GET /api/rooms/availability?time=... (JWT)
     activate API
-    API->>API: Verifikasi JWT & Role (Read-Only Access)
+    API->>API: Verifikasi JWT & Role (Administrator / Dosen)
 
     alt Hak Akses Valid
         API->>DB: Query ruang kosong/terjadwal, kapasitas & fasilitas virtual
@@ -414,9 +413,15 @@ sequenceDiagram
         DB-->>API: Daftar ruang & jadwal kuliah
         deactivate DB
         API-->>UI: 200 OK (Data ketersediaan ruang)
-        UI-->>Dosen: Tampilkan daftar ruang tersedia, kapasitas, & status fasilitas
+
+        par Administrator
+            UI-->>Admin: Tampilkan daftar ruang tersedia, kapasitas, & status fasilitas
+        and Dosen
+            UI-->>Dosen: Tampilkan daftar ruang tersedia (Read-Only)
+        end
     else Akses Ditolak
         API-->>UI: 403 Forbidden
+        UI-->>Admin: Tampilkan pesan akses ditolak
         UI-->>Dosen: Tampilkan pesan akses ditolak
     end
 
@@ -460,7 +465,6 @@ sequenceDiagram
     autonumber
     actor Admin as 🛡️ Administrator
     actor Dosen as 👨‍🏫 Dosen
-    actor Fasilitas as 🏢 Pengelola Fasilitas
     participant UI as 🗺️ Digital Twin 2D UI
     participant API as ⚙️ Backend API & RBAC
     participant DB as 🗄️ Database
@@ -469,14 +473,12 @@ sequenceDiagram
         Admin->>UI: Pilih ruang kelas pada denah Digital Twin 2D
     and Dosen
         Dosen->>UI: Pilih ruang kelas pada denah Digital Twin 2D
-    and Pengelola Fasilitas
-        Fasilitas->>UI: Pilih ruang kelas pada denah Digital Twin 2D
     end
 
     activate UI
     UI->>API: GET /api/rooms/{id}/digital-twin (JWT)
     activate API
-    API->>API: Verifikasi JWT & Role (Administrator / Dosen / Pengelola Fasilitas)
+    API->>API: Verifikasi JWT & Role (Administrator / Dosen)
     API->>DB: Ambil data ruang, kapasitas, status okupansi & perangkat virtual
     activate DB
     DB-->>API: Data kondisi ruang terkini
@@ -488,8 +490,6 @@ sequenceDiagram
         UI-->>Admin: Render denah 2D (status kosong/terisi, lampu, AC, proyektor)
     and Dosen
         UI-->>Dosen: Render denah 2D (tampilan Read-Only)
-    and Pengelola Fasilitas
-        UI-->>Fasilitas: Render denah 2D (status kosong/terisi, lampu, AC, proyektor)
     end
     deactivate UI
 ```
@@ -529,22 +529,16 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Admin as 🛡️ Administrator
-    actor Fasilitas as 🏢 Pengelola Fasilitas
     participant UI as 🗺️ Digital Twin 2D UI
     participant API as ⚙️ Backend API & RBAC
     participant Sim as 🧪 Simulation Engine
     participant DB as 🗄️ Database
 
-    par Administrator
-        Admin->>UI: Atur parameter simulasi (jumlah peserta, suhu/cahaya, perangkat)
-    and Pengelola Fasilitas
-        Fasilitas->>UI: Atur parameter simulasi (jumlah peserta, suhu/cahaya, perangkat)
-    end
-
+    Admin->>UI: Atur parameter simulasi (jumlah peserta, suhu/cahaya, perangkat)
     activate UI
     UI->>API: POST /api/rooms/{id}/simulate (JWT + Parameter Simulasi)
     activate API
-    API->>API: Verifikasi JWT & Role (Administrator / Pengelola Fasilitas)
+    API->>API: Verifikasi JWT & Role (Administrator)
 
     alt Hak Akses Valid
         API->>Sim: Jalankan simulasi kondisi ruang & respons perangkat virtual
@@ -559,18 +553,15 @@ sequenceDiagram
             Sim-->>API: Status Warning (mis. melebihi kapasitas / suhu tinggi)
             API-->>UI: 200 OK + Notifikasi Peringatan
             UI-->>Admin: Perbarui Digital Twin 2D & tampilkan alert peringatan
-            UI-->>Fasilitas: Perbarui Digital Twin 2D & tampilkan alert peringatan
         else Kondisi Normal
             Sim-->>API: Status Normal (model Digital Twin diperbarui)
             API-->>UI: 200 OK (State terbaru)
             UI-->>Admin: Perbarui visualisasi Digital Twin 2D
-            UI-->>Fasilitas: Perbarui visualisasi Digital Twin 2D
         end
         deactivate Sim
     else Akses Ditolak (mis. Role = Dosen)
         API-->>UI: 403 Forbidden
         UI-->>Admin: Tampilkan pesan akses ditolak
-        UI-->>Fasilitas: Tampilkan pesan akses ditolak
     end
 
     deactivate API
@@ -612,22 +603,16 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Admin as 🛡️ Administrator
-    actor Fasilitas as 🏢 Pengelola Fasilitas
     participant UI as 🖥️ Web Frontend
     participant API as ⚙️ Backend API & RBAC
     participant Analytics as 📈 Analytics Service
     participant DB as 🗄️ Database
 
-    par Administrator
-        Admin->>UI: Buka menu Dashboard Analitik Utilisasi
-    and Pengelola Fasilitas
-        Fasilitas->>UI: Buka menu Dashboard Analitik Utilisasi
-    end
-
+    Admin->>UI: Buka menu Dashboard Analitik Utilisasi
     activate UI
     UI->>API: GET /api/analytics/utilization (JWT)
     activate API
-    API->>API: Verifikasi JWT & Role (Administrator / Pengelola Fasilitas)
+    API->>API: Verifikasi JWT & Role (Administrator)
 
     alt Hak Akses Valid
         API->>Analytics: Proses data analitik pemakaian ruang
@@ -640,16 +625,10 @@ sequenceDiagram
         Analytics-->>API: Hasil agregasi metrik & grafik
         deactivate Analytics
         API-->>UI: 200 OK (Data grafik utilisasi & peak hours)
-
-        par Administrator
-            UI-->>Admin: Tampilkan grafik jam sibuk, tingkat keterisian, & efisiensi ruang
-        and Pengelola Fasilitas
-            UI-->>Fasilitas: Tampilkan grafik jam sibuk, tingkat keterisian, & efisiensi ruang
-        end
+        UI-->>Admin: Tampilkan grafik jam sibuk, tingkat keterisian, & efisiensi ruang
     else Akses Ditolak
         API-->>UI: 403 Forbidden
         UI-->>Admin: Tampilkan pesan akses ditolak
-        UI-->>Fasilitas: Tampilkan pesan akses ditolak
     end
 
     deactivate API
@@ -725,11 +704,11 @@ sequenceDiagram
 
 ### 1. SD-01: Login & Autentikasi RBAC (`UC-01`)
 
-Aktor: **Administrator**, **Dosen**, **Pengelola Fasilitas**.
+Aktor: **Administrator**, **Dosen**.
 
-1. Aktor memasukkan `username` dan `password` pada halaman login (fragment `par` karena ketiganya memakai alur yang sama).
+1. Aktor memasukkan `username` dan `password` pada halaman login (fragment `par` karena keduanya memakai alur yang sama).
 2. Frontend mengirim `POST /api/auth/login` ke **Auth & RBAC Service**, yang mengambil data akun, *password hash*, dan *role* dari **Database**.
-3. Jika **valid**, sistem membuat **Token JWT** berisi *role*, lalu menampilkan Dashboard sesuai hak akses: Administrator (Full Access), Dosen (Read-Only), Pengelola Fasilitas (Monitoring & Simulation).
+3. Jika **valid**, sistem membuat **Token JWT** berisi *role*, lalu menampilkan Dashboard sesuai hak akses: Administrator (Full Access) atau Dosen (Read-Only).
 4. Jika **tidak valid**, sistem mengembalikan `401 Unauthorized` dan menampilkan pesan kesalahan.
 
 ### 2. SD-02: Kelola Data Ruang Kelas (`UC-02`)
@@ -756,20 +735,20 @@ Aktor: **Administrator**.
 
 1. Administrator membuka menu Kelola Akun; API memverifikasi JWT dan *role*.
 2. Sistem menampilkan daftar akun dan *role*.
-3. Administrator memilih **Buat Akun Baru** (password di-*hash*), **Atur Ulang Kata Sandi**, atau **Tetapkan Role** (Administrator, Dosen, Pengelola Fasilitas).
+3. Administrator memilih **Buat Akun Baru** (password di-*hash*), **Atur Ulang Kata Sandi**, atau **Tetapkan Role** (Administrator atau Dosen).
 4. Perubahan disimpan ke Database dan daftar terbaru ditampilkan. *Role* lain ditolak dengan `403 Forbidden`.
 
 ### 5. SD-05: Lihat Ketersediaan Ruang & Jadwal (`UC-05`)
 
-Aktor: **Dosen**.
+Aktor: **Administrator**, **Dosen**.
 
-1. Dosen memfilter berdasarkan waktu, kapasitas, atau ruang kelas.
-2. API memverifikasi JWT (*Read-Only*), lalu melakukan *query* ruang kosong/terjadwal beserta fasilitas virtual.
-3. Sistem menampilkan daftar ruang yang siap digunakan untuk perkuliahan.
+1. Aktor memfilter berdasarkan waktu, kapasitas, atau ruang kelas.
+2. API memverifikasi JWT dan *role* (Administrator atau Dosen), lalu melakukan *query* ruang kosong/terjadwal beserta fasilitas virtual.
+3. Sistem menampilkan daftar ruang yang siap digunakan untuk perkuliahan. Dosen mendapat tampilan *Read-Only*.
 
 ### 6. SD-06: Pantau Digital Twin 2D & Fasilitas (`UC-06`)
 
-Aktor: **Administrator**, **Dosen**, **Pengelola Fasilitas**.
+Aktor: **Administrator**, **Dosen**.
 
 1. Aktor memilih ruang kelas pada denah 2D.
 2. API memverifikasi JWT dan mengambil status ruang (kosong/terisi), kapasitas, serta status fasilitas virtual dari Database.
@@ -777,18 +756,18 @@ Aktor: **Administrator**, **Dosen**, **Pengelola Fasilitas**.
 
 ### 7. SD-07: Jalankan Simulasi Okupansi & Sensor Virtual (`UC-07`)
 
-Aktor: **Administrator**, **Pengelola Fasilitas**.
+Aktor: **Administrator**.
 
-1. Aktor mengatur parameter simulasi (jumlah peserta, suhu/cahaya virtual, status perangkat).
+1. Administrator mengatur parameter simulasi (jumlah peserta, suhu/cahaya virtual, status perangkat).
 2. API memverifikasi *role*; *role* Dosen ditolak dengan `403 Forbidden`.
 3. **Simulation Engine** menghitung rasio okupansi dan respons perangkat virtual, lalu menyimpan status dan log simulasi ke Database.
 4. Kondisi **tidak normal** (mis. melebihi kapasitas) menampilkan *alert*; kondisi **normal** langsung memperbarui visualisasi Digital Twin.
 
 ### 8. SD-08: Lihat Dashboard Analitik Utilisasi (`UC-08`)
 
-Aktor: **Administrator**, **Pengelola Fasilitas**.
+Aktor: **Administrator**.
 
-1. Aktor membuka menu Dashboard Analitik; API memverifikasi JWT dan *role*.
+1. Administrator membuka menu Dashboard Analitik; API memverifikasi JWT dan *role*.
 2. **Analytics Service** mengambil histori jadwal dan log simulasi dari Database.
 3. Layanan menghitung tingkat keterisian, efisiensi pemakaian, dan jam sibuk (*peak hours*), lalu ditampilkan dalam bentuk grafik.
 
@@ -807,14 +786,14 @@ Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
 
 | Kode Diagram | Judul Sequence Diagram | Use Case | Aktor Terlibat |
 |:---:|:---|:---:|:---|
-| **SD-01** | Login & Autentikasi RBAC | `UC-01` | Administrator, Dosen, Pengelola Fasilitas |
+| **SD-01** | Login & Autentikasi RBAC | `UC-01` | Administrator, Dosen |
 | **SD-02** | Kelola Data Ruang Kelas | `UC-02` | Administrator |
 | **SD-03** | Kelola Jadwal Kuliah | `UC-03` | Administrator |
 | **SD-04** | Kelola Akun & Hak Akses | `UC-04` | Administrator |
-| **SD-05** | Lihat Ketersediaan Ruang & Jadwal | `UC-05` | Dosen |
-| **SD-06** | Pantau Digital Twin 2D & Fasilitas | `UC-06` | Administrator, Dosen, Pengelola Fasilitas |
-| **SD-07** | Jalankan Simulasi Okupansi & Sensor | `UC-07` | Administrator, Pengelola Fasilitas |
-| **SD-08** | Lihat Dashboard Analitik Utilisasi | `UC-08` | Administrator, Pengelola Fasilitas |
+| **SD-05** | Lihat Ketersediaan Ruang & Jadwal | `UC-05` | Administrator, Dosen |
+| **SD-06** | Pantau Digital Twin 2D & Fasilitas | `UC-06` | Administrator, Dosen |
+| **SD-07** | Jalankan Simulasi Okupansi & Sensor | `UC-07` | Administrator |
+| **SD-08** | Lihat Dashboard Analitik Utilisasi | `UC-08` | Administrator |
 | **SD-09** | Validasi Konflik Jadwal Otomatis | `UC-09` | Sistem (`<<include>>` dari UC-03) |
 
 ---
@@ -839,7 +818,7 @@ Pelaku: **Sistem** (bukan aktor manusia), dipanggil otomatis dari UC-03.
 Sequence Diagram ini dibuat untuk:
 
 - Menggambarkan alur komunikasi antar objek dan layanan sistem secara kronologis berdasarkan waktu.
-- Memastikan **seluruh 9 use case** dan **3 aktor** pada Use Case Diagram memiliki representasi interaksi yang sesuai.
+- Memastikan **seluruh 9 use case** dan **2 aktor** pada Use Case Diagram memiliki representasi interaksi yang sesuai.
 - Menjelaskan penerapan autentikasi **JWT** dan **RBAC** pada setiap permintaan API.
 - Memperlihatkan validasi konflik jadwal otomatis (`UC-09`) yang dipanggil dari `UC-03`.
 - Menunjukkan cara kerja simulasi okupansi, sensor virtual, dan visualisasi **Digital Twin 2D** tanpa perangkat keras IoT fisik.
