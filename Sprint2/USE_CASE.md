@@ -8,7 +8,7 @@
 Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
 
 <div align="center">
-  <img src="../assets/UML/gambar.use.case.jpeg"
+  <img src="../assets/UML/use.jpeg"
        width="100%"
        alt="Use Case Diagram Smart Classroom Digital Twin System">
 </div>
