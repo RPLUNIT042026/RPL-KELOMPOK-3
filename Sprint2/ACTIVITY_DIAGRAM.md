@@ -2,17 +2,17 @@
   <img src="../assets/UML/1.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
-# Activity Diagram — Smart Classroom Digital Twin System
+# 🌸 Activity Diagram — Smart Classroom Digital Twin System
 
 ---
 
-## 1. Activity Diagram Sistem
+## 🌷 1. Activity Diagram Sistem
 
 <div align="center">
   <img src="../assets/UML/activity-diagram-admin-dosen.jpg" width="100%" alt="Activity Diagram Smart Classroom Digital Twin System">
 </div>
 
-### 2. Keterangan Activity Diagram
+### 🌸 2. Keterangan Activity Diagram
 
 Activity Diagram menggambarkan alur aktivitas pengguna ketika berinteraksi dengan Smart Classroom Digital Twin System berbasis web. Sistem ini memungkinkan pengguna mengelola data ruang kelas, jadwal perkuliahan, visualisasi Digital Twin, serta simulasi okupansi secara virtual tanpa menggunakan perangkat IoT atau sensor fisik.
 
@@ -33,7 +33,7 @@ Activity Diagram menggambarkan alur aktivitas pengguna ketika berinteraksi denga
 
 ---
 
-## 3. Keterangan Simbol
+## 🌷 3. Keterangan Simbol
 
 | Simbol | Keterangan |
 |---|---|
@@ -46,6 +46,6 @@ Activity Diagram menggambarkan alur aktivitas pengguna ketika berinteraksi denga
 
 ---
 
-## 4. Kesimpulan
+## 🌸 4. Kesimpulan
 
 Activity Diagram menunjukkan proses interaksi antara pengguna dan sistem Smart Classroom Digital Twin berbasis web. Seluruh pengelolaan data, visualisasi ruangan, validasi jadwal, dan simulasi okupansi dilakukan melalui aplikasi dan database tanpa memerlukan perangkat IoT maupun sensor fisik.
