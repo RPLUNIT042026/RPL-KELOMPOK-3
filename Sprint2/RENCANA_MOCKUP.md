@@ -1,14 +1,7 @@
-
 <div align="center">
-
-# SMART CLASSROOM DIGITAL TWIN SYSTEM
-### Rencana Mockup UI/UX — Navy Blue Edition
-
-**INFORMATIKA TEAM · 2026**
-
+  <img src="../assets/UML/6.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
----
 
 ## 1. Visual Mockup UI/UX
 
