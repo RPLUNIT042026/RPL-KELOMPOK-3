@@ -52,7 +52,9 @@
 
 ---
 
-<h2 align="center">⚡ PROJECT HIGHLIGHTS</h2>
+<div align="center">
+  <img src="./assets/hig.png" width="60%" alt="About the Project"/>
+</div>
 
 <div align="center">
 
@@ -72,13 +74,19 @@
 ---
 <h2 align="center">🎯 PROJECT OBJECTIVES</h2>
 
-Project ini dikembangkan dengan beberapa tujuan:
+<p align="justify">
+  Project ini dikembangkan dengan beberapa tujuan:
+</p>
 
-- 🏫 Menghadirkan representasi digital dari ruang kelas.
-- 🌐 Menghubungkan konsep dunia nyata dengan dunia virtual.
-- 📊 Memvisualisasikan kondisi lingkungan ruang kelas.
-- 💡 Menerapkan konsep Digital Twin dalam bidang pendidikan.
-- 🚀 Mengembangkan pemahaman mengenai teknologi pendidikan berbasis digital.
+<div align="left">
+  <ul>
+    <li>🏫 Menghadirkan representasi digital dari ruang kelas.</li>
+    <li>🌐 Menghubungkan konsep dunia nyata dengan dunia virtual.</li>
+    <li>📊 Memvisualisasikan kondisi lingkungan ruang kelas.</li>
+    <li>💡 Menerapkan konsep Digital Twin dalam bidang pendidikan.</li>
+    <li>🚀 Mengembangkan pemahaman mengenai teknologi pendidikan berbasis digital.</li>
+  </ul>
+</div>
 ---
 
 <h2 align="center">🔄 SYSTEM DEVELOPMENT</h2>
