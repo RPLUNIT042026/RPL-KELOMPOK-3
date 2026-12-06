@@ -2,8 +2,6 @@
   <img src="../assets/UML/1.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
-#  Activity Diagram — Smart Classroom Digital Twin System
-
 ---
 
 ##  1. Activity Diagram Sistem
