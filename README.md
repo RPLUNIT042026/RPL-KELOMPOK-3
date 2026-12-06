@@ -28,13 +28,17 @@
 <img src="./assets/kel.png" width="90%" alt="Smart Classroom Digital Twin System"><br>
 
 
-
 <div align="center">
-<img src="./assets/header_about.png" width="65%" alt="About the Project"/>
+  <img src="./assets/header_about.png" width="65%" alt="About the Project"/>
+</div>
 
-**Smart Classroom Digital Twin System** merupakan project pengembangan sistem yang mengangkat konsep Digital Twin dalam lingkungan pendidikan, khususnya ruang kelas perkuliahan.
+<p align="justify">
+  <strong>Smart Classroom Digital Twin System</strong> merupakan project pengembangan sistem yang mengangkat konsep Digital Twin dalam lingkungan pendidikan, khususnya ruang kelas perkuliahan.
+</p>
 
-Konsep ini menghubungkan dunia nyata dengan representasi digital sehingga kondisi dan aktivitas ruang kelas dapat divisualisasikan, dipantau, serta disimulasikan melalui lingkungan virtual.
+<p align="justify">
+  Konsep ini menghubungkan dunia nyata dengan representasi digital sehingga kondisi dan aktivitas ruang kelas dapat divisualisasikan, dipantau, serta disimulasikan melalui lingkungan virtual.
+</p>
 
 <div align="center">
 
