@@ -1,7 +1,8 @@
+
 <div align="center">
 
 # SMART CLASSROOM DIGITAL TWIN SYSTEM
-### Rencana Mockup UI/UX — Grayscale
+### Rencana Mockup UI/UX — Navy Blue Edition
 
 **INFORMATIKA TEAM · 2026**
 
@@ -9,56 +10,66 @@
 
 ---
 
-## 1. Visual Mockup UI/UX (Grayscale)
+## 1. Visual Mockup UI/UX
 
-Rancangan tampilan aplikasi web **Smart Classroom Digital Twin System** dibuat dalam gaya **Grayscale** (hitam, putih, dan gradasi abu-abu tanpa warna mencolok) untuk memfokuskan evaluasi pada tata letak, hierarki informasi, dan alur pengguna sebelum tahap pewarnaan antarmuka.
+Rancangan tampilan aplikasi web **Smart Classroom Digital Twin System** menggunakan kombinasi warna Navy Blue, putih, dan biru muda. Desain dibuat dengan tampilan modern, sederhana, dan responsif agar mudah digunakan oleh Administrator maupun Dosen.
+
+Mockup ini menggambarkan rancangan halaman utama aplikasi, mulai dari login, dashboard, Digital Twin 2D, pengelolaan jadwal, simulasi okupansi, hingga analitik penggunaan ruang.
+
+Sistem dikembangkan tanpa perangkat IoT. Seluruh informasi ruangan, fasilitas virtual, dan simulasi diolah melalui aplikasi web dan database.
 
 <div align="center">
-  <img src="../assets/UML/mockup-grayscale.svg" width="100%" alt="Mockup UI/UX Grayscale Smart Classroom Digital Twin">
+  <img src="../assets/UML/mockup-navy.png" width="100%" alt="Mockup UI UX Navy Blue Smart Classroom Digital Twin System">
+  <p><i>Gambaran rancangan antarmuka Smart Classroom Digital Twin System</i></p>
 </div>
 
 ---
 
-## 2. Struktur Layout & Design System (Grayscale)
+## 2. Struktur Layout & Design System
 
-### Struktur Aplikasi Web
+### 2.1 Struktur Aplikasi Web
 
 | Bagian | Ukuran | Fungsi |
 |---|---|---|
-| **Sidebar** | 240 px | Menu navigasi utama (Dashboard, Digital Twin, Jadwal Ruang, Data Ruang, Kelola Akun, Analitik). |
-| **Header** | 64 px | Identitas sistem, indikator *role* pengguna (*Administrator* / *Dosen*), dan tombol keluar. |
-| **Workspace** | Fleksibel | Area konten utama (kartu ringkasan, denah Digital Twin 2D, tabel jadwal, form CRUD, dan grafik analitik). |
+| **Sidebar** | 240 px | Menu navigasi utama seperti Dashboard, Digital Twin, Jadwal Ruang, Data Ruang, Kelola Akun, dan Analitik. |
+| **Header** | 64 px | Menampilkan identitas sistem, informasi pengguna, role pengguna, dan tombol keluar. |
+| **Workspace** | Fleksibel | Area konten utama yang menampilkan kartu ringkasan, denah Digital Twin 2D, tabel jadwal, formulir, dan grafik analitik. |
+| **Content Card** | Fleksibel | Menampilkan informasi ruang kelas, fasilitas virtual, hasil simulasi, dan statistik penggunaan ruang. |
 
-### Palet Warna Grayscale
+### 2.2 Palet Warna Navy Blue
 
 | Elemen | Kode Warna | Keterangan |
 |---|---|---|
-| Background | `#F5F5F5` | Latar area kerja aplikasi |
-| Card | `#FFFFFF` | Panel konten, tabel, dan formulir |
-| Sidebar | `#E5E5E5` | Latar menu navigasi samping |
-| Header | `#F0F0F0` | Latar bilah atas aplikasi |
-| Border | `#D4D4D4` | Garis pemisah kartu dan tabel |
-| Tombol Utama & Aksen Aktif | `#404040` | Tombol aksi utama (*Simpan*, *Masuk*, *Jalankan Simulasi*) |
-| Tombol Sekunder & Badge | `#E5E5E5` | Tombol batal, filter sekunder, dan status kosong |
-| Peringatan / Konflik | `#171717` / `#262626` | Penanda kontras tinggi (*Over-Capacity* / Bentrok Jadwal) |
-| Teks Utama | `#171717` | Judul dan isi konten utama |
-| Teks Sekunder | `#737373` | Label pendukung dan *placeholder* |
+| Background | `#F1F5F9` | Latar belakang utama aplikasi. |
+| Card | `#FFFFFF` | Panel konten, tabel, dan formulir. |
+| Sidebar | `#0B1F3A` | Navigasi utama berwarna navy. |
+| Header | `#FFFFFF` | Bilah atas aplikasi. |
+| Primary | `#123B68` | Tombol utama dan elemen penting. |
+| Secondary | `#2563A6` | Tombol sekunder dan elemen navigasi aktif. |
+| Accent | `#60A5FA` | Aksen, grafik, dan indikator informasi. |
+| Border | `#D7E2EF` | Garis pemisah kartu dan tabel. |
+| Success | `#16A36A` | Penanda kondisi ruang tersedia. |
+| Warning | `#D97706` | Penanda peringatan kapasitas atau konflik jadwal. |
+| Danger | `#DC2626` | Penanda kesalahan atau kondisi tidak valid. |
+| Teks Utama | `#172B4D` | Judul dan isi konten utama. |
+| Teks Sekunder | `#64748B` | Label pendukung dan placeholder. |
 
 ---
 
 ## 3. Matriks Hak Akses Halaman (RBAC)
 
-Sesuai dengan *Use Case Diagram* dan *Sequence Diagram*, sistem memiliki **2 aktor pengguna** dengan pembagian hak akses sebagai berikut:
+Sesuai dengan Use Case Diagram dan Sequence Diagram, sistem memiliki dua aktor pengguna dengan pembagian hak akses sebagai berikut:
 
-| Halaman / Modul | Administrator *(Full Access CRUD)* | Dosen *(Read-Only)* |
+| Halaman / Modul | Administrator | Dosen |
 |---|---|---|
-| **1. Login (`UC-01`)** | ✓ | ✓ |
-| **2. Dashboard Utama** | ✓ (Ringkasan, jadwal, notifikasi) | ✓ (Ringkasan & jadwal *Read-Only*) |
-| **3. Digital Twin 2D & Simulasi (`UC-06`, `UC-07`)** | Pantau denah 2D & jalankan simulasi virtual | Pantau denah 2D & fasilitas (*Read-Only*) |
-| **4. Jadwal & Ketersediaan Ruang (`UC-03`, `UC-05`, `UC-09`)** | Lihat ketersediaan & kelola jadwal (+ validasi `UC-09`) | Lihat ketersediaan ruang & jadwal (*Read-Only*) |
-| **5. Kelola Data Ruang (`UC-02`)** | Kelola CRUD ruang & fasilitas virtual | — |
-| **6. Kelola Akun & Hak Akses (`UC-04`)** | Kelola akun, *reset password*, & tetapkan *role* | — |
-| **7. Analitik Utilisasi (`UC-08`)** | Lihat grafik utilisasi, *peak hours*, & unduh laporan | — |
+| **1. Login (UC-01)** | Login | Login |
+| **2. Dashboard Utama** | Ringkasan, jadwal, dan notifikasi | Ringkasan informasi dan jadwal |
+| **3. Digital Twin 2D (UC-06)** | Melihat dan mengelola informasi fasilitas virtual | Melihat denah dan informasi fasilitas secara Read-Only |
+| **4. Simulasi Okupansi (UC-07)** | Menjalankan simulasi virtual | — |
+| **5. Jadwal & Ketersediaan Ruang (UC-03, UC-05, UC-09)** | Melihat dan mengelola jadwal serta validasi konflik otomatis | Melihat ketersediaan ruang dan jadwal |
+| **6. Kelola Data Ruang (UC-02)** | Mengelola data ruang dan fasilitas virtual | — |
+| **7. Kelola Akun & Hak Akses (UC-04)** | Mengelola akun dan menetapkan role | — |
+| **8. Analitik Utilisasi (UC-08)** | Melihat grafik utilisasi dan laporan | — |
 
 ---
 
@@ -66,29 +77,49 @@ Sesuai dengan *Use Case Diagram* dan *Sequence Diagram*, sistem memiliki **2 akt
 
 | No. | Layar Mockup | Use Case | Elemen Utama & Aturan Tampilan |
 |:---:|:---|:---:|---|
-| **1** | **Login & RBAC** | `UC-01` | Form *username/email* & *password*, pesan validasi kesalahan login, dan pengalihan otomatis sesuai *role* (*Administrator* vs *Dosen*). |
-| **2** | **Dashboard Utama** | `UC-05`, `UC-06` | 3 kartu ringkasan (Total, Kosong, Terisi), tabel jadwal berlangsung, dan banner notifikasi peringatan sistem. |
-| **3** | **Digital Twin 2D & Simulasi** | `UC-06`, `UC-07` | Denah ruang 2D (*Kosong*, *Terisi*, *Peringatan*) dengan panel kontrol simulasi virtual (peserta, suhu, cahaya, lampu, AC, proyektor) khusus *Administrator*. |
-| **4** | **Jadwal & Ketersediaan** | `UC-03`, `UC-05`, `UC-09` | Filter waktu/tanggal, daftar ruang tersedia & terjadwal, serta form input jadwal dengan deteksi konflik otomatis (`UC-09`) yang menonaktifkan tombol simpan jika bentrok. |
-| **5** | **Kelola Ruang & Akun** | `UC-02`, `UC-04` | Tabel CRUD ruang kelas beserta fasilitas virtual (`UC-02`) serta manajemen akun, kata sandi, dan penetapan *role* (`UC-04`) khusus *Administrator*. |
-| **6** | **Analitik Utilisasi** | `UC-08` | Filter periode, metrik ringkas (Utilisasi, Jam Sibuk, Total Ruang), grafik batang *peak hours*, dan progres keterisian per ruang. |
+| **1** | **Login & RBAC** | UC-01 | Form username/email dan password, validasi login, serta pengalihan dashboard berdasarkan role Administrator atau Dosen. |
+| **2** | **Dashboard Utama** | UC-05, UC-06 | Kartu ringkasan total ruang, ruang tersedia, ruang terisi, dan peringatan. Menampilkan informasi jadwal kuliah dan kondisi ruang. |
+| **3** | **Digital Twin 2D** | UC-06 | Denah virtual ruang kelas, informasi kapasitas, status ruang, serta kondisi fasilitas virtual. Administrator dapat mengelola informasi, sedangkan Dosen hanya melihat. |
+| **4** | **Simulasi Okupansi** | UC-07 | Form pemilihan ruang, input jumlah mahasiswa, parameter simulasi, hasil persentase okupansi, dan status kapasitas. Seluruh proses dilakukan melalui perangkat lunak. |
+| **5** | **Jadwal & Ketersediaan** | UC-03, UC-05, UC-09 | Filter tanggal dan waktu, daftar ruang tersedia, formulir jadwal kuliah, serta validasi konflik jadwal otomatis. |
+| **6** | **Kelola Ruang & Akun** | UC-02, UC-04 | Tabel CRUD data ruang, kapasitas, fasilitas virtual, akun pengguna, dan pengaturan hak akses khusus Administrator. |
+| **7** | **Analitik Utilisasi** | UC-08 | Filter periode, metrik penggunaan ruang, grafik jam tersibuk, tingkat okupansi, dan statistik pemakaian ruang. |
 
 ---
 
-## 5. Aturan Kondisi Antarmuka (Grayscale)
+## 5. Aturan Kondisi Antarmuka
 
-| Kondisi Sistem | Representasi pada Mockup Grayscale |
+| Kondisi Sistem | Representasi pada Mockup |
 |---|---|
-| **Ruang Kosong** | Kartu berbingkai garis putus-putus (`#A3A3A3`) dengan label abu-abu muda **Kosong**. |
-| **Ruang Terisi** | Kartu solid (`#E5E5E5`) dengan label abu-abu gelap **Terisi**. |
-| **Melebihi Kapasitas (*Over-Capacity*)** | Kartu berbingkai tebal (`#171717`) dengan label kontras **Peringatan** (teks putih di atas hitam). |
-| **Jadwal Bentrok (`UC-09`)** | Banner peringatan kontras tinggi (`#262626`) dan tombol *Simpan* dinonaktifkan (`#A3A3A3`). |
-| **Mode Dosen (*Read-Only*)** | Menu *Data Ruang*, *Kelola Akun*, *Analitik*, serta panel aksi CRUD/simulasi tidak ditampilkan. |
+| **Ruang Kosong** | Kartu dengan indikator hijau dan label **Kosong / Tersedia**. |
+| **Ruang Terisi** | Kartu dengan indikator biru dan label **Terisi**. |
+| **Melebihi Kapasitas (Over-Capacity)** | Kartu dengan indikator oranye atau merah dan label **Peringatan Kapasitas**. |
+| **Jadwal Bentrok (UC-09)** | Banner peringatan berwarna merah dan tombol Simpan dinonaktifkan sampai konflik diperbaiki. |
+| **Simulasi Berhasil** | Panel hasil menampilkan persentase okupansi dan status kapasitas ruangan. |
+| **Mode Dosen (Read-Only)** | Menu Data Ruang, Kelola Akun, Analitik, dan panel aksi pengelolaan atau simulasi tidak ditampilkan. |
+| **Fasilitas Virtual** | Status fasilitas seperti lampu, AC, dan proyektor ditampilkan sebagai informasi virtual berdasarkan data sistem, bukan kondisi perangkat fisik. |
+
+---
+
+## 6. Prinsip Desain UI/UX
+
+Rancangan antarmuka Smart Classroom Digital Twin System menggunakan beberapa prinsip desain berikut:
+
+1. **Consistency:** Menggunakan warna, ikon, tombol, dan tata letak yang konsisten pada setiap halaman.
+2. **Simplicity:** Menampilkan informasi penting secara sederhana agar pengguna mudah memahami fungsi aplikasi.
+3. **User Friendly:** Menyediakan navigasi yang mudah digunakan oleh Administrator dan Dosen.
+4. **Role-Based Interface:** Menampilkan menu dan fitur berdasarkan hak akses masing-masing pengguna.
+5. **Responsive Design:** Menyesuaikan tampilan aplikasi pada berbagai ukuran layar.
+6. **Visual Information:** Menggunakan kartu, tabel, denah 2D, dan grafik untuk mempermudah pemantauan informasi ruang kelas.
 
 ---
 
 <div align="center">
 
-**SMART CLASSROOM DIGITAL TWIN SYSTEM** · *INFORMATIKA TEAM © 2026*
+### SMART CLASSROOM DIGITAL TWIN SYSTEM
+
+*Smart Campus | Digital Twin Project*
+
+**INFORMATIKA TEAM © 2026**
 
 </div>
