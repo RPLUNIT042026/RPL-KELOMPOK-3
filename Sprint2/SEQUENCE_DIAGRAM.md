@@ -386,4 +386,12 @@ Kesembilan Sequence Diagram tersebut menggambarkan interaksi antara Administrato
 
 Seluruh proses simulasi dilakukan secara virtual melalui aplikasi tanpa menggunakan perangkat IoT atau sensor fisik.
 
-**INFORMATIKA TEAM © 2026**
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=28&duration=3500&pause=1000&color=E5399B&center=true&vCenter=true&width=850&height=60&letterSpacing=2px&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&size=18&duration=3000&pause=1200&color=F5A623&center=true&vCenter=true&width=850&height=35&lines=Smart+Campus+%7C+Digital+Twin+Project" alt="Smart Campus | Digital Twin Project" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=16&duration=3000&pause=1500&color=2B3A8C&center=true&vCenter=true&width=850&height=35&lines=INFORMATIKA+TEAM+%C2%A9+2026" alt="INFORMATIKA TEAM © 2026" />
+
+</div>
