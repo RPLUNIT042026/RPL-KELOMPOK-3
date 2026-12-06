@@ -4,7 +4,7 @@
 const INITIAL_USERS = [
   {
     id: 1,
-    name: "Budi Santoso, S.Kom",
+    name: "Agil, S.Kom",
     email: "admin@kampus.ac.id",
     password: "123", // Untuk demo juga menerima "admin123" di login
     role: "Administrator"
