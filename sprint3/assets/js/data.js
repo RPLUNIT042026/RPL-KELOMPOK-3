@@ -11,15 +11,15 @@ const INITIAL_USERS = [
   },
   {
     id: 2,
-    name: "Dr. Siti Aminah, M.T.",
+    name: "Cut Alna Fadhilla, S.Kom., M.Sc",
     email: "dosen@kampus.ac.id",
     password: "123", // Untuk demo juga menerima "dosen123" di login
     role: "Dosen"
   },
   {
     id: 3,
-    name: "Ir. Hendra Wijaya, M.Kom",
-    email: "hendra@kampus.ac.id",
+    name: "Mahara Bengi, S.T., M.Kom",
+    email: "Mahara@kampus.ac.id",
     password: "123",
     role: "Dosen"
   }
@@ -29,7 +29,7 @@ const INITIAL_ROOMS = [
   {
     id: "R301",
     name: "Ruang 301 (Teori)",
-    floor: "Lantai 3 - Sayap Barat",
+    floor: "Lantai 2 - Agak kiri ",
     capacity: 40,
     currentOccupancy: 32,
     facilities: { lamp: true, ac: true, projector: true }
@@ -37,22 +37,22 @@ const INITIAL_ROOMS = [
   {
     id: "R302",
     name: "Ruang 302 (Teori)",
-    floor: "Lantai 3 - Sayap Barat",
+    floor: "Lantai  - Sayap Bawah",
     capacity: 35,
     currentOccupancy: 0,
     facilities: { lamp: false, ac: false, projector: false }
   },
   {
     id: "LAB1",
-    name: "Lab Komputasi & AI",
-    floor: "Lantai 3 - Sayap Timur",
+    name: "Lab Komputasi ",
+    floor: "Lantai  - Sayap Atas",
     capacity: 30,
     currentOccupancy: 34, // Contoh kondisi Over-Capacity
     facilities: { lamp: true, ac: true, projector: true }
   },
   {
     id: "SEM1",
-    name: "Ruang Seminar Mini",
+    name: "Ruang Moto Bakar",
     floor: "Lantai 3 - Sayap Timur",
     capacity: 50,
     currentOccupancy: 0,
@@ -64,7 +64,7 @@ const INITIAL_SCHEDULES = [
   {
     id: 101,
     course: "Rekayasa Perangkat Lunak",
-    lecturer: "Dr. Siti Aminah, M.T.",
+    lecturer: "Cut Alna Fadhilla, S.Kom., M.Sc",
     roomId: "R301",
     date: "2026-12-07",
     startTime: "08:00",
@@ -73,7 +73,7 @@ const INITIAL_SCHEDULES = [
   {
     id: 102,
     course: "Kecerdasan Buatan",
-    lecturer: "Ir. Hendra Wijaya, M.Kom",
+    lecturer: "Ir. Agil, S.Kom",
     roomId: "LAB1",
     date: "2026-12-07",
     startTime: "09:00",
@@ -81,8 +81,8 @@ const INITIAL_SCHEDULES = [
   },
   {
     id: 103,
-    course: "Sistem Digital Twin",
-    lecturer: "Dr. Siti Aminah, M.T.",
+    course: "Big Data",
+    lecturer: "Mahara Bengi, S.T., M.Kom",
     roomId: "R302",
     date: "2026-12-07",
     startTime: "13:00",
