@@ -29,3 +29,12 @@ flowchart TD
     style A fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
     style D fill:#10172A,color:#FFFFFF,stroke:#5BC0BE
 ```
+
+---
+
+## 2. Deskripsi Entitas Eksternal
+
+| No. | Entitas Eksternal | Hak Akses | Deskripsi Peran |
+|:---:|:---|:---:|:---|
+| 1 | 🛡️ **Administrator** | Full Access | Bertanggung jawab dalam pengelolaan master data ruang, jadwal perkuliahan, akun pengguna, konfigurasi sistem, serta menjalankan simulasi okupansi dan analitik pemakaian. |
+| 2 | 👨‍🏫 **Dosen** | Read-Only | Pengguna yang mengakses informasi ketersediaan ruang, jadwal kuliah, kapasitas kelas, serta memantau kondisi fasilitas secara virtual tanpa hak ubah data. |
