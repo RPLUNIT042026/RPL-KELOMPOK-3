@@ -1,9 +1,7 @@
 
-# ✦ SEQUENCE DIAGRAM ✦
-
-*Pemodelan Interaksi Antar Aktor dan Sistem Smart Classroom Digital Twin System*
-
----
+<div align="center">
+  <img src="../assets/UML/3.jpg" width="100%" alt="Smart Classroom Digital Twin System">
+</div>
 
 ## 1. Sequence Diagram Login & Autentikasi (UC-01)
 
