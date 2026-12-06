@@ -2,13 +2,14 @@
   <img src="../assets/UML/2.jpg" width="100%" alt="Smart Classroom Digital Twin System">
 </div>
 
+---
 
 ## 1. Diagram Use Case
 
-Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin.
+Diagram berikut menggambarkan hubungan antara aktor dan fungsionalitas yang tersedia pada sistem Smart Classroom Digital Twin. Sistem memiliki **2 aktor** (Administrator dan Dosen) dan **9 use case**. Sistem dikembangkan sebagai aplikasi web tanpa perangkat keras IoT fisik, sehingga data sensor dan okupansi dibuat melalui simulasi perangkat lunak.
 
 <div align="center">
-  <img src="../assets/UML/use.jpeg"
+  <img src="../assets/UML/use-case-diagram-smart-classroom (1).jpg"
        width="100%"
        alt="Use Case Diagram Smart Classroom Digital Twin System">
 </div>
@@ -82,17 +83,14 @@ Selain relasi tersebut, hubungan antara aktor dan use case berupa *association* 
 | Use case Dosen | 3 | UC-01, UC-05, UC-06 |
 | Relasi `<<include>>` | 1 | UC-03 → UC-09 |
 
-
 ---
-
 
 <div align="center">
 
 <img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=28&duration=3500&pause=1000&color=E5399B&center=true&vCenter=true&width=850&height=60&letterSpacing=2px&lines=SMART+CLASSROOM+DIGITAL+TWIN+SYSTEM" alt="SMART CLASSROOM DIGITAL TWIN SYSTEM" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&size=18&duration=3000&pause=1200&color=F5A623&center=true&vCenter=true&width=850&height=35&lines=Smart+Campus+%7C+Digital+Twin+Project;Monitoring+%E2%80%A2+Simulasi+%E2%80%A2+Analitik+Ruang+Kelas" alt="Smart Campus | Digital Twin Project" />
+<img src="https://readme-typing-svg.demolab.com?font=Patrick+Hand&size=18&duration=3000&pause=1200&color=F5A623&center=true&vCenter=true&width=850&height=35&lines=Smart+Campus+%7C+Digital+Twin+Project" alt="Smart Campus | Digital Twin Project" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Kalam&weight=700&size=16&duration=3000&pause=1500&color=2B3A8C&center=true&vCenter=true&width=850&height=35&lines=INFORMATIKA+TEAM+%C2%A9+2026" alt="INFORMATIKA TEAM © 2026" />
 
 </div>
-
