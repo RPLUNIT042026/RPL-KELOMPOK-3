@@ -2,7 +2,7 @@
 const state = {
   currentUser: null,
   activePage: "dashboard",
-  selectedRoomId: "R301",
+  selectedRoomId: "FST201",
   manageTab: "rooms",
   editingRoomId: null,
   editingUserId: null,
