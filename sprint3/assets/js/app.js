@@ -4,11 +4,15 @@ const state = {
   activePage: "dashboard",
   selectedRoomId: "R301",
   manageTab: "rooms",
+  editingRoomId: null,
+  editingUserId: null,
+  editingCourseCode: null,
   analyticsPeriod: "today",
   scheduleFilterQuery: "",
   scheduleFilterRoom: "ALL",
   users: JSON.parse(JSON.stringify(INITIAL_USERS)),
   rooms: JSON.parse(JSON.stringify(INITIAL_ROOMS)),
+  courses: JSON.parse(JSON.stringify(typeof INITIAL_COURSES !== "undefined" ? INITIAL_COURSES : [])),
   schedules: JSON.parse(JSON.stringify(INITIAL_SCHEDULES)),
   lastSimulation: null
 };
@@ -28,7 +32,8 @@ const ICONS = {
   alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
   check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
   users: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  building: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/></svg>`
+  building: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/></svg>`,
+  book: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
 };
 
 // Daftar Menu + Hak Akses RBAC (Sesuai Matriks Mockup & Use Case)
@@ -37,7 +42,7 @@ const MENU_ITEMS = [
   { id: "digital-twin", label: "Digital Twin 2D", icon: ICONS.twin, roles: ["Administrator", "Dosen"] },
   { id: "simulation", label: "Simulasi Okupansi", icon: ICONS.simulation, roles: ["Administrator"] },
   { id: "schedule", label: "Jadwal & Ketersediaan", icon: ICONS.schedule, roles: ["Administrator", "Dosen"] },
-  { id: "management", label: "Kelola Ruang & Akun", icon: ICONS.management, roles: ["Administrator"] },
+  { id: "management", label: "Kelola Data Master", icon: ICONS.management, roles: ["Administrator"] },
   { id: "analytics", label: "Analitik Utilisasi", icon: ICONS.analytics, roles: ["Administrator"] }
 ];
 
@@ -157,6 +162,9 @@ function navigateTo(pageId) {
   const menu = MENU_ITEMS.find(m => m.id === pageId);
   if (!menu || !menu.roles.includes(state.currentUser.role)) return;
   state.activePage = pageId;
+  state.editingRoomId = null;
+  state.editingUserId = null;
+  state.editingCourseCode = null;
   closeMobileSidebar();
   renderSidebar();
   renderPage();
@@ -183,6 +191,7 @@ function viewDashboard() {
   const empty = state.rooms.filter(r => r.currentOccupancy === 0).length;
   const occupied = state.rooms.filter(r => r.currentOccupancy > 0 && r.currentOccupancy <= r.capacity).length;
   const over = state.rooms.filter(r => r.currentOccupancy > r.capacity).length;
+  const totalLecturers = state.users.filter(u => u.role === "Dosen").length;
 
   return `
     ${state.currentUser.role === "Dosen" ? `
@@ -199,7 +208,7 @@ function viewDashboard() {
           <div class="stat-icon">${ICONS.building}</div>
         </div>
         <div class="stat-value">${total}</div>
-        <div class="stat-meta">Terdaftar pada Digital Twin 2D</div>
+        <div class="stat-meta">${state.courses.length} mata kuliah · ${totalLecturers} dosen</div>
       </div>
 
       <div class="stat-card success">
@@ -234,7 +243,7 @@ function viewDashboard() {
       <div class="card-header">
         <div>
           <h3 class="card-title">Ringkasan Kondisi Ruang Terkini</h3>
-          <p class="card-subtitle">Status okupansi dan kondisi fasilitas virtual saat ini</p>
+          <p class="card-subtitle">Status okupansi, jadwal terkait, dan fasilitas virtual</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="navigateTo('digital-twin')">
           ${ICONS.twin}
@@ -248,6 +257,7 @@ function viewDashboard() {
               <th>Ruangan</th>
               <th>Okupansi</th>
               <th>Status</th>
+              <th>Mata Kuliah & Dosen</th>
               <th>Fasilitas Virtual</th>
             </tr>
           </thead>
@@ -255,6 +265,7 @@ function viewDashboard() {
             ${state.rooms.map(r => {
               const st = getRoomStatus(r);
               const pct = Math.min(100, Math.round((r.currentOccupancy / r.capacity) * 100));
+              const roomSch = state.schedules.find(s => s.roomId === r.id);
               return `
                 <tr>
                   <td>
@@ -268,6 +279,12 @@ function viewDashboard() {
                     </div>
                   </td>
                   <td><span class="status-pill ${st.pillClass}">${st.label}</span></td>
+                  <td>
+                    ${roomSch ? `
+                      <div style="font-size:13px; font-weight:600;">${escapeHtml(roomSch.course)}</div>
+                      <div style="font-size:12px; color:var(--text-secondary)">${escapeHtml(roomSch.lecturer)}</div>
+                    ` : `<span style="font-size:12px; color:var(--text-secondary)">Belum ada jadwal</span>`}
+                  </td>
                   <td>
                     <div class="fac-inline">
                       <span class="fac-chip ${r.facilities.lamp ? "on" : ""}">${ICONS.lamp} Lampu</span>
@@ -302,7 +319,7 @@ function viewDashboard() {
             </tr>
           </thead>
           <tbody>
-            ${state.schedules.slice(0, 4).map(s => {
+            ${state.schedules.slice(0, 5).map(s => {
               const room = state.rooms.find(r => r.id === s.roomId);
               return `
                 <tr>
@@ -326,6 +343,8 @@ function viewDigitalTwin() {
   const selected = state.rooms.find(r => r.id === state.selectedRoomId) || state.rooms[0];
   const selStatus = getRoomStatus(selected);
   const selPct = Math.round((selected.currentOccupancy / selected.capacity) * 100);
+  const half = Math.ceil(state.rooms.length / 2);
+  const roomSchedules = state.schedules.filter(s => s.roomId === selected.id);
 
   return `
     <div class="dt-layout">
@@ -333,7 +352,7 @@ function viewDigitalTwin() {
         <div class="card-header">
           <div>
             <h3 class="card-title">Denah Virtual Digital Twin 2D</h3>
-            <p class="card-subtitle">Klik ruangan pada denah untuk inspeksi kapasitas dan fasilitas</p>
+            <p class="card-subtitle">Klik ruangan pada denah untuk inspeksi kapasitas, jadwal, dan fasilitas</p>
           </div>
           <div class="legend-row">
             <span class="legend-item"><span class="legend-dot empty"></span> Kosong</span>
@@ -344,11 +363,11 @@ function viewDigitalTwin() {
 
         <div class="floorplan-box">
           <div class="floorplan-grid">
-            ${state.rooms.slice(0, 2).map(r => renderRoom2DCard(r)).join("")}
+            ${state.rooms.slice(0, half).map(r => renderRoom2DCard(r)).join("")}
           </div>
           <div class="corridor-label">KORIDOR UTAMA</div>
           <div class="floorplan-grid">
-            ${state.rooms.slice(2).map(r => renderRoom2DCard(r)).join("")}
+            ${state.rooms.slice(half).map(r => renderRoom2DCard(r)).join("")}
           </div>
         </div>
       </div>
@@ -379,12 +398,25 @@ function viewDigitalTwin() {
           </div>
         ` : ""}
 
-        <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); margin-bottom:6px;">
-          Fasilitas Virtual (Non-IoT)
-        </div>
+        <div class="section-mini-title">Fasilitas Virtual (Non-IoT)</div>
         ${renderFacilityRow(selected, "lamp", ICONS.lamp, "Lampu Ruangan", isAdmin)}
         ${renderFacilityRow(selected, "ac", ICONS.ac, "Pendingin Udara (AC)", isAdmin)}
         ${renderFacilityRow(selected, "projector", ICONS.projector, "Proyektor Kelas", isAdmin)}
+
+        <div class="section-mini-title" style="margin-top:16px;">Jadwal Terkait di Ruang Ini</div>
+        ${roomSchedules.length > 0 ? roomSchedules.map(s => `
+          <div class="mini-schedule-item">
+            <div>
+              <strong>${escapeHtml(s.course)}</strong>
+              <div style="font-size:12px; color:var(--text-secondary)">${escapeHtml(s.lecturer)}</div>
+            </div>
+            <span class="tabular mini-time">${escapeHtml(s.startTime)} - ${escapeHtml(s.endTime)}</span>
+          </div>
+        `).join("") : `
+          <div style="font-size:12.5px; color:var(--text-secondary); padding:8px 0;">
+            Belum ada jadwal terdaftar pada ruang ini.
+          </div>
+        `}
 
         ${!isAdmin ? `
           <div class="alert alert-info" style="margin-top:16px;">
@@ -617,23 +649,30 @@ function viewSchedule() {
             <h3 class="card-title">Tambah Jadwal Kuliah (UC-03)</h3>
             <p class="card-subtitle">Validasi konflik ruangan dan dosen berjalan otomatis (UC-09)</p>
           </div>
+          <button type="button" class="btn btn-outline btn-xs" onclick="navigateTo('management')">
+            Kelola Mata Kuliah / Dosen →
+          </button>
         </div>
 
         <form id="schedule-form" class="form-stack">
           <div class="form-grid">
             <div class="form-group">
               <label for="sch-course">Mata Kuliah</label>
-              <input type="text" id="sch-course" placeholder="Contoh: Pemrograman Web" required />
+              <select id="sch-course" required>
+                ${state.courses.map(c => `
+                  <option value="${escapeHtml(c.name)}">${escapeHtml(c.code)} — ${escapeHtml(c.name)} (${c.sks} SKS)</option>
+                `).join("")}
+              </select>
             </div>
             <div class="form-group">
               <label for="sch-lecturer">Dosen Pengampu</label>
-              <select id="sch-lecturer">
+              <select id="sch-lecturer" required>
                 ${lecturers.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`).join("")}
               </select>
             </div>
             <div class="form-group">
               <label for="sch-room">Ruangan</label>
-              <select id="sch-room">
+              <select id="sch-room" required>
                 ${state.rooms.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (${r.capacity} kursi)</option>`).join("")}
               </select>
             </div>
@@ -664,7 +703,7 @@ function viewSchedule() {
       <div class="card-header">
         <div>
           <h3 class="card-title">Daftar Jadwal & Ketersediaan Ruang (UC-05)</h3>
-          <p class="card-subtitle">Cari mata kuliah atau filter berdasarkan ruangan</p>
+          <p class="card-subtitle">Cari mata kuliah, dosen, atau filter berdasarkan ruangan</p>
         </div>
         <div class="filter-bar">
           <input type="text" id="filter-sch-query" placeholder="Cari mata kuliah atau dosen..." value="${escapeHtml(state.scheduleFilterQuery)}" />
@@ -795,7 +834,7 @@ function attachScheduleEvents() {
 
     state.schedules.push({
       id: Date.now(),
-      course: document.getElementById("sch-course").value.trim(),
+      course: document.getElementById("sch-course").value,
       lecturer: document.getElementById("sch-lecturer").value,
       roomId: document.getElementById("sch-room").value,
       date: document.getElementById("sch-date").value,
@@ -811,17 +850,25 @@ function deleteSchedule(id) {
   renderPage();
 }
 
-// ==================== 5. KELOLA RUANG & AKUN (UC-02, UC-04) ====================
+// ==================== 5. KELOLA RUANG, DOSEN & MATA KULIAH (UC-02, UC-04) ====================
 function viewManagement() {
+  const editRoom = state.editingRoomId ? state.rooms.find(r => r.id === state.editingRoomId) : null;
+  const editUser = state.editingUserId ? state.users.find(u => u.id === state.editingUserId) : null;
+  const editCourse = state.editingCourseCode ? state.courses.find(c => c.code === state.editingCourseCode) : null;
+
   return `
     <div class="segmented-tabs">
       <button class="seg-tab ${state.manageTab === "rooms" ? "active" : ""}" onclick="switchManageTab('rooms')">
         ${ICONS.building}
-        <span>Kelola Data Ruang (UC-02)</span>
+        <span>Data Ruang (${state.rooms.length})</span>
       </button>
       <button class="seg-tab ${state.manageTab === "users" ? "active" : ""}" onclick="switchManageTab('users')">
         ${ICONS.users}
-        <span>Kelola Akun & Hak Akses (UC-04)</span>
+        <span>Akun & Dosen (${state.users.length})</span>
+      </button>
+      <button class="seg-tab ${state.manageTab === "courses" ? "active" : ""}" onclick="switchManageTab('courses')">
+        ${ICONS.book}
+        <span>Mata Kuliah (${state.courses.length})</span>
       </button>
     </div>
 
@@ -829,29 +876,30 @@ function viewManagement() {
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">Tambah Ruang Kelas Baru</h3>
-            <p class="card-subtitle">Ruang baru otomatis muncul di denah Digital Twin 2D</p>
+            <h3 class="card-title">${editRoom ? `Edit Ruang: ${escapeHtml(editRoom.id)}` : "Tambah Ruang Kelas Baru (UC-02)"}</h3>
+            <p class="card-subtitle">Data ruang otomatis tersinkronisasi ke denah Digital Twin 2D</p>
           </div>
+          ${editRoom ? `<button type="button" class="btn btn-outline btn-xs" onclick="cancelEdit()">Batal Edit</button>` : ""}
         </div>
         <form id="room-form" class="form-grid">
           <div class="form-group">
             <label for="rm-id">Kode Ruang</label>
-            <input type="text" id="rm-id" placeholder="Misal: R305" required />
+            <input type="text" id="rm-id" placeholder="Misal: R305" value="${editRoom ? escapeHtml(editRoom.id) : ""}" ${editRoom ? "readonly style='background:#F8FAFC'" : ""} required />
           </div>
           <div class="form-group">
             <label for="rm-name">Nama Ruang</label>
-            <input type="text" id="rm-name" placeholder="Misal: Ruang 305 (Multimedia)" required />
+            <input type="text" id="rm-name" placeholder="Misal: Ruang 305 (Multimedia)" value="${editRoom ? escapeHtml(editRoom.name) : ""}" required />
           </div>
           <div class="form-group">
             <label for="rm-floor">Lokasi / Lantai</label>
-            <input type="text" id="rm-floor" placeholder="Misal: Lantai 3 - Tengah" required />
+            <input type="text" id="rm-floor" placeholder="Misal: Lantai 3 - Tengah" value="${editRoom ? escapeHtml(editRoom.floor) : ""}" required />
           </div>
           <div class="form-group">
             <label for="rm-cap">Kapasitas Kursi</label>
-            <input type="number" id="rm-cap" min="5" value="40" required />
+            <input type="number" id="rm-cap" min="5" value="${editRoom ? editRoom.capacity : 40}" required />
           </div>
           <div class="form-group" style="justify-content:flex-end;">
-            <button type="submit" class="btn btn-primary">Tambah Ruang</button>
+            <button type="submit" class="btn btn-primary">${editRoom ? "Simpan Perubahan" : "Tambah Ruang"}</button>
           </div>
         </form>
       </div>
@@ -870,49 +918,55 @@ function viewManagement() {
                   <td>${escapeHtml(r.name)}</td>
                   <td>${escapeHtml(r.floor)}</td>
                   <td class="tabular">${r.capacity} kursi</td>
-                  <td><button class="btn btn-danger btn-xs" onclick="deleteRoom('${escapeHtml(r.id)}')">Hapus</button></td>
+                  <td>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn btn-outline btn-xs" onclick="startEditRoom('${escapeHtml(r.id)}')">Edit</button>
+                      <button class="btn btn-danger btn-xs" onclick="deleteRoom('${escapeHtml(r.id)}')">Hapus</button>
+                    </div>
+                  </td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
         </div>
       </div>
-    ` : `
+    ` : state.manageTab === "users" ? `
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">Tambah Akun Pengguna</h3>
-            <p class="card-subtitle">Atur akun dan hak akses Administrator atau Dosen</p>
+            <h3 class="card-title">${editUser ? `Edit Akun: ${escapeHtml(editUser.name)}` : "Tambah Akun / Dosen (UC-04)"}</h3>
+            <p class="card-subtitle">Dosen yang ditambahkan otomatis muncul pada pilihan jadwal kuliah</p>
           </div>
+          ${editUser ? `<button type="button" class="btn btn-outline btn-xs" onclick="cancelEdit()">Batal Edit</button>` : ""}
         </div>
         <form id="user-form" class="form-grid">
           <div class="form-group">
-            <label for="usr-name">Nama Lengkap</label>
-            <input type="text" id="usr-name" placeholder="Nama lengkap & gelar" required />
+            <label for="usr-name">Nama Lengkap & Gelar</label>
+            <input type="text" id="usr-name" placeholder="Contoh: Dr. Andi Pratama, M.Kom" value="${editUser ? escapeHtml(editUser.name) : ""}" required />
           </div>
           <div class="form-group">
             <label for="usr-email">Email</label>
-            <input type="email" id="usr-email" placeholder="nama@kampus.ac.id" required />
+            <input type="email" id="usr-email" placeholder="nama@kampus.ac.id" value="${editUser ? escapeHtml(editUser.email) : ""}" required />
           </div>
           <div class="form-group">
-            <label for="usr-pass">Kata Sandi Awal</label>
-            <input type="text" id="usr-pass" value="123" required />
+            <label for="usr-pass">Kata Sandi</label>
+            <input type="text" id="usr-pass" value="${editUser ? escapeHtml(editUser.password) : "123"}" required />
           </div>
           <div class="form-group">
             <label for="usr-role">Role (Hak Akses)</label>
             <select id="usr-role">
-              <option value="Dosen">Dosen (Read-Only)</option>
-              <option value="Administrator">Administrator (Full Access)</option>
+              <option value="Dosen" ${!editUser || editUser.role === "Dosen" ? "selected" : ""}>Dosen (Read-Only)</option>
+              <option value="Administrator" ${editUser && editUser.role === "Administrator" ? "selected" : ""}>Administrator (Full Access)</option>
             </select>
           </div>
           <div class="form-group" style="justify-content:flex-end;">
-            <button type="submit" class="btn btn-primary">Buat Akun</button>
+            <button type="submit" class="btn btn-primary">${editUser ? "Simpan Perubahan" : "Buat Akun"}</button>
           </div>
         </form>
       </div>
 
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Daftar Akun Sistem (${state.users.length})</h3></div>
+        <div class="card-header"><h3 class="card-title">Daftar Akun & Dosen (${state.users.length})</h3></div>
         <div class="table-responsive">
           <table>
             <thead>
@@ -925,9 +979,65 @@ function viewManagement() {
                   <td>${escapeHtml(u.email)}</td>
                   <td><span class="role-badge pill ${u.role === "Administrator" ? "admin" : "dosen"}">${u.role}</span></td>
                   <td>
-                    ${u.id !== state.currentUser.id
-                      ? `<button class="btn btn-danger btn-xs" onclick="deleteUser(${u.id})">Hapus</button>`
-                      : `<small style="color:var(--text-secondary);">Sedang login</small>`}
+                    <div style="display:flex; gap:6px; align-items:center;">
+                      <button class="btn btn-outline btn-xs" onclick="startEditUser(${u.id})">Edit</button>
+                      ${u.id !== state.currentUser.id
+                        ? `<button class="btn btn-danger btn-xs" onclick="deleteUser(${u.id})">Hapus</button>`
+                        : `<small style="color:var(--text-secondary);">Aktif</small>`}
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">${editCourse ? `Edit Mata Kuliah: ${escapeHtml(editCourse.code)}` : "Tambah Mata Kuliah Baru"}</h3>
+            <p class="card-subtitle">Mata kuliah yang ditambahkan otomatis tersedia di formulir jadwal kuliah</p>
+          </div>
+          ${editCourse ? `<button type="button" class="btn btn-outline btn-xs" onclick="cancelEdit()">Batal Edit</button>` : ""}
+        </div>
+        <form id="course-form" class="form-grid">
+          <div class="form-group">
+            <label for="crs-code">Kode MK</label>
+            <input type="text" id="crs-code" placeholder="Misal: IF307" value="${editCourse ? escapeHtml(editCourse.code) : ""}" ${editCourse ? "readonly style='background:#F8FAFC'" : ""} required />
+          </div>
+          <div class="form-group">
+            <label for="crs-name">Nama Mata Kuliah</label>
+            <input type="text" id="crs-name" placeholder="Misal: Keamanan Siber" value="${editCourse ? escapeHtml(editCourse.name) : ""}" required />
+          </div>
+          <div class="form-group">
+            <label for="crs-sks">Jumlah SKS</label>
+            <input type="number" id="crs-sks" min="1" max="6" value="${editCourse ? editCourse.sks : 3}" required />
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">${editCourse ? "Simpan Perubahan" : "Tambah Mata Kuliah"}</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Daftar Mata Kuliah (${state.courses.length})</h3></div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr><th>Kode MK</th><th>Nama Mata Kuliah</th><th>SKS</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              ${state.courses.map(c => `
+                <tr>
+                  <td><strong>${escapeHtml(c.code)}</strong></td>
+                  <td>${escapeHtml(c.name)}</td>
+                  <td class="tabular">${c.sks} SKS</td>
+                  <td>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn btn-outline btn-xs" onclick="startEditCourse('${escapeHtml(c.code)}')">Edit</button>
+                      <button class="btn btn-danger btn-xs" onclick="deleteCourse('${escapeHtml(c.code)}')">Hapus</button>
+                    </div>
                   </td>
                 </tr>
               `).join("")}
@@ -941,6 +1051,31 @@ function viewManagement() {
 
 function switchManageTab(tab) {
   state.manageTab = tab;
+  state.editingRoomId = null;
+  state.editingUserId = null;
+  state.editingCourseCode = null;
+  renderPage();
+}
+
+function cancelEdit() {
+  state.editingRoomId = null;
+  state.editingUserId = null;
+  state.editingCourseCode = null;
+  renderPage();
+}
+
+function startEditRoom(id) {
+  state.editingRoomId = id;
+  renderPage();
+}
+
+function startEditUser(id) {
+  state.editingUserId = id;
+  renderPage();
+}
+
+function startEditCourse(code) {
+  state.editingCourseCode = code;
   renderPage();
 }
 
@@ -950,17 +1085,31 @@ function attachManagementEvents() {
     roomForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const id = document.getElementById("rm-id").value.trim().toUpperCase();
-      if (state.rooms.some(r => r.id.toUpperCase() === id)) {
-        return alert(`Kode ruang "${id}" sudah terdaftar.`);
+      const name = document.getElementById("rm-name").value.trim();
+      const floor = document.getElementById("rm-floor").value.trim();
+      const capacity = parseInt(document.getElementById("rm-cap").value, 10);
+
+      if (state.editingRoomId) {
+        const target = state.rooms.find(r => r.id === state.editingRoomId);
+        if (target) {
+          target.name = name;
+          target.floor = floor;
+          target.capacity = capacity;
+        }
+        state.editingRoomId = null;
+      } else {
+        if (state.rooms.some(r => r.id.toUpperCase() === id)) {
+          return alert(`Kode ruang "${id}" sudah terdaftar.`);
+        }
+        state.rooms.push({
+          id,
+          name,
+          floor,
+          capacity,
+          currentOccupancy: 0,
+          facilities: { lamp: false, ac: false, projector: false }
+        });
       }
-      state.rooms.push({
-        id,
-        name: document.getElementById("rm-name").value.trim(),
-        floor: document.getElementById("rm-floor").value.trim(),
-        capacity: parseInt(document.getElementById("rm-cap").value, 10),
-        currentOccupancy: 0,
-        facilities: { lamp: false, ac: false, projector: false }
-      });
       renderPage();
     });
   }
@@ -969,17 +1118,63 @@ function attachManagementEvents() {
   if (userForm) {
     userForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      const name = document.getElementById("usr-name").value.trim();
       const email = document.getElementById("usr-email").value.trim();
-      if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-        return alert(`Email "${email}" sudah terdaftar.`);
+      const password = document.getElementById("usr-pass").value;
+      const role = document.getElementById("usr-role").value;
+
+      if (state.editingUserId) {
+        const target = state.users.find(u => u.id === state.editingUserId);
+        if (target) {
+          const oldName = target.name;
+          target.name = name;
+          target.email = email;
+          target.password = password;
+          target.role = role;
+          state.schedules.forEach(s => {
+            if (s.lecturer === oldName) s.lecturer = name;
+          });
+          if (state.currentUser.id === target.id) {
+            state.currentUser = target;
+            renderShellHeader();
+          }
+        }
+        state.editingUserId = null;
+      } else {
+        if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+          return alert(`Email "${email}" sudah terdaftar.`);
+        }
+        state.users.push({ id: Date.now(), name, email, password, role });
       }
-      state.users.push({
-        id: Date.now(),
-        name: document.getElementById("usr-name").value.trim(),
-        email,
-        password: document.getElementById("usr-pass").value,
-        role: document.getElementById("usr-role").value
-      });
+      renderPage();
+    });
+  }
+
+  const courseForm = document.getElementById("course-form");
+  if (courseForm) {
+    courseForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const code = document.getElementById("crs-code").value.trim().toUpperCase();
+      const name = document.getElementById("crs-name").value.trim();
+      const sks = parseInt(document.getElementById("crs-sks").value, 10);
+
+      if (state.editingCourseCode) {
+        const target = state.courses.find(c => c.code === state.editingCourseCode);
+        if (target) {
+          const oldName = target.name;
+          target.name = name;
+          target.sks = sks;
+          state.schedules.forEach(s => {
+            if (s.course === oldName) s.course = name;
+          });
+        }
+        state.editingCourseCode = null;
+      } else {
+        if (state.courses.some(c => c.code.toUpperCase() === code)) {
+          return alert(`Kode mata kuliah "${code}" sudah terdaftar.`);
+        }
+        state.courses.push({ code, name, sks });
+      }
       renderPage();
     });
   }
@@ -989,11 +1184,20 @@ function deleteRoom(id) {
   if (state.rooms.length <= 1) return alert("Minimal harus ada 1 ruang kelas.");
   state.rooms = state.rooms.filter(r => r.id !== id);
   if (state.selectedRoomId === id) state.selectedRoomId = state.rooms[0].id;
+  if (state.editingRoomId === id) state.editingRoomId = null;
   renderPage();
 }
 
 function deleteUser(id) {
   state.users = state.users.filter(u => u.id !== id);
+  if (state.editingUserId === id) state.editingUserId = null;
+  renderPage();
+}
+
+function deleteCourse(code) {
+  if (state.courses.length <= 1) return alert("Minimal harus ada 1 mata kuliah.");
+  state.courses = state.courses.filter(c => c.code !== code);
+  if (state.editingCourseCode === code) state.editingCourseCode = null;
   renderPage();
 }
 
@@ -1037,7 +1241,7 @@ function viewAnalytics() {
           <div class="stat-icon">${ICONS.schedule}</div>
         </div>
         <div class="stat-value">${state.schedules.length}</div>
-        <div class="stat-meta">Sesi perkuliahan terjadwal</div>
+        <div class="stat-meta">${state.courses.length} mata kuliah aktif</div>
       </div>
 
       <div class="stat-card success">
