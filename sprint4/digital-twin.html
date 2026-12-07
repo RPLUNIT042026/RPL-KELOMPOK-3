@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Twin 2D - SmartClass Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="hero-header">
+      <div>
+        <h1>Digital Twin 2D &amp; Fasilitas Virtual</h1>
+        <p>Denah interaktif ruang kelas beserta simulasi status lampu, AC, dan proyektor</p>
+      </div>
+      <div id="mode-pill"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-box">
+        <div class="card-head"><h2>Denah Tata Letak Ruang</h2></div>
+        <div id="floor-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(185px, 1fr)); gap:12px;"></div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-head"><h2>Detail &amp; Kontrol Virtual</h2></div>
+        <div id="room-inspector" class="empty-box">Pilih ruang di sebelah kiri.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const currentUser = requireAuth();
+    renderSidebar("twin");
+    const isAdmin = currentUser.role === "Administrator";
+
+    document.getElementById("mode-pill").innerHTML = isAdmin
+      ? `<span class="badge badge-terisi">Admin • Kontrol Penuh</span>`
+      : `<span class="badge badge-kosong">Dosen • Read-Only</span>`;
+
+    let selectedId = null;
+
+    function renderTwin() {
+      const rooms = getRooms();
+      const grid = document.getElementById("floor-grid");
+      const insp = document.getElementById("room-inspector");
+
+      if (rooms.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Belum ada ruang. Tambahkan ruang di menu <strong>Ruang &amp; Jadwal</strong>.</div>`;
+        insp.innerHTML = `<div class="empty-box">Tidak ada ruang yang dipilih.</div>`;
+        return;
+      }
+
+      if (!selectedId || !rooms.some((r) => r.id === selectedId)) selectedId = rooms[0].id;
+
+      grid.innerHTML = rooms.map((r) => `
+        <div onclick="selectRoom('${r.id}')" style="cursor:pointer; padding:15px; border-radius:16px; background:#0f172a; color:#fff; border:2px solid ${r.id === selectedId ? "#ec4899" : "#334155"}; transition:0.2s;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${r.id}</strong>
+            <span class="badge ${r.status === "Kosong" ? "badge-kosong" : "badge-terisi"}">${r.status}</span>
+          </div>
+          <div style="font-size:0.86rem; color:#cbd5e1; margin-top:6px;">${r.name}</div>
+          <div style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">${r.occupied}/${r.capacity} kursi • ${r.temp}°C</div>
+        </div>
+      `).join("");
+
+      const room = rooms.find((r) => r.id === selectedId);
+      insp.innerHTML = `
+        <div class="visual-stage" style="border-radius:16px; margin-bottom:14px;">${renderClassroomSVG(room)}</div>
+        <h3 style="color:#0f172a; margin-bottom:4px;">${room.id} — ${room.name}</h3>
+        <p style="font-size:0.86rem; color:#64748b; margin-bottom:14px;">Status: <strong>${room.status}</strong> • Okupansi: <strong>${room.occupied}/${room.capacity}</strong></p>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          ${deviceButton("Lampu Ruangan", "manualLamp", room.lamp)}
+          ${deviceButton("AC Ruangan (" + room.temp + "°C)", "manualAc", room.ac)}
+          ${deviceButton("Proyektor Kelas", "manualProjector", room.projector)}
+        </div>
+      `;
+    }
+
+    function deviceButton(label, key, isOn) {
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#f8fafc; border-radius:12px;">
+          <span style="font-weight:600; font-size:0.9rem;">${label}</span>
+          ${isAdmin
+            ? `<button onclick="toggleDev('${key}')" class="btn ${isOn ? "btn-pink" : "btn-soft"}">${isOn ? "ON" : "OFF"}</button>`
+            : `<strong>${isOn ? "ON" : "OFF"}</strong>`}
+        </div>
+      `;
+    }
+
+    function selectRoom(id) {
+      selectedId = id;
+      renderTwin();
+    }
+
+    function toggleDev(key) {
+      const raw = getRawRooms();
+      const idx = raw.findIndex((r) => r.id === selectedId);
+      if (idx === -1) return;
+      const cur = getRooms().find((r) => r.id === selectedId);
+      const prop = key === "manualLamp" ? "lamp" : key === "manualAc" ? "ac" : "projector";
+      raw[idx][key] = !cur[prop];
+      saveRawRooms(raw);
+      renderTwin();
+    }
+
+    renderTwin();
+  </script>
+</body>
+</html>
