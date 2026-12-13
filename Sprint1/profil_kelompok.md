@@ -88,12 +88,12 @@ GitHub: <a href="https://github.com/agilramadhannn">@agilramadhannn</a><br><br>
 </tr>
 <tr>
 <td align="center" width="170">
-<img src="https://api.dicebear.com/9.x/adventurer/png?seed=Al%20Ichsan&radius=20&size=200&backgroundColor=4ade80" width="145" alt="Al Ichsan Irawadi">
+<img src="https://api.dicebear.com/9.x/adventurer/png?seed=Al%20Ichsan&radius=20&size=200&backgroundColor=4ade80" width="145" alt="Al-Ichsan Irawadi">
 </td>
 <td>
-<b>Al Ichsan Irawadi</b><br>
+<b>Al-Ichsan Irawadi</b><br>
 <code>240504120</code><br>
-GitHub: <a href="https://github.com/alichsanirawadi">@al-ichsan</a><br><br>
+GitHub: <a href="https://github.com/alichsanirawadi">@alichsanirawadi</a><br><br>
 🚀 Kru 05
 </td>
 </tr>
