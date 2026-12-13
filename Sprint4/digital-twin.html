@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Twin 3D - Fakultas Sains &amp; Teknologi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="twin-page">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content twin-main">
+    <header class="twin-hero">
+      <div class="twin-hero-mark">✦</div>
+      <div class="twin-hero-copy">
+        <span class="twin-eyebrow">SMART CLASSROOM DIGITAL TWIN SYSTEM</span>
+        <h1>Digital Twin 3D <span>Fakultas Sains &amp; Teknologi</span></h1>
+        <p>Jelajahi Gedung FST beserta Parkiran Dosen &amp; Mahasiswa, denah Lantai 1 &amp; Lantai 2 sesuai isi kelas, serta kontrol ruang interaktif.</p>
+      </div>
+      <div id="mode-pill" class="twin-mode"></div>
+    </header>
+
+    <section class="twin-layout">
+      <aside class="twin-room-panel">
+        <div class="twin-section-heading">
+          <div class="twin-heading-icon">▦</div>
+          <div>
+            <h2>Gedung, Lantai &amp; Ruangan</h2>
+            <p>Pilih tampilan Gedung, Lantai 1/2, atau Ruangan</p>
+          </div>
+        </div>
+
+        <div class="twin-view-tabs">
+          <button type="button" id="btn-view-building" class="twin-tab-btn active-view" onclick="setViewMode('building')">
+            <span>🏛️</span>
+            <span>Gedung FST</span>
+          </button>
+          <button type="button" id="btn-view-floor1" class="twin-tab-btn" onclick="setViewMode('floor1')">
+            <span>🏢</span>
+            <span>Lantai 1</span>
+          </button>
+          <button type="button" id="btn-view-floor2" class="twin-tab-btn" onclick="setViewMode('floor2')">
+            <span>🏬</span>
+            <span>Lantai 2</span>
+          </button>
+        </div>
+
+        <div id="floor-grid" class="twin-room-grid"></div>
+      </aside>
+
+      <section class="twin-detail-panel">
+        <div class="twin-section-heading twin-detail-heading">
+          <div class="twin-heading-icon">▣</div>
+          <div>
+            <h2 id="detail-panel-title">Gedung Fakultas Sains &amp; Teknologi</h2>
+            <p id="detail-panel-subtitle">Klik Lantai 1, Lantai 2, atau salah satu ruangan di sebelah kiri</p>
+          </div>
+          <div id="room-summary" class="twin-room-summary"></div>
+        </div>
+        <div id="room-inspector" class="empty-box">Memuat visualisasi 3D...</div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const currentUser = requireAuth();
+
+    if (currentUser) {
+      if (typeof renderSidebar === "function") {
+        renderSidebar("twin");
+      }
+
+      let viewMode = "building"; // 'building' | 'floor1' | 'floor2' | 'room'
+      let selectedId = null;
+
+      const ESCAPE_MAP = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      };
+
+      const safe = (value) =>
+        String(value ?? "").replace(/[&<>"']/g, (ch) => ESCAPE_MAP[ch]);
+
+      const escapeJsArg = (value) =>
+        String(value ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      const isComputerRoom = (room) =>
+        /komputer|lab|pc|informatika|coding|jaringan/i.test(`${room.id || ""} ${room.name || ""}`);
+
+      function resolveLecturerGender(room) {
+        if (room.lecturerGender === "female" || room.lecturerGender === "male") {
+          return room.lecturerGender;
+        }
+        const lecturerName = room.activeSched && room.activeSched.lecturer ? room.activeSched.lecturer : "";
+        if (/\b(bu|ibu|ny\.|siti|putri|dewi|rina|sri|nur|ayu|dian|fitri|ani|ratna|lestari|wulan|nina|lia|maya)\b/i.test(lecturerName)) {
+          return "female";
+        }
+        return "male";
+      }
+
+      document.getElementById("mode-pill").innerHTML =
+        `<span class="admin-dot"></span> ${safe(currentUser.role || "Pengguna")} · Kontrol Aktif`;
+
+      function renderRoomCard(room) {
+        const isSelected = viewMode === "room" && room.id === selectedId;
+        const statusClass = room.status === "Kosong" ? "is-empty" : "is-filled";
+        const roomArg = escapeJsArg(room.id);
+        const pcTag = isComputerRoom(room) ? " · 💻 PC" : "";
+
+        return `
+          <button type="button" class="twin-room-card ${isSelected ? "selected" : ""}" onclick="selectRoom('${roomArg}')">
+            <div class="twin-room-thumb">
+              <span class="thumb-ceiling"></span>
+              <span class="thumb-board"></span>
+              <span class="thumb-window"></span>
+              <span class="thumb-desk desk-one"></span>
+              <span class="thumb-desk desk-two"></span>
+              <span class="thumb-check">${isSelected ? "✓" : ""}</span>
+            </div>
+            <div class="twin-room-card-info">
+              <div class="twin-room-card-top">
+                <strong>${safe(room.id)}</strong>
+                <span class="twin-status ${statusClass}">${safe(room.status)}</span>
+              </div>
+              <div class="twin-room-name">${safe(room.name)}</div>
+              <div class="twin-room-meta">Lt.${Number(room.floor) || 1} · ${Number(room.occupied) || 0}/${Number(room.capacity) || 0} kursi${pcTag}</div>
+            </div>
+          </button>`;
+      }
+
+      function deviceCard(title, desc, isOn, symbol, cardClass, storageKey) {
+        const stateClass = isOn ? "device-on" : "device-off";
+        const badgeClass = isOn ? "state-on" : "state-off";
+        const badgeText = isOn ? "● AKTIF" : "○ MATI";
+
+        return `
+          <article class="twin-device-card ${cardClass} ${stateClass}" id="card-${storageKey}">
+            <div class="device-icon">${symbol}</div>
+            <div class="device-copy">
+              <strong>${safe(title)}</strong>
+              <span>${safe(desc)}</span>
+              <em class="${badgeClass}" id="badge-${storageKey}">${badgeText}</em>
+            </div>
+            <button type="button" id="switch-${storageKey}" class="twin-switch ${isOn ? "switch-on" : ""}" role="switch" aria-checked="${isOn}" aria-label="Ubah ${safe(title)}" onclick="toggleDev('${storageKey}')">
+              <span></span>
+            </button>
+          </article>`;
+      }
+
+      let twin3DRenderer = null;
+      let twin3DAnimation = null;
+      let twin3DResizeObserver = null;
+      let activeSceneRefs = null;
+
+      function cleanup3D() {
+        if (twin3DAnimation) cancelAnimationFrame(twin3DAnimation);
+        if (twin3DResizeObserver) twin3DResizeObserver.disconnect();
+        if (twin3DRenderer) {
+          twin3DRenderer.dispose();
+          if (twin3DRenderer.domElement && twin3DRenderer.domElement.parentNode) {
+            twin3DRenderer.domElement.parentNode.removeChild(twin3DRenderer.domElement);
+          }
+        }
+        twin3DRenderer = null;
+        twin3DAnimation = null;
+        twin3DResizeObserver = null;
+        activeSceneRefs = null;
+      }
+
+      function makeTextSignTexture(title, subtitle, bgHex = "#1e3a8a", borderHex = "#f472b6") {
+        const c = document.createElement("canvas");
+        c.width = 768;
+        c.height = 192;
+        const ctx = c.getContext("2d");
+
+        ctx.fillStyle = bgHex;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.strokeStyle = borderHex;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        if (subtitle) {
+          ctx.font = "bold 40px sans-serif";
+          ctx.fillText(title, c.width / 2, 72);
+          ctx.fillStyle = "#fde047";
+          ctx.font = "bold 28px sans-serif";
+          ctx.fillText(subtitle, c.width / 2, 132);
+        } else {
+          ctx.font = "bold 42px sans-serif";
+          ctx.fillText(title, c.width / 2, 98);
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createProjectorTexture(isOn, room) {
+        const c = document.createElement("canvas");
+        c.width = 640;
+        c.height = 420;
+        const ctx = c.getContext("2d");
+
+        if (!isOn) {
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "bold 28px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("PROYEKTOR MATI", 320, 215);
+          return new THREE.CanvasTexture(c);
+        }
+
+        const courseTitle = room.activeSched && room.activeSched.course
+          ? room.activeSched.course
+          : "Smart Classroom & Digital Twin";
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.fillRect(0, 0, c.width, 76);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 26px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`MATERI · ${String(room.id || "FST")} (${courseTitle.slice(0, 22)})`, 24, 48);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText("1. Sistem Monitoring Ruang Pintar", 32, 130);
+
+        ctx.fillStyle = "#334155";
+        ctx.font = "20px sans-serif";
+        ctx.fillText("• Okupansi Kursi Terisi dari Baris Depan", 46, 175);
+        ctx.fillText("• Kontrol Lampu, AC & Proyektor Otomatis", 46, 215);
+        ctx.fillText("• Status Kehadiran Dosen & Mahasiswa", 46, 255);
+
+        ctx.fillStyle = "#dbeafe";
+        ctx.fillRect(32, 290, 576, 98);
+        ctx.fillStyle = "#2563eb";
+        ctx.fillRect(60, 345, 70, 30);
+        ctx.fillStyle = "#ec4899";
+        ctx.fillRect(150, 325, 70, 50);
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(240, 310, 70, 65);
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText("PROYEKTOR AKTIF · SIAP DIGUNAKAN", 330, 348);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      // =====================================================
+      // 1. GEDUNG FST BERWARNA + PARKIRAN DOSEN & MAHASISWA
+      // =====================================================
+      function renderBuildingStage(rooms) {
+        const summary = document.getElementById("room-summary");
+        const inspector = document.getElementById("room-inspector");
+
+        document.getElementById("detail-panel-title").textContent = "Gedung Fakultas Sains & Teknologi";
+        document.getElementById("detail-panel-subtitle").textContent = "Dilengkapi Parkiran Dosen (Mobil) & Parkiran Mahasiswa (Motor). Pilih Lantai 1 / Lantai 2 untuk melihat ruangan";
+
+        const totalCap = rooms.reduce((sum, r) => sum + (Number(r.capacity) || 0), 0);
+        const totalOcc = rooms.reduce((sum, r) => sum + (Number(r.occupied) || 0), 0);
+
+        summary.innerHTML = `
+          <span class="summary-live"></span>
+          <strong>GEDUNG FST</strong>
+          <span>${rooms.length} Ruang</span>
+          <span>♟ ${totalOcc}/${totalCap}</span>`;
+
+        inspector.innerHTML = `
+          <div class="twin-visual-wrap">
+            <div class="twin-visual-topline">
+              <span><i></i> GEDUNG FST · PARKIRAN DOSEN &amp; PARKIRAN MAHASISWA</span>
+              <span>DRAG: PUTAR · SCROLL: ZOOM</span>
+            </div>
+            <div class="classroom-3d-wrap">
+              <div class="classroom-3d-canvas" id="building-3d-canvas" style="height: 460px;">
+                <div class="twin-3d-hint">↻ Geser mouse untuk memutar Gedung FST &amp; Zona Parkir</div>
+              </div>
+            </div>
+            <div class="twin-visual-caption">
+              <div>
+                <strong>Gedung Fakultas Sains &amp; Teknologi (2 Lantai)</strong>
+                <span>Kiri Depan: Parkiran Mahasiswa (Motor) · Kanan: Parkiran Dosen (Mobil) · Klik Lantai 1 / Lantai 2 untuk detail</span>
+              </div>
+              <span class="twin-temperature">🚗 Dosen · 🛵 Mahasiswa</span>
+            </div>
+          </div>`;
+
+        initBuilding3D();
+      }
+
+      function initBuilding3D() {
+        const host = document.getElementById("building-3d-canvas");
+        if (!host || !window.THREE || !THREE.OrbitControls) return;
+
+        cleanup3D();
+        host.innerHTML = '<div class="twin-3d-hint">↻ Geser mouse untuk memutar Gedung FST &amp; Zona Parkir</div>';
+
+        const width = Math.max(host.clientWidth, 320);
+        const height = Math.max(host.clientHeight, 460);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x93c5fd);
+        scene.fog = new THREE.Fog(0x93c5fd, 55, 110);
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 180);
+        camera.position.set(26, 17, 32);
+
+        twin3DRenderer = new THREE.WebGLRenderer({ antialias: true });
+        twin3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        twin3DRenderer.setSize(width, height);
+        twin3DRenderer.shadowMap.enabled = true;
+        twin3DRenderer.outputEncoding = THREE.sRGBEncoding;
+        twin3DRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        twin3DRenderer.toneMappingExposure = 1.18;
+        host.appendChild(twin3DRenderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, twin3DRenderer.domElement);
+        controls.target.set(0, 3.2, 2);
+        controls.enableDamping = true;
+        controls.maxPolarAngle = Math.PI * 0.47;
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xe0e7ff, 1.45));
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.9);
+        sun.position.set(18, 28, 22);
+        sun.castShadow = true;
+        scene.add(sun);
+
+        const mat = (color, roughness = 0.5, metalness = 0.08) =>
+          new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
+        function addBox(w, h, d, material, x, y, z, cast = true) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+          m.position.set(x, y, z);
+          m.castShadow = cast;
+          m.receiveShadow = true;
+          scene.add(m);
+          return m;
+        }
+
+        // Halaman kampus warna biru-mint lembut & jalan paving terang
+        addBox(60, 0.4, 48, mat(0xdbeafe, 0.85), 0, -0.2, 1, false);
+        addBox(56, 0.43, 6.5, mat(0x64748b, 0.78), 0, -0.18, 15.5, false);
+        for (let dash = -24; dash <= 24; dash += 4.5) {
+          addBox(2.2, 0.03, 0.2, mat(0xfef08a), dash, 0.04, 15.5, false);
+        }
+
+        const asphalt = mat(0x334155, 0.8);
+        const lineWhite = mat(0xffffff, 0.5);
+        const poleMat = mat(0x1e293b, 0.4, 0.6);
+
+        // Parkiran Dosen (Kanan - Mobil)
+        addBox(13.5, 0.44, 17.5, asphalt, 16.0, -0.17, 3.2, false);
+        for (let i = 0; i < 5; i++) {
+          addBox(3.6, 0.03, 0.14, lineWhite, 14.2, 0.06, -2.8 + i * 2.8, false);
+        }
+        addBox(0.18, 3.2, 0.18, poleMat, 11.2, 1.6, 10.6);
+        addBox(0.18, 3.2, 0.18, poleMat, 16.8, 1.6, 10.6);
+        const dosenSign = new THREE.Mesh(
+          new THREE.BoxGeometry(6.2, 1.35, 0.22),
+          new THREE.MeshStandardMaterial({
+            map: makeTextSignTexture("PARKIRAN DOSEN", "KHUSUS KENDARAAN DOSEN", "#1e3a8a", "#38bdf8")
+          })
+        );
+        dosenSign.position.set(14.0, 2.8, 10.6);
+        scene.add(dosenSign);
+
+        // Parkiran Mahasiswa (Kiri - Motor)
+        addBox(14.0, 0.44, 13.5, asphalt, -15.8, -0.17, 5.2, false);
+        addBox(13.2, 0.18, 5.4, mat(0x2563eb, 0.4), -15.8, 3.1, 4.2);
+        for (const px of [-21.8, -15.8, -9.8]) {
+          for (const pz of [2.0, 6.4]) {
+            addBox(0.18, 3.1, 0.18, poleMat, px, 1.55, pz);
+          }
+        }
+        for (let mIdx = 0; mIdx < 8; mIdx++) {
+          addBox(0.1, 0.03, 2.0, lineWhite, -21.0 + mIdx * 1.45, 0.06, 4.2, false);
+          addBox(0.1, 0.03, 2.0, lineWhite, -21.0 + mIdx * 1.45, 0.06, 8.2, false);
+        }
+        addBox(0.18, 3.2, 0.18, poleMat, -19.2, 1.6, 11.2);
+        addBox(0.18, 3.2, 0.18, poleMat, -12.4, 1.6, 11.2);
+        const mhsSign = new THREE.Mesh(
+          new THREE.BoxGeometry(7.4, 1.35, 0.22),
+          new THREE.MeshStandardMaterial({
+            map: makeTextSignTexture("PARKIRAN MAHASISWA", "AREA SEPEDA MOTOR", "#be185d", "#fde047")
+          })
+        );
+        mhsSign.position.set(-15.8, 2.8, 11.2);
+        scene.add(mhsSign);
+
+        function createCar(x, z, bodyHex, rotY = 0) {
+          const car = new THREE.Group();
+          const bodyMat = mat(bodyHex, 0.35, 0.25);
+          const cabinMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, transparent: true, opacity: 0.85 });
+          const tireMat = mat(0x0f172a, 0.8);
+
+          const chas = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.65, 3.4), bodyMat);
+          chas.position.y = 0.55;
+          chas.castShadow = true;
+          car.add(chas);
+
+          const cab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 1.7), cabinMat);
+          cab.position.set(0, 1.1, -0.15);
+          cab.castShadow = true;
+          car.add(cab);
+
+          for (const wx of [-0.9, 0.9]) {
+            for (const wz of [-1.05, 1.05]) {
+              const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.28, 14), tireMat);
+              wheel.rotation.z = Math.PI / 2;
+              wheel.position.set(wx, 0.36, wz);
+              wheel.castShadow = true;
+              car.add(wheel);
+            }
+          }
+          car.position.set(x, 0.04, z);
+          car.rotation.y = rotY;
+          scene.add(car);
+        }
+
+        function createMotorbike(x, z, bodyHex, rotY = 0) {
+          const bike = new THREE.Group();
+          const bMat = mat(bodyHex, 0.35, 0.2);
+          const tireMat = mat(0x0f172a, 0.85);
+          const seatMat = mat(0x1e293b, 0.7);
+
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.42, 1.35), bMat);
+          frame.position.y = 0.55;
+          frame.castShadow = true;
+          bike.add(frame);
+
+          const seat = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.55), seatMat);
+          seat.position.set(0, 0.8, 0.1);
+          bike.add(seat);
+
+          const handle = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.08, 0.08), mat(0xe2e8f0, 0.3, 0.7));
+          handle.position.set(0, 0.95, -0.45);
+          bike.add(handle);
+
+          for (const wz of [-0.52, 0.52]) {
+            const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 12), tireMat);
+            wheel.rotation.z = Math.PI / 2;
+            wheel.position.set(0, 0.28, wz);
+            wheel.castShadow = true;
+            bike.add(wheel);
+          }
+          bike.position.set(x, 0.04, z);
+          bike.rotation.y = rotY;
+          scene.add(bike);
+        }
+
+        createCar(14.2, -1.4, 0xef4444, Math.PI / 2);
+        createCar(14.2, 1.4, 0x2563eb, Math.PI / 2);
+        createCar(14.2, 4.2, 0xf59e0b, Math.PI / 2);
+        createCar(14.2, 7.0, 0x8b5cf6, Math.PI / 2);
+
+        const bikeColors = [0xec4899, 0x3b82f6, 0xfacc15, 0xa855f7, 0xef4444, 0x6366f1, 0xf97316, 0x06b6d4];
+        for (let b = 0; b < 8; b++) {
+          createMotorbike(-21.0 + b * 1.45, 4.2, bikeColors[b % bikeColors.length], 0);
+          if (b < 6) {
+            createMotorbike(-21.0 + b * 1.45, 8.2, bikeColors[(b + 3) % bikeColors.length], 0);
+          }
+        }
+
+        // Bangunan Gedung FST
+        const wall = mat(0xfffbeb);
+        const blue = mat(0x2563eb);
+        const pink = mat(0xec4899);
+        const amber = mat(0xf59e0b);
+        const roof = mat(0xe11d48);
+        const glass = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.88,
+          roughness: 0.15
+        });
+
+        addBox(16, 8.2, 7.2, wall, 0, 4.1, -2.5);
+        addBox(5.2, 6.8, 8.2, wall, -9.2, 3.4, 1.0);
+        addBox(5.2, 6.8, 8.2, wall, 9.2, 3.4, 1.0);
+
+        addBox(16.5, 0.35, 7.7, blue, 0, 4.1, -2.5);
+        addBox(16.5, 0.35, 7.7, pink, 0, 8.1, -2.5);
+        addBox(5.5, 0.3, 8.5, amber, -9.2, 3.4, 1.0);
+        addBox(5.5, 0.3, 8.5, amber, 9.2, 3.4, 1.0);
+
+        addBox(5.2, 0.3, 2.8, pink, 0, 3.1, 2.3);
+        addBox(0.3, 3.1, 0.3, blue, -2.2, 1.55, 3.4);
+        addBox(0.3, 3.1, 0.3, blue, 2.2, 1.55, 3.4);
+
+        const mainRoof = new THREE.Mesh(new THREE.ConeGeometry(12, 3.2, 4), roof);
+        mainRoof.position.set(0, 9.8, -2.5);
+        mainRoof.rotation.y = Math.PI / 4;
+        mainRoof.scale.set(1.05, 1, 0.58);
+        mainRoof.castShadow = true;
+        scene.add(mainRoof);
+
+        for (const sx of [-9.2, 9.2]) {
+          const wRoof = new THREE.Mesh(new THREE.ConeGeometry(5.5, 2.2, 4), roof);
+          wRoof.position.set(sx, 7.9, 1.0);
+          wRoof.rotation.y = Math.PI / 4;
+          wRoof.scale.set(0.85, 1, 1.15);
+          wRoof.castShadow = true;
+          scene.add(wRoof);
+        }
+
+        const sign = new THREE.Mesh(
+          new THREE.BoxGeometry(7.4, 1.3, 0.22),
+          new THREE.MeshStandardMaterial({
+            map: makeTextSignTexture("FAKULTAS SAINS & TEKNOLOGI", "LANTAI 1 & LANTAI 2", "#1e3a8a", "#f472b6")
+          })
+        );
+        sign.position.set(0, 5.2, 1.25);
+        scene.add(sign);
+
+        for (const fy of [1.8, 6.0]) {
+          for (const wx of [-5.8, -3.7, 3.7, 5.8]) addBox(1.45, 1.45, 0.15, glass, wx, fy, 1.18, false);
+          if (fy > 3) addBox(2.2, 1.45, 0.15, glass, 0, fy, 1.18, false);
+        }
+
+        // Pot bunga warna-warni (tanpa warna hijau)
+        const potColors = [0xf43f5e, 0xf59e0b, 0xa855f7, 0x38bdf8];
+        for (let f = 0; f < 10; f++) {
+          const fx = -7.5 + f * 1.65;
+          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), mat(potColors[f % potColors.length]));
+          bush.position.set(fx, 0.35, 5.2);
+          scene.add(bush);
+        }
+
+        twin3DResizeObserver = new ResizeObserver(() => {
+          if (!host.isConnected || !twin3DRenderer) return;
+          const w = Math.max(host.clientWidth, 320);
+          const h = Math.max(host.clientHeight, 460);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          twin3DRenderer.setSize(w, h);
+        });
+        twin3DResizeObserver.observe(host);
+
+        function animate() {
+          twin3DAnimation = requestAnimationFrame(animate);
+          controls.update();
+          twin3DRenderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      // =====================================================
+      // 2. DENAH 3D LANTAI 1 & 2 MENYESUAIKAN ISI TIAP RUANG
+      // =====================================================
+      function renderFloorStage(floorNum, allRooms) {
+        const floorRooms = allRooms.filter((r) => (Number(r.floor) || 1) === floorNum);
+        const summary = document.getElementById("room-summary");
+        const inspector = document.getElementById("room-inspector");
+
+        document.getElementById("detail-panel-title").textContent = `Denah 3D Lantai ${floorNum} — Fakultas Sains & Teknologi`;
+        document.getElementById("detail-panel-subtitle").textContent = `Isi tiap ruang disesuaikan dengan data ruangan (kursi depan terisi, PC lab, lampu, AC, proyektor & dosen). Klik ruangan untuk masuk`;
+
+        const totalCap = floorRooms.reduce((sum, r) => sum + (Number(r.capacity) || 0), 0);
+        const totalOcc = floorRooms.reduce((sum, r) => sum + (Number(r.occupied) || 0), 0);
+
+        summary.innerHTML = `
+          <button type="button" class="twin-back-btn" onclick="setViewMode('building')">← Gedung FST</button>
+          <span class="summary-live"></span>
+          <strong>LANTAI ${floorNum}</strong>
+          <span>${floorRooms.length} Ruang</span>
+          <span>♟ ${totalOcc}/${totalCap}</span>`;
+
+        if (floorRooms.length === 0) {
+          inspector.innerHTML = `
+            <div class="empty-box" style="padding:48px 20px;">
+              Belum ada ruangan yang terdaftar di <strong>Lantai ${floorNum}</strong>.<br>
+              Tambahkan ruangan Lantai ${floorNum} di menu <strong>Ruang &amp; Jadwal</strong> maka visualisasinya akan otomatis muncul di sini.
+            </div>`;
+          return;
+        }
+
+        inspector.innerHTML = `
+          <div class="twin-visual-wrap">
+            <div class="twin-visual-topline">
+              <span><i></i> DENAH LANTAI ${floorNum} · DISESUAIKAN ISI TIAP RUANGAN</span>
+              <span>KLIK RUANGAN UNTUK DETAIL</span>
+            </div>
+            <div class="classroom-3d-wrap">
+              <div class="classroom-3d-canvas" id="floor-3d-canvas" style="height: 460px;">
+                <div class="twin-3d-hint">↻ Putar denah Lantai ${floorNum} atau klik langsung pada ruangan</div>
+              </div>
+            </div>
+            <div class="twin-visual-caption">
+              <div>
+                <strong>Denah Lantai ${floorNum} — Gedung Fakultas Sains &amp; Teknologi</strong>
+                <span>Menampilkan papan/proyektor, lampu, AC, PC lab, kursi depan terisi, serta dosen sesuai data ruangan</span>
+              </div>
+              <span class="twin-temperature">🏢 Lantai ${floorNum}</span>
+            </div>
+          </div>`;
+
+        initFloor3D(floorNum, floorRooms);
+      }
+
+      function initFloor3D(floorNum, floorRooms) {
+        const host = document.getElementById("floor-3d-canvas");
+        if (!host || !window.THREE || !THREE.OrbitControls) return;
+
+        cleanup3D();
+        host.innerHTML = `<div class="twin-3d-hint">↻ Putar denah Lantai ${floorNum} atau klik langsung pada ruangan</div>`;
+
+        const width = Math.max(host.clientWidth, 320);
+        const height = Math.max(host.clientHeight, 460);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(floorNum === 1 ? 0xe0f2fe : 0xf3e8ff);
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 150);
+        camera.position.set(0, 19, 22);
+
+        twin3DRenderer = new THREE.WebGLRenderer({ antialias: true });
+        twin3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        twin3DRenderer.setSize(width, height);
+        twin3DRenderer.shadowMap.enabled = true;
+        twin3DRenderer.outputEncoding = THREE.sRGBEncoding;
+        twin3DRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        twin3DRenderer.toneMappingExposure = 1.16;
+        host.appendChild(twin3DRenderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, twin3DRenderer.domElement);
+        controls.target.set(0, 1.2, 0);
+        controls.enableDamping = true;
+        controls.maxPolarAngle = Math.PI * 0.47;
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xfde68a, 1.4));
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.65);
+        sun.position.set(12, 24, 16);
+        sun.castShadow = true;
+        scene.add(sun);
+
+        const mat = (color, roughness = 0.55) => new THREE.MeshStandardMaterial({ color, roughness });
+
+        const cols = Math.max(2, Math.ceil(floorRooms.length / 2));
+        const slabWidth = Math.max(19, cols * 7.6 + 4);
+        const slabDepth = 16.5;
+
+        // Pelat lantai nuansa krem hangat & biru pastel (tanpa warna hijau)
+        const slab = new THREE.Mesh(
+          new THREE.BoxGeometry(slabWidth, 0.45, slabDepth),
+          mat(floorNum === 1 ? 0xfef9c3 : 0xfce7f3, 0.72)
+        );
+        slab.position.set(0, -0.22, 0);
+        slab.receiveShadow = true;
+        scene.add(slab);
+
+        // Koridor tengah warna biru langit lembut
+        const corridor = new THREE.Mesh(
+          new THREE.BoxGeometry(slabWidth - 1.2, 0.05, 3.0),
+          mat(0x93c5fd, 0.5)
+        );
+        corridor.position.set(0, 0.02, 0);
+        scene.add(corridor);
+
+        const floorBanner = new THREE.Mesh(
+          new THREE.BoxGeometry(8.0, 1.25, 0.2),
+          new THREE.MeshStandardMaterial({
+            map: makeTextSignTexture(`LANTAI ${floorNum} · GEDUNG FST`, `${floorRooms.length} RUANG TERDAFTAR`, floorNum === 1 ? "#1d4ed8" : "#be185d", "#fde047")
+          })
+        );
+        floorBanner.position.set(0, 3.8, -slabDepth / 2 + 0.35);
+        scene.add(floorBanner);
+
+        const clickableMeshes = [];
+
+        floorRooms.forEach((room, idx) => {
+          const isTopRow = idx % 2 === 0;
+          const colIdx = Math.floor(idx / 2);
+          const startX = -((cols - 1) * 7.4) / 2;
+          const rx = startX + colIdx * 7.4;
+          const rz = isTopRow ? -4.8 : 4.8;
+
+          const cap = Math.max(0, Math.min(42, Number(room.capacity) || 0));
+          const occ = Math.max(0, Math.min(cap, Number(room.occupied) || 0));
+          const isFilled = occ > 0 || Boolean(room.activeSched);
+          const hasPC = isComputerRoom(room);
+          const gender = resolveLecturerGender(room);
+
+          const roomGroup = new THREE.Group();
+
+          // Lantai ruang: Pink pastel lembut jika terisi, Biru es/putih lembut jika kosong
+          const roomFloor = new THREE.Mesh(
+            new THREE.BoxGeometry(6.4, 0.12, 5.6),
+            mat(isFilled ? 0xfce7f3 : 0xeff6ff, 0.55)
+          );
+          roomFloor.position.set(rx, 0.06, rz);
+          roomFloor.receiveShadow = true;
+          roomFloor.userData.roomId = room.id;
+          roomGroup.add(roomFloor);
+          clickableMeshes.push(roomFloor);
+
+          const wallColor = isFilled ? 0xec4899 : 0x3b82f6;
+          const wallMat = mat(wallColor, 0.45);
+
+          // Dinding keliling cutaway
+          const backW = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.75, 0.18), wallMat);
+          backW.position.set(rx, 0.88, rz + (isTopRow ? -2.7 : 2.7));
+          backW.castShadow = true;
+          roomGroup.add(backW);
+
+          const leftW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.75, 5.6), wallMat);
+          leftW.position.set(rx - 3.1, 0.88, rz);
+          leftW.castShadow = true;
+          roomGroup.add(leftW);
+
+          const rightW = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.75, 5.6), wallMat);
+          rightW.position.set(rx + 3.1, 0.88, rz);
+          rightW.castShadow = true;
+          roomGroup.add(rightW);
+
+          // Papan & layar proyektor di sisi depan ruang (menghadap ke dalam ruang)
+          const frontZ = isTopRow ? rz - 2.55 : rz + 2.55;
+          const board = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.85, 0.08), mat(0x1e3a8a));
+          board.position.set(rx - 0.8, 1.2, frontZ);
+          roomGroup.add(board);
+
+          const projScreen = new THREE.Mesh(
+            new THREE.BoxGeometry(1.5, 0.9, 0.08),
+            mat(room.projector ? 0x38bdf8 : 0x94a3b8)
+          );
+          projScreen.position.set(rx + 1.4, 1.2, frontZ);
+          roomGroup.add(projScreen);
+
+          // Lampu & AC sesuai status ruangan
+          const lampMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.4, 0.12, 0.35),
+            mat(room.lamp ? 0xfacc15 : 0x94a3b8)
+          );
+          lampMesh.position.set(rx, 2.05, rz);
+          roomGroup.add(lampMesh);
+
+          const acMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.18, 0.28, 1.1),
+            mat(room.ac ? 0x0ea5e9 : 0xcbd5e1)
+          );
+          acMesh.position.set(rx - 2.95, 1.55, rz - 0.8);
+          roomGroup.add(acMesh);
+
+          // Figur dosen di depan ruang jika ruangan terisi / ada jadwal
+          if (isFilled) {
+            const docBody = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.14, 0.16, 0.45, 12),
+              mat(gender === "female" ? 0xdb2777 : 0x1d4ed8)
+            );
+            docBody.position.set(rx + 1.1, 0.45, frontZ + (isTopRow ? 0.65 : -0.65));
+            roomGroup.add(docBody);
+
+            const docHead = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), mat(0xfdba74));
+            docHead.position.set(rx + 1.1, 0.78, frontZ + (isTopRow ? 0.65 : -0.65));
+            roomGroup.add(docHead);
+          }
+
+          // Kursi & meja (diisi mulai dari baris depan ruang!) + PC jika lab komputer
+          const miniSeats = Math.min(cap || 12, 12);
+          const miniOcc = Math.min(occ, miniSeats);
+          for (let s = 0; s < miniSeats; s++) {
+            const rowS = Math.floor(s / 4); // rowS = 0 paling depan
+            const colS = s % 4;
+            const sx = rx - 1.8 + colS * 1.2;
+            const sz = isTopRow
+              ? (rz - 1.4 + rowS * 1.15)
+              : (rz + 1.4 - rowS * 1.15);
+
+            const desk = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.32, 0.42), mat(0xf59e0b));
+            desk.position.set(sx, 0.24, sz);
+            roomGroup.add(desk);
+
+            if (hasPC) {
+              const pcMon = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.05), mat(0x0f172a));
+              pcMon.position.set(sx, 0.5, sz);
+              roomGroup.add(pcMon);
+            }
+
+            const seatFilled = s < miniOcc;
+            const chair = new THREE.Mesh(
+              new THREE.BoxGeometry(0.38, 0.22, 0.32),
+              mat(seatFilled ? 0xec4899 : 0xffffff)
+            );
+            chair.position.set(sx, 0.18, sz + (isTopRow ? 0.36 : -0.36));
+            roomGroup.add(chair);
+
+            if (seatFilled) {
+              const stu = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mat(0x2563eb));
+              stu.position.set(sx, 0.42, sz + (isTopRow ? 0.36 : -0.36));
+              roomGroup.add(stu);
+            }
+          }
+
+          // Papan nama ruangan di atas
+          const labelTex = makeTextSignTexture(
+            `${room.id} · ${room.name.slice(0, 18)}`,
+            `${occ}/${cap} Kursi (${room.status})${hasPC ? " · PC" : ""}`,
+            isFilled ? "#9d174d" : "#1e3a8a",
+            "#fde047"
+          );
+          const namePlate = new THREE.Mesh(
+            new THREE.BoxGeometry(5.4, 1.15, 0.16),
+            new THREE.MeshStandardMaterial({ map: labelTex })
+          );
+          namePlate.position.set(rx, 2.8, rz);
+          namePlate.userData.roomId = room.id;
+          roomGroup.add(namePlate);
+          clickableMeshes.push(namePlate);
+
+          scene.add(roomGroup);
+        });
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        twin3DRenderer.domElement.addEventListener("click", (e) => {
+          const rect = twin3DRenderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(clickableMeshes, false);
+          if (hits.length > 0 && hits[0].object.userData.roomId) {
+            selectRoom(hits[0].object.userData.roomId);
+          }
+        });
+
+        twin3DResizeObserver = new ResizeObserver(() => {
+          if (!host.isConnected || !twin3DRenderer) return;
+          const w = Math.max(host.clientWidth, 320);
+          const h = Math.max(host.clientHeight, 460);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          twin3DRenderer.setSize(w, h);
+        });
+        twin3DResizeObserver.observe(host);
+
+        function animate() {
+          twin3DAnimation = requestAnimationFrame(animate);
+          controls.update();
+          twin3DRenderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      // =====================================================
+      // 3. VISUALISASI RUANG KELAS (BANGKU DEPAN DULU + DOSEN)
+      // =====================================================
+      function renderClassroom3D(room) {
+        const capacity = Math.max(0, Math.min(42, Number(room.capacity) || 0));
+        const occupied = Math.max(0, Math.min(capacity, Number(room.occupied) || 0));
+        const emptySeats = capacity - occupied;
+        const hasPC = isComputerRoom(room);
+        const hasLecturer = occupied > 0 || Boolean(room.activeSched);
+        const gender = resolveLecturerGender(room);
+
+        return `
+          <div class="classroom-3d-wrap">
+            <div class="classroom-3d-canvas" id="classroom-3d-canvas" style="height: 440px;">
+              <div class="twin-3d-hint">↻ Geser mouse untuk memutar ruang kelas</div>
+            </div>
+            <div class="classroom-3d-legend">
+              <span><i style="background:#ec4899;"></i> Kursi Terisi Depan-Belakang (${occupied})</span>
+              <span><i style="background:#ffffff; border:1px solid #475569;"></i> Kursi Kosong (${emptySeats})</span>
+              <span><i style="background:${hasLecturer ? "#2563eb" : "#94a3b8"};"></i> ${hasLecturer ? `Dosen (${gender === "female" ? "Perempuan" : "Laki-laki"})` : "Belum Ada Dosen"}</span>
+              ${hasPC ? '<span><i style="background:#0f172a;"></i> Komputer Lab</span>' : ""}
+            </div>
+          </div>
+          <div class="classroom-3d-stats">
+            <div class="classroom-3d-stat"><span class="stat-icon">♟</span><div><strong>${occupied}</strong><span>Kursi Terisi</span></div></div>
+            <div class="classroom-3d-stat"><span class="stat-icon">▤</span><div><strong>${emptySeats}</strong><span>Kursi Kosong</span></div></div>
+            <div class="classroom-3d-stat"><span class="stat-icon">⌂</span><div><strong>${capacity}</strong><span>Total Kapasitas</span></div></div>
+          </div>`;
+      }
+
+      function initTwin3D(room) {
+        const host = document.getElementById("classroom-3d-canvas");
+        if (!host || !window.THREE || !THREE.OrbitControls) return;
+
+        cleanup3D();
+        host.innerHTML = '<div class="twin-3d-hint">↻ Geser mouse untuk memutar ruang kelas</div>';
+
+        const width = Math.max(host.clientWidth, 320);
+        const height = Math.max(host.clientHeight, 440);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xbae6fd);
+        scene.fog = new THREE.Fog(0xbae6fd, 28, 55);
+
+        const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+        camera.position.set(15.5, 12.5, 17.5);
+
+        twin3DRenderer = new THREE.WebGLRenderer({ antialias: true });
+        twin3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        twin3DRenderer.setSize(width, height);
+        twin3DRenderer.shadowMap.enabled = true;
+        twin3DRenderer.outputEncoding = THREE.sRGBEncoding;
+        twin3DRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        twin3DRenderer.toneMappingExposure = 1.16;
+        host.appendChild(twin3DRenderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, twin3DRenderer.domElement);
+        controls.target.set(0, 1.9, 0);
+        controls.enableDamping = true;
+        controls.maxPolarAngle = Math.PI * 0.48;
+
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xfde68a, 1.35);
+        scene.add(hemiLight);
+
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.45);
+        sun.position.set(-9, 16, 11);
+        sun.castShadow = true;
+        scene.add(sun);
+
+        const mat = (color, roughness = 0.55) => new THREE.MeshStandardMaterial({ color, roughness });
+        function box(w, h, d, material, x, y, z, cast = true) {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+          m.position.set(x, y, z);
+          m.castShadow = cast;
+          m.receiveShadow = true;
+          scene.add(m);
+          return m;
+        }
+        function cyl(rt, rb, h, material, x, y, z) {
+          const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 16), material);
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          scene.add(m);
+          return m;
+        }
+        function sph(r, material, x, y, z) {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), material);
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          scene.add(m);
+          return m;
+        }
+
+        box(15.5, 0.35, 13.0, mat(0xfef3c7, 0.7), 0, -0.18, 0.5);
+        box(15.5, 5.5, 0.25, mat(0xffffff), 0, 2.75, -6.0);
+        box(0.25, 5.5, 13.0, mat(0xe0f2fe), -7.75, 2.75, 0.5);
+        box(15.5, 0.18, 0.14, mat(0x2563eb), 0, 0.08, -5.84);
+        box(0.14, 0.18, 13.0, mat(0x2563eb), -7.58, 0.08, 0.5);
+
+        box(4.2, 1.65, 0.16, mat(0xf59e0b), -0.3, 3.65, -5.78);
+        box(3.95, 1.4, 0.08, mat(0x1d4ed8), -0.3, 3.65, -5.68);
+
+        const screenTex = createProjectorTexture(!!room.projector, room);
+        const screenMat = new THREE.MeshStandardMaterial({
+          map: screenTex,
+          emissiveMap: screenTex,
+          emissive: room.projector ? 0xffffff : 0x000000,
+          emissiveIntensity: room.projector ? 0.55 : 0,
+          roughness: 0.25
+        });
+        box(3.3, 2.2, 0.14, mat(0x0f172a), 4.0, 3.65, -5.78);
+        box(3.05, 1.95, 0.06, screenMat, 4.0, 3.65, -5.7);
+
+        const lampOn = !!room.lamp;
+        const lampHousingMat = mat(0x1e293b, 0.4);
+        const lampBulbMat = new THREE.MeshStandardMaterial({
+          color: lampOn ? 0xfef08a : 0x64748b,
+          emissive: lampOn ? 0xfacc15 : 0x000000,
+          emissiveIntensity: lampOn ? 1.4 : 0
+        });
+        const lampGlowConeMat = new THREE.MeshBasicMaterial({
+          color: 0xfef08a,
+          transparent: true,
+          opacity: lampOn ? 0.22 : 0,
+          side: THREE.DoubleSide
+        });
+
+        [[-2.8, 0], [2.8, 0]].forEach(([lx, lz]) => {
+          box(0.08, 0.7, 0.08, mat(0x475569), lx, 5.15, lz);
+          box(2.2, 0.18, 0.7, lampHousingMat, lx, 4.75, lz);
+          box(2.0, 0.08, 0.52, lampBulbMat, lx, 4.65, lz);
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(1.7, 2.2, 16, 1, true), lampGlowConeMat);
+          cone.position.set(lx, 3.55, lz);
+          scene.add(cone);
+        });
+
+        const ptLight1 = new THREE.PointLight(0xfef08a, lampOn ? 1.6 : 0.15, 20);
+        ptLight1.position.set(-2.8, 4.4, 0);
+        scene.add(ptLight1);
+
+        const ptLight2 = new THREE.PointLight(0xfef08a, lampOn ? 1.6 : 0.15, 20);
+        ptLight2.position.set(2.8, 4.4, 0);
+        scene.add(ptLight2);
+
+        const acGroup = new THREE.Group();
+        const acBodyMesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 2.7), mat(0xffffff, 0.3));
+        acBodyMesh.position.set(-7.15, 4.35, -1.5);
+        acBodyMesh.castShadow = true;
+        acGroup.add(acBodyMesh);
+
+        for (let l = 0; l < 3; l++) {
+          const louver = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 2.3), mat(0x0284c7, 0.4));
+          louver.position.set(-6.66, 4.15 + l * 0.1, -1.5);
+          acGroup.add(louver);
+        }
+
+        const acLedMat = new THREE.MeshStandardMaterial({
+          color: room.ac ? 0x22c55e : 0xef4444,
+          emissive: room.ac ? 0x22c55e : 0xef4444,
+          emissiveIntensity: 1.1
+        });
+        const acLed = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.3), acLedMat);
+        acLed.position.set(-6.65, 4.55, -0.4);
+        acGroup.add(acLed);
+        scene.add(acGroup);
+
+        const acWindGroup = new THREE.Group();
+        const windMat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.75 });
+        for (let w = 0; w < 8; w++) {
+          const streak = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.22), windMat);
+          streak.position.set(-6.1 + (w % 4) * 0.85, 3.95 - (w % 3) * 0.32, -2.3 + Math.floor(w / 4) * 1.5);
+          streak.rotation.z = -0.35;
+          acWindGroup.add(streak);
+        }
+        acWindGroup.visible = !!room.ac;
+        scene.add(acWindGroup);
+
+        box(2.4, 0.18, 1.1, mat(0xf59e0b), 4.4, 1.25, -3.5);
+        box(2.2, 0.78, 0.95, mat(0xb45309), 4.4, 0.78, -3.5);
+
+        const projBoxMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: room.projector ? 0x2563eb : 0x000000,
+          emissiveIntensity: room.projector ? 0.55 : 0
+        });
+        box(0.85, 0.2, 0.55, projBoxMat, 4.9, 1.42, -3.5);
+
+        const beamMesh = new THREE.Mesh(
+          new THREE.ConeGeometry(1.6, 2.9, 4, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+        );
+        beamMesh.rotation.x = -Math.PI / 2.55;
+        beamMesh.position.set(4.3, 2.5, -4.5);
+        beamMesh.visible = !!room.projector;
+        scene.add(beamMesh);
+
+        const capacity = Math.max(0, Math.min(42, Number(room.capacity) || 0));
+        const occupied = Math.max(0, Math.min(capacity, Number(room.occupied) || 0));
+        const hasLecturer = occupied > 0 || Boolean(room.activeSched);
+
+        if (hasLecturer) {
+          const gender = resolveLecturerGender(room);
+          const lecturerGroup = new THREE.Group();
+          const lx = 3.2;
+          const lz = -3.6;
+
+          if (gender === "female") {
+            const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.75, 16), mat(0x1e293b));
+            skirt.position.set(lx, 0.45, lz);
+            skirt.castShadow = true;
+            lecturerGroup.add(skirt);
+
+            const blouse = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.65, 16), mat(0xdb2777));
+            blouse.position.set(lx, 1.12, lz);
+            blouse.castShadow = true;
+            lecturerGroup.add(blouse);
+
+            const hijab = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 14), mat(0xfce7f3));
+            hijab.position.set(lx, 1.66, lz - 0.02);
+            hijab.castShadow = true;
+            lecturerGroup.add(hijab);
+
+            const face = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), mat(0xfdba74));
+            face.position.set(lx, 1.66, lz + 0.05);
+            lecturerGroup.add(face);
+          } else {
+            const trousers = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.25, 0.78, 16), mat(0x0f172a));
+            trousers.position.set(lx, 0.45, lz);
+            trousers.castShadow = true;
+            lecturerGroup.add(trousers);
+
+            const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.23, 0.68, 16), mat(0x1d4ed8));
+            shirt.position.set(lx, 1.15, lz);
+            shirt.castShadow = true;
+            lecturerGroup.add(shirt);
+
+            const tie = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.05), mat(0xef4444));
+            tie.position.set(lx, 1.22, lz + 0.24);
+            lecturerGroup.add(tie);
+
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), mat(0xfdba74));
+            head.position.set(lx, 1.72, lz);
+            head.castShadow = true;
+            lecturerGroup.add(head);
+
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.23, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), mat(0x1e293b));
+            hair.position.set(lx, 1.75, lz - 0.01);
+            lecturerGroup.add(hair);
+          }
+
+          const docTag = new THREE.Mesh(
+            new THREE.BoxGeometry(1.35, 0.34, 0.06),
+            new THREE.MeshStandardMaterial({
+              map: makeTextSignTexture(gender === "female" ? "IBU DOSEN" : "BAPAK DOSEN", "", "#1e3a8a", "#f472b6")
+            })
+          );
+          docTag.position.set(lx, 2.22, lz);
+          lecturerGroup.add(docTag);
+
+          scene.add(lecturerGroup);
+        }
+
+        const pairCount = Math.ceil(capacity / 2);
+        const shirtColors = [0x2563eb, 0x8b5cf6, 0xf97316, 0x06b6d4, 0xe11d48, 0x6366f1];
+        const hasPC = isComputerRoom(room);
+
+        const chairOccupiedMat = mat(0xec4899, 0.45);
+        const chairEmptyMat = mat(0xffffff, 0.5);
+        const pcBodyMat = mat(0x1e293b, 0.35);
+        const pcScreenMat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x2563eb,
+          emissiveIntensity: 0.45
+        });
+
+        for (let i = 0; i < pairCount; i++) {
+          const row = Math.floor(i / 3);
+          const col = i % 3;
+          const x = -4.6 + col * 3.2;
+          const z = -1.7 + row * 1.42;
+
+          box(1.75, 0.14, 0.68, mat(0xf59e0b), x, 1.08, z);
+          box(1.65, 0.08, 0.6, mat(0xb45309), x, 0.98, z);
+
+          for (let seat = 0; seat < 2; seat++) {
+            const seatIndex = i * 2 + seat;
+            if (seatIndex >= capacity) continue;
+
+            const sx = x + (seat === 0 ? -0.52 : 0.52);
+            const sz = z + 0.62;
+            const isOccupied = seatIndex < occupied;
+
+            if (hasPC) {
+              box(0.54, 0.36, 0.05, pcBodyMat, sx, 1.42, z - 0.08);
+              box(0.48, 0.3, 0.02, pcScreenMat, sx, 1.42, z - 0.05);
+              box(0.08, 0.14, 0.08, pcBodyMat, sx, 1.2, z - 0.08);
+              box(0.42, 0.03, 0.14, pcBodyMat, sx, 1.17, z + 0.14);
+            }
+
+            const seatMat = isOccupied ? chairOccupiedMat : chairEmptyMat;
+            box(0.64, 0.1, 0.52, seatMat, sx, 0.68, sz);
+            box(0.64, 0.54, 0.1, seatMat, sx, 0.98, sz + 0.21);
+
+            if (isOccupied) {
+              cyl(0.16, 0.2, 0.44, mat(shirtColors[seatIndex % shirtColors.length]), sx, 1.25, sz + 0.02);
+              sph(0.17, mat(0xfdba74), sx, 1.6, sz + 0.02);
+            }
+          }
+        }
+
+        activeSceneRefs = {
+          room,
+          lampBulbMat,
+          lampGlowConeMat,
+          ptLight1,
+          ptLight2,
+          hemiLight,
+          acLedMat,
+          acWindGroup,
+          screenMat,
+          projBoxMat,
+          beamMesh
+        };
+
+        twin3DResizeObserver = new ResizeObserver(() => {
+          if (!host.isConnected || !twin3DRenderer) return;
+          const w = Math.max(host.clientWidth, 320);
+          const h = Math.max(host.clientHeight, 440);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          twin3DRenderer.setSize(w, h);
+        });
+        twin3DResizeObserver.observe(host);
+
+        let clock = 0;
+        function animate() {
+          twin3DAnimation = requestAnimationFrame(animate);
+          clock += 0.05;
+
+          if (activeSceneRefs && activeSceneRefs.acWindGroup && activeSceneRefs.acWindGroup.visible) {
+            activeSceneRefs.acWindGroup.children.forEach((streak, idx) => {
+              streak.position.x = -6.1 + ((clock + idx * 0.45) % 2.8);
+              streak.position.y = 3.95 - ((clock + idx * 0.45) % 2.8) * 0.4;
+            });
+          }
+
+          controls.update();
+          twin3DRenderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      function renderInspector(room) {
+        const summary = document.getElementById("room-summary");
+        const inspector = document.getElementById("room-inspector");
+
+        document.getElementById("detail-panel-title").textContent = `${room.id} — ${room.name}`;
+        document.getElementById("detail-panel-subtitle").textContent = `Lantai ${Number(room.floor) || 1} · Visualisasi kelas 3D (kursi depan terisi terlebih dahulu)`;
+
+        const capacity = Math.max(0, Math.min(42, Number(room.capacity) || 0));
+        const occupied = Math.max(0, Math.min(capacity, Number(room.occupied) || 0));
+        const hasLecturer = occupied > 0 || Boolean(room.activeSched);
+        const currentGender = resolveLecturerGender(room);
+
+        summary.innerHTML = `
+          <button type="button" class="twin-back-btn" onclick="setViewMode('floor${Number(room.floor) || 1}')">← Lantai ${Number(room.floor) || 1}</button>
+          <span class="summary-live"></span>
+          <strong>${safe(room.id)}</strong>
+          <span>${safe(room.status)}</span>
+          <span>♟ ${occupied}/${capacity}</span>`;
+
+        inspector.innerHTML = `
+          <div class="twin-visual-wrap">
+            <div class="twin-visual-topline">
+              <span><i></i> VIRTUAL CLASSROOM MODEL (LANTAI ${Number(room.floor) || 1})</span>
+              ${hasLecturer ? `
+                <label class="twin-gender-bar">
+                  Dosen:
+                  <select onchange="changeLecturerGender('${escapeJsArg(room.id)}', this.value)">
+                    <option value="male" ${currentGender === "male" ? "selected" : ""}>Laki-laki</option>
+                    <option value="female" ${currentGender === "female" ? "selected" : ""}>Perempuan</option>
+                  </select>
+                </label>
+              ` : '<span>3D VIEW</span>'}
+            </div>
+            ${renderClassroom3D(room)}
+            <div class="twin-visual-caption">
+              <div>
+                <strong>${safe(room.id)} — ${safe(room.name)}</strong>
+                <span>${occupied} terisi dari baris depan · ${capacity - occupied} kursi kosong</span>
+              </div>
+              <span class="twin-temperature">❄ ${safe(room.temp)}°C</span>
+            </div>
+          </div>
+
+          <div class="twin-control-heading">
+            <div>
+              <h3>Kontrol Perangkat Ruangan</h3>
+              <p>Klik sakelar untuk menyalakan atau mematikan perangkat</p>
+            </div>
+            <span class="twin-control-note">AKTIF</span>
+          </div>
+
+          <div class="twin-device-grid">
+            ${deviceCard("Lampu Ruangan", "Pencahayaan kelas", !!room.lamp, "☀", "lamp-device", "manualLamp")}
+            ${deviceCard("AC Ruangan", `Suhu ${room.temp}°C`, !!room.ac, "❄", "ac-device", "manualAc")}
+            ${deviceCard("Proyektor Kelas", "Tampilan layar", !!room.projector, "▣", "projector-device", "manualProjector")}
+          </div>
+
+          <p class="twin-simulation-note">ⓘ Jika ruangan kosong dan belum ada jadwal kuliah, dosen tidak ditampilkan. Saat kelas terisi, dosen otomatis hadir di depan kelas.</p>`;
+
+        initTwin3D(room);
+      }
+
+      function renderTwin() {
+        const rooms = getRooms();
+        const grid = document.getElementById("floor-grid");
+        const inspector = document.getElementById("room-inspector");
+        const summary = document.getElementById("room-summary");
+
+        document.getElementById("btn-view-building")?.classList.toggle("active-view", viewMode === "building");
+        document.getElementById("btn-view-floor1")?.classList.toggle("active-view", viewMode === "floor1");
+        document.getElementById("btn-view-floor2")?.classList.toggle("active-view", viewMode === "floor2");
+
+        if (!rooms.length) {
+          grid.innerHTML = '<div class="empty-box">Belum ada ruang kelas.</div>';
+          inspector.innerHTML = '<div class="empty-box">Belum ada ruang.</div>';
+          summary.innerHTML = "";
+          return;
+        }
+
+        const visibleRooms = viewMode === "floor1"
+          ? rooms.filter((r) => (Number(r.floor) || 1) === 1)
+          : viewMode === "floor2"
+            ? rooms.filter((r) => (Number(r.floor) || 1) === 2)
+            : rooms;
+
+        grid.innerHTML = visibleRooms.length
+          ? visibleRooms.map(renderRoomCard).join("")
+          : `<div class="twin-empty">Belum ada ruangan di ${viewMode === "floor1" ? "Lantai 1" : "Lantai 2"}.</div>`;
+
+        if (viewMode === "building") {
+          renderBuildingStage(rooms);
+          return;
+        }
+
+        if (viewMode === "floor1") {
+          renderFloorStage(1, rooms);
+          return;
+        }
+
+        if (viewMode === "floor2") {
+          renderFloorStage(2, rooms);
+          return;
+        }
+
+        if (!rooms.some((r) => r.id === selectedId)) {
+          selectedId = rooms[0].id;
+        }
+
+        renderInspector(rooms.find((r) => r.id === selectedId));
+      }
+
+      function setViewMode(mode) {
+        viewMode = mode;
+        renderTwin();
+      }
+
+      function selectRoom(id) {
+        selectedId = id;
+        viewMode = "room";
+        renderTwin();
+      }
+
+      function changeLecturerGender(roomId, gender) {
+        const rawRooms = getRawRooms();
+        const idx = rawRooms.findIndex((r) => r.id === roomId);
+        if (idx === -1) return;
+        rawRooms[idx].lecturerGender = gender;
+        saveRawRooms(rawRooms);
+        renderTwin();
+      }
+
+      function toggleDev(key) {
+        const propMap = { manualLamp: "lamp", manualAc: "ac", manualProjector: "projector" };
+        const prop = propMap[key];
+        if (!prop || viewMode !== "room") return;
+
+        const rawRooms = getRawRooms();
+        const idx = rawRooms.findIndex((r) => r.id === selectedId);
+        const currentRoom = getRooms().find((r) => r.id === selectedId);
+        if (idx === -1 || !currentRoom) return;
+
+        const nextState = !currentRoom[prop];
+        rawRooms[idx][key] = nextState;
+        saveRawRooms(rawRooms);
+
+        const card = document.getElementById(`card-${key}`);
+        const badge = document.getElementById(`badge-${key}`);
+        const sw = document.getElementById(`switch-${key}`);
+        if (card) {
+          card.classList.toggle("device-on", nextState);
+          card.classList.toggle("device-off", !nextState);
+        }
+        if (badge) {
+          badge.className = nextState ? "state-on" : "state-off";
+          badge.textContent = nextState ? "● AKTIF" : "○ MATI";
+        }
+        if (sw) {
+          sw.classList.toggle("switch-on", nextState);
+          sw.setAttribute("aria-checked", String(nextState));
+        }
+
+        if (activeSceneRefs) {
+          if (prop === "lamp") {
+            activeSceneRefs.lampBulbMat.color.setHex(nextState ? 0xfef08a : 0x64748b);
+            activeSceneRefs.lampBulbMat.emissive.setHex(nextState ? 0xfacc15 : 0x000000);
+            activeSceneRefs.lampBulbMat.emissiveIntensity = nextState ? 1.4 : 0;
+            activeSceneRefs.lampGlowConeMat.opacity = nextState ? 0.22 : 0;
+            activeSceneRefs.ptLight1.intensity = nextState ? 1.6 : 0.15;
+            activeSceneRefs.ptLight2.intensity = nextState ? 1.6 : 0.15;
+            activeSceneRefs.hemiLight.intensity = nextState ? 1.35 : 0.85;
+          } else if (prop === "ac") {
+            const ledHex = nextState ? 0x22c55e : 0xef4444;
+            activeSceneRefs.acLedMat.color.setHex(ledHex);
+            activeSceneRefs.acLedMat.emissive.setHex(ledHex);
+            activeSceneRefs.acWindGroup.visible = nextState;
+          } else if (prop === "projector") {
+            const updatedTex = createProjectorTexture(nextState, activeSceneRefs.room);
+            activeSceneRefs.screenMat.map = updatedTex;
+            activeSceneRefs.screenMat.emissiveMap = updatedTex;
+            activeSceneRefs.screenMat.emissive.setHex(nextState ? 0xffffff : 0x000000);
+            activeSceneRefs.screenMat.emissiveIntensity = nextState ? 0.55 : 0;
+            activeSceneRefs.screenMat.needsUpdate = true;
+            activeSceneRefs.projBoxMat.emissive.setHex(nextState ? 0x2563eb : 0x000000);
+            activeSceneRefs.projBoxMat.emissiveIntensity = nextState ? 0.55 : 0;
+            activeSceneRefs.beamMesh.visible = nextState;
+          }
+        }
+      }
+
+      renderTwin();
+    }
+  </script>
+</body>
+</html>
