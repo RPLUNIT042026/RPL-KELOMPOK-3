@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ruang & Jadwal - SmartClass Twin</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -29,7 +30,7 @@
             <label>Nama Ruang</label>
             <input type="text" id="r-name" class="form-input" placeholder="Contoh: Ruang Teori 101" required>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+          <div class="form-group form-grid-2">
             <div>
               <label>Lantai</label>
               <input type="number" id="r-floor" class="form-input" min="1" placeholder="Contoh: 1" required>
@@ -56,7 +57,7 @@
             <label>Dosen Pengampu</label>
             <input type="text" id="s-lecturer" class="form-input" placeholder="Contoh: Budi Santoso" required>
           </div>
-          <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;" class="form-group">
+          <div class="form-group form-grid-2-1">
             <div>
               <label>Pilih Ruang</label>
               <select id="s-room" class="form-input" required></select>
@@ -66,7 +67,7 @@
               <input type="number" id="s-students" class="form-input" min="1" placeholder="Contoh: 30" required>
             </div>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;" class="form-group">
+          <div class="form-group form-grid-3">
             <div>
               <label>Hari</label>
               <select id="s-day" class="form-input">
