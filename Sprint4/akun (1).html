@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kelola Akun - SmartClass Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="hero-header">
+      <div>
+        <h1>Kelola Akun &amp; Hak Akses (RBAC)</h1>
+        <p>Daftarkan akun Administrator atau Dosen beserta kata sandinya untuk akses masuk sistem</p>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="card-head"><h2>Daftar Akun Terdaftar</h2></div>
+      <p style="font-size:0.86rem; color:#64748b; margin-bottom:12px;">Akun baru dibuat melalui dashboard Supabase (Authentication → Users), lalu ditambahkan ke tabel <code>profiles</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Username</th>
+              <th>Peran</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script>
+    (async () => {
+      const user = await requireAuth(["Administrator"]);
+      if (!user) return;
+      await loadData();
+      renderSidebar("akun");
+
+      document.getElementById("users-tbody").innerHTML = getUsers().map((u) => `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td><code>${u.username}</code></td>
+          <td><span class="badge ${u.role === "Administrator" ? "badge-terisi" : "badge-kosong"}">${u.role}</span></td>
+        </tr>
+      `).join("");
+    })();
+  </script>
+</body>
+</html>
