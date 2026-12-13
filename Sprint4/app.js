@@ -244,6 +244,11 @@ const ICONS = {
   akun: icon('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')
 };
 
+function toggleMobileSidebar() {
+  const container = document.getElementById("sidebar-container");
+  if (container) container.classList.toggle("menu-open");
+}
+
 function renderSidebar(activePage = "twin") {
   const container = document.getElementById("sidebar-container");
   if (!container) return;
@@ -270,22 +275,29 @@ function renderSidebar(activePage = "twin") {
         <strong style="font-size:1rem;display:block;">SmartClass Twin</strong>
         <small style="color:#94a3b8;font-size:0.75rem;">Fakultas Sains &amp; Teknologi</small>
       </div>
+      <button type="button" class="mobile-nav-toggle" onclick="toggleMobileSidebar()" aria-label="Buka menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
-    <nav class="nav-menu">
-      ${navItems
-        .map(
-          (item) => `
-          <a href="${item.href}" class="nav-item ${item.id === activePage ? "active" : ""}">
-            ${item.ic}
-            <span>${item.label}</span>
-          </a>`
-        )
-        .join("")}
-    </nav>
-    <div class="user-box">
-      <div style="font-weight:700;font-size:0.9rem;">${user.name}</div>
-      <span class="role-tag">${user.role}</span>
-      <button type="button" onclick="logout()" class="btn btn-soft" style="width:100%;margin-top:12px;">Keluar</button>
+    <div class="sidebar-collapsible">
+      <nav class="nav-menu">
+        ${navItems
+          .map(
+            (item) => `
+            <a href="${item.href}" class="nav-item ${item.id === activePage ? "active" : ""}">
+              ${item.ic}
+              <span>${item.label}</span>
+            </a>`
+          )
+          .join("")}
+      </nav>
+      <div class="user-box">
+        <div style="font-weight:700;font-size:0.9rem;">${user.name}</div>
+        <span class="role-tag">${user.role}</span>
+        <button type="button" onclick="logout()" class="btn btn-soft" style="width:100%;margin-top:12px;">Keluar</button>
+      </div>
     </div>
   `;
 }
