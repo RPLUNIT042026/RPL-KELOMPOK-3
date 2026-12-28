@@ -45,6 +45,15 @@
       <button type="submit" class="btn btn-pink" style="width:100%; padding:13px; font-size:0.98rem;">Masuk ke Aplikasi</button>
     </form>
 
+    <div style="margin-top:22px; border-top:1px solid #e2e8f0; padding-top:16px;">
+      <p style="color:#64748b; font-size:0.82rem; margin-bottom:10px; text-align:center;">Isi otomatis akun</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" id="btn-admin" class="btn btn-navy">Admin</button>
+        <button type="button" id="btn-dosen" class="btn btn-soft" aria-expanded="false" aria-controls="dosen-list">Dosen</button>
+      </div>
+      <div id="dosen-list" style="display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;"></div>
+    </div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,6 +69,49 @@
       }, 1400);
     });
 
+    // Tombol isi otomatis: [username, kata sandi]
+    const AKUN_SHORTCUT = [
+      ["admin", "Admin12345"],
+      ["ade.zulkarnain", "6e258de2A#74"],
+      ["ahmad.ihsan", "ff0a63c6A#95"],
+      ["chicha.rizka", "21de2225A#13"],
+      ["liza.fitria", "57e9abccA#84"],
+      ["mahara.bengi", "4e44cba6A#17"],
+      ["munawir", "fa8158c8A#99"]
+    ];
+
+    const isiAkun = ([user, pass]) => {
+      document.getElementById("username").value = user;
+      document.getElementById("password").value = pass;
+      document.getElementById("err-box").style.display = "none";
+    };
+
+    const dosenList = document.getElementById("dosen-list");
+    const btnDosen = document.getElementById("btn-dosen");
+    const tampilDosen = (tampil) => {
+      dosenList.style.display = tampil ? "grid" : "none";
+      btnDosen.setAttribute("aria-expanded", tampil);
+    };
+
+    document.getElementById("btn-admin").addEventListener("click", () => {
+      isiAkun(AKUN_SHORTCUT[0]);
+      tampilDosen(false);
+    });
+    btnDosen.addEventListener("click", () => tampilDosen(dosenList.style.display === "none"));
+
+    AKUN_SHORTCUT.slice(1).forEach((akun) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-soft";
+      // "ade.zulkarnain" -> "Ade Zulkarnain"
+      btn.textContent = akun[0].split(".").map((k) => k[0].toUpperCase() + k.slice(1)).join(" ");
+      btn.addEventListener("click", () => {
+        isiAkun(akun);
+        tampilDosen(false);
+      });
+      dosenList.appendChild(btn);
+    });
+
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const err = document.getElementById("err-box");
@@ -73,7 +125,9 @@
 
       if (error) {
         err.style.display = "block";
-        err.textContent = "Username atau kata sandi salah.";
+        err.textContent = error.message === "Invalid login credentials"
+          ? "Username atau kata sandi salah."
+          : "Gagal masuk: " + error.message;
         return;
       }
 
