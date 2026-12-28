@@ -1,166 +1,86 @@
-// ====== KONEKSI SUPABASE ======
-const SUPABASE_URL = "https://lwurakexapxikdxzscct.supabase.co";
-const SUPABASE_KEY = "sb_publishable_kUAqhTVuSHYhzWYg97M-rg_O3elZx2y";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const EMAIL_DOMAIN = "@smartclass.local";
-
+// ====== MODE TANPA DATABASE: data disimpan di browser (localStorage) ======
+// Catatan: login ini hanya untuk demo, bukan pengaman sungguhan.
 const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const KEY = { users: "sct_users", rooms: "sct_rooms", scheds: "sct_schedules", session: "sct_session" };
 
-// ====== DATA DI MEMORI (disinkronkan otomatis ke database) ======
-let _users = [], _rooms = [], _schedules = [], _currentUser = null;
-let _roomsSnap = [], _schedSnap = [];
+const akun = (username, name, password, role = "Dosen") => ({ id: username, username, name, password, role });
+const DEFAULT_USERS = [
+  akun("admin", "Administrator", "Admin12345", "Administrator"),
+  akun("ade.zulkarnain", "Ade Zulkarnain", "6e258de2A#74"),
+  akun("ahmad.ihsan", "Ahmad Ihsan", "ff0a63c6A#95"),
+  akun("chicha.rizka", "Chicha Rizka", "21de2225A#13"),
+  akun("liza.fitria", "Liza Fitria", "57e9abccA#84"),
+  akun("mahara.bengi", "Mahara Bengi", "4e44cba6A#17"),
+  akun("munawir", "Munawir", "fa8158c8A#99")
+];
+
+// Data CONTOH, silakan hapus atau ganti lewat menu Ruang & Jadwal
+const DEFAULT_ROOMS = [
+  { id: "R101", name: "Ruang Teori 101", floor: 1, capacity: 40, occupied: 0 },
+  { id: "R102", name: "Ruang Teori 102", floor: 1, capacity: 30, occupied: 0 },
+  { id: "LAB1", name: "Laboratorium Komputer", floor: 2, capacity: 30, occupied: 0 }
+];
+const DEFAULT_SCHEDULES = [
+  { id: 1, course: "Rekayasa Perangkat Lunak", lecturer: "Ade Zulkarnain", roomId: "R101", students: 32, day: "Senin", start: "08:00", end: "10:30" },
+  { id: 2, course: "Basis Data", lecturer: "Liza Fitria", roomId: "LAB1", students: 25, day: "Selasa", start: "10:00", end: "12:00" },
+  { id: 3, course: "Jaringan Komputer", lecturer: "Munawir", roomId: "R102", students: 28, day: "Rabu", start: "13:00", end: "15:00" }
+];
+
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
-const roomFromDb = (r) => ({
-  id: r.id, name: r.name, floor: r.floor, capacity: r.capacity, occupied: r.occupied,
-  manualLamp: r.manual_lamp, manualAc: r.manual_ac, manualProjector: r.manual_projector,
-  lecturerGender: r.lecturer_gender
-});
-const roomToDb = (r) => ({
-  id: r.id, name: r.name, floor: Number(r.floor || 1),
-  capacity: Number(r.capacity || 1), occupied: Number(r.occupied || 0),
-  manual_lamp: r.manualLamp ?? null, manual_ac: r.manualAc ?? null,
-  manual_projector: r.manualProjector ?? null, lecturer_gender: r.lecturerGender ?? null
-});
-const schedFromDb = (s) => ({
-  id: s.id, course: s.course, lecturer: s.lecturer, roomId: s.room_id,
-  students: s.students, day: s.day, start: s.start_time, end: s.end_time
-});
-const schedToDb = (s) => ({
-  course: s.course, lecturer: s.lecturer, room_id: s.roomId,
-  students: Number(s.students || 0), day: s.day, start_time: s.start, end_time: s.end
-});
+function read(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value) ? value : clone(fallback);
+  } catch (e) {
+    return clone(fallback);
+  }
+}
+const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+let _users = [], _rooms = [], _schedules = [], _currentUser = null;
 
 async function loadData() {
-  const [r, s, u] = await Promise.all([
-    sb.from("rooms").select("*").order("id"),
-    sb.from("schedules").select("*").order("id"),
-    sb.from("profiles").select("*").order("name")
-  ]);
-  const err = r.error || s.error || u.error;
-  if (err) { alert("Gagal memuat data: " + err.message); return; }
-  _rooms = r.data.map(roomFromDb);
-  _schedules = s.data.map(schedFromDb);
-  _users = u.data;
-  _roomsSnap = clone(_rooms);
-  _schedSnap = clone(_schedules);
+  _users = read(KEY.users, DEFAULT_USERS);
+  _rooms = read(KEY.rooms, DEFAULT_ROOMS);
+  _schedules = read(KEY.scheds, DEFAULT_SCHEDULES);
 }
 
-// Fungsi lama tetap sama; data dibaca dari memori
 const getUsers = () => _users;
 const getRawRooms = () => _rooms;
 const getSchedules = () => _schedules;
 const getCurrentUser = () => _currentUser;
 
-// save...() tetap dipakai seperti sebelumnya. Perubahan otomatis dikirim ke database.
-const saveRawRooms = (data) => { _rooms = data; scheduleFlush(); };
-const saveSchedules = (data) => { _schedules = data; scheduleFlush(); };
+const saveSchedules = (data) => { _schedules = data; write(KEY.scheds, data); };
+const saveRawRooms = (data) => {
+  _rooms = data;
+  write(KEY.rooms, data);
+  // jadwal milik ruang yang dihapus ikut dibuang
+  const ids = new Set(data.map((r) => r.id));
+  saveSchedules(_schedules.filter((s) => ids.has(s.roomId)));
+};
 
-let _flushTimer = null, _flushing = false, _dirty = false, _needReload = false;
-
-function scheduleFlush() {
-  _dirty = true;
-  clearTimeout(_flushTimer);
-  _flushTimer = setTimeout(flushSaves, 300);
-}
-
-async function flushSaves() {
-  if (_flushing) { scheduleFlush(); return; }
-  _flushing = true;
-  _dirty = false;
-  let failed = null;
-
-  try {
-    // ---- RUANG ----
-    const roomsNow = clone(_rooms);
-    const prevRooms = new Map(_roomsSnap.map((r) => [r.id, r]));
-    const nowIds = new Set(roomsNow.map((r) => r.id));
-    const roomDel = [...prevRooms.keys()].filter((id) => !nowIds.has(id));
-    const roomIns = roomsNow.filter((r) => !prevRooms.has(r.id));
-    const roomUpd = [];
-    roomsNow.forEach((r) => {
-      const p = prevRooms.get(r.id);
-      if (!p || JSON.stringify(p) === JSON.stringify(r)) return;
-      const a = roomToDb(p), b = roomToDb(r), diff = {};
-      Object.keys(b).forEach((k) => { if (a[k] !== b[k]) diff[k] = b[k]; });
-      if (Object.keys(diff).length) roomUpd.push({ id: r.id, diff });
-    });
-    _roomsSnap = roomsNow;
-
-    // ---- JADWAL ----
-    const schedNow = clone(_schedules);
-    const prevSched = new Map(_schedSnap.map((s) => [s.id, s]));
-    const schedNowIds = new Set(schedNow.map((s) => s.id));
-    const schedDel = [...prevSched.keys()].filter((id) => !schedNowIds.has(id));
-    const schedIns = schedNow.filter((s) => !prevSched.has(s.id));
-    _schedSnap = schedNow;
-
-    if (roomDel.length) {
-      const { error } = await sb.from("rooms").delete().in("id", roomDel);
-      if (error) failed = failed || error;
-      _needReload = true;
-    }
-    if (roomIns.length) {
-      const { error } = await sb.from("rooms").insert(roomIns.map(roomToDb));
-      if (error) failed = failed || error;
-    }
-    for (const u of roomUpd) {
-      const { error } = await sb.from("rooms").update(u.diff).eq("id", u.id);
-      if (error) failed = failed || error;
-    }
-    if (schedDel.length) {
-      const { error } = await sb.from("schedules").delete().in("id", schedDel);
-      if (error) failed = failed || error;
-    }
-    if (schedIns.length) {
-      const { error } = await sb.from("schedules").insert(schedIns.map(schedToDb));
-      if (error) failed = failed || error;
-      _needReload = true;
-    }
-  } catch (e) {
-    failed = e;
-  }
-
-  _flushing = false;
-
-  if (failed) {
-    alert("Gagal menyimpan ke database: " + (failed.message || failed));
-    _needReload = false;
-    await loadData();
-    if (typeof window.onDataSynced === "function") window.onDataSynced();
-  } else if (_needReload && !_dirty) {
-    _needReload = false;
-    await loadData();
-    if (typeof window.onDataSynced === "function") window.onDataSynced();
-  }
-}
-
-window.addEventListener("pagehide", () => { if (_dirty) flushSaves(); });
-
-// ====== KELOLA AKUN (hanya Administrator) ======
+// ====== KELOLA AKUN ======
 async function dbAddUser({ name, username, password, role }) {
-  const { error } = await sb.rpc("admin_buat_akun", {
-    p_username: username, p_nama: name, p_password: password, p_role: role
-  });
-  if (error) throw error;
-  await loadData();
+  _users = [..._users, akun(username, name, password, role)];
+  write(KEY.users, _users);
 }
 async function dbDeleteUser(id) {
-  const { error } = await sb.rpc("admin_hapus_akun", { p_id: id });
-  if (error) throw error;
-  await loadData();
+  _users = _users.filter((u) => u.id !== id);
+  write(KEY.users, _users);
 }
 
 // ====== AUTH ======
-async function requireAuth(allowedRoles = ["Administrator", "Dosen"]) {
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) { window.location.href = "index.html"; return null; }
+function login(username, password) {
+  const user = read(KEY.users, DEFAULT_USERS).find((u) => u.username === username && u.password === password);
+  if (user) localStorage.setItem(KEY.session, user.id);
+  return Boolean(user);
+}
 
-  const { data: profile } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
-  if (!profile) {
-    alert("Profil akun tidak ditemukan di tabel profiles. Silakan login ulang.");
-    await sb.auth.signOut(); window.location.href = "index.html"; return null;
-  }
+async function requireAuth(allowedRoles = ["Administrator", "Dosen"]) {
+  const id = localStorage.getItem(KEY.session);
+  const profile = read(KEY.users, DEFAULT_USERS).find((u) => u.id === id);
+  if (!profile) { window.location.href = "index.html"; return null; }
   _currentUser = profile;
 
   const dosenAllowedPages = ["dashboard.html", "digital-twin.html", "ruang-jadwal.html"];
@@ -181,8 +101,7 @@ async function requireAuth(allowedRoles = ["Administrator", "Dosen"]) {
 }
 
 async function logout() {
-  if (_dirty) { clearTimeout(_flushTimer); await flushSaves(); }
-  await sb.auth.signOut();
+  localStorage.removeItem(KEY.session);
   window.location.href = "index.html";
 }
 
