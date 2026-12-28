@@ -171,7 +171,7 @@ Setiap anggota punya cabang (branch) sendiri, lalu semuanya digabung ke `main` u
 
 | Proyek | Deskripsi | Tautan |
 |:------:|:----------|:------:|
-| **SMART CLASSROOM DIGITAL TWIN SYSTEM** | Versi digital dari ruang kuliah, tanpa perangkat keras tambahan. | [Lihat](#) |
+| **SMART CLASSROOM DIGITAL TWIN SYSTEM** | Versi digital dari ruang kuliah, tanpa perangkat keras tambahan. | [Lihat](https://rplunit042026.github.io/RPL-KELOMPOK-3/) |
 
 ---
 
